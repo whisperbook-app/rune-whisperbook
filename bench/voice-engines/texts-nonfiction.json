@@ -1,0 +1,23 @@
+{
+  "note": "Original expository sentences written for this benchmark: numbers, dates, percentages, units, abbreviations, acronyms, parentheses and a citation.",
+  "en": [
+    "In 1969, about 600 million people watched the first Moon landing on television.",
+    "The average adult needs between 7 and 9 hours of sleep, yet roughly 35% of adults report sleeping less than that.",
+    "Water boils at 100 degrees Celsius at sea level, but at 3,000 metres it boils at about 90 degrees.",
+    "As Dr. Evans noted in chapter 4, the results (see table 2) were consistent across all three trials.",
+    "The company, founded in 1998, employs 12,400 people in 27 countries.",
+    "NASA and the ESA have worked together on several missions since the 1970s.",
+    "First, measure the flour; second, add the eggs; third, mix for two minutes.",
+    "Prices rose by 4.5% in the first quarter, i.e. faster than at any time since 2011."
+  ],
+  "fr": [
+    "En 1969, environ 600 millions de personnes ont suivi le premier alunissage à la télévision.",
+    "Un adulte a besoin de 7 à 9 heures de sommeil, mais près de 35 % des adultes déclarent dormir moins.",
+    "L'eau bout à 100 degrés Celsius au niveau de la mer, mais à 3 000 mètres elle bout à environ 90 degrés.",
+    "Comme le note le Dr Martin au chapitre 4, les résultats (voir tableau 2) sont identiques dans les trois essais.",
+    "L'entreprise, fondée en 1998, emploie 12 400 personnes dans 27 pays.",
+    "La NASA et l'ESA collaborent sur plusieurs missions depuis les années 1970.",
+    "D'abord, pesez la farine ; ensuite, ajoutez les œufs ; enfin, mélangez pendant deux minutes.",
+    "Les prix ont augmenté de 4,5 % au premier trimestre, c'est-à-dire plus vite que jamais depuis 2011."
+  ]
+}

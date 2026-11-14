@@ -1,0 +1,141 @@
+{
+  "recorded_at": "2026-11-14T16:03:38.101043+00:00",
+  "release_status": "development-uncommitted",
+  "contract_version": "1.0.0",
+  "integration_branch": "main",
+  "repositories": {
+    "contracts": {
+      "directory": "../whisperbook-contracts",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "c93876dd90f487f1338965d7e9483f6bcafb5c904b32fcec765104217a287578",
+      "source_file_count": 168
+    },
+    "document": {
+      "directory": "../whisperbook-document",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "93f27dc0f7cfff22443e23d5a5ca69dd05457bd1441855f30af5cd14421c696e",
+      "source_file_count": 17,
+      "debug_binary_sha256": "0cbf4afdf737463444042653bc0bdf058531e89ff1850148884c0304d0f5b6d8"
+    },
+    "cast": {
+      "directory": "../whisperbook-cast",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "efa578c1688cb488486119d10545fb589b82cb06e8964b60feaf812c229dba38",
+      "source_file_count": 13,
+      "debug_binary_sha256": "57f734c13781526dab89a2305e643b81292dc9f4d0a630d6640568abb42c357e"
+    },
+    "voice": {
+      "directory": "../whisperbook-voice",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "7b3c1a577fac65d082f16dc38c65fa0a5b416e06a4955357f5037806a964a856",
+      "source_file_count": 12,
+      "debug_binary_sha256": "360d23e3c611bfb2f14cb5017107fbe71fa52626e0add72cd22e29ca24d10815"
+    },
+    "conductor": {
+      "directory": "../whisperbook-conductor",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "76c6a734ee742c11bf6e4f068738274022acf7617684a31cc3bb80272f5cb958",
+      "source_file_count": 47,
+      "debug_binary_sha256": "f42e28287051dfd8f8477ad6218a0853e1ff7d7b41d49e4305c8644fba1e8bcd"
+    },
+    "android": {
+      "directory": "../whisperbook-android",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "c0911777ff2741187b167fa6fed0bae7d2819f0fda51c716be70383fed77a67a",
+      "source_file_count": 36
+    },
+    "companion": {
+      "directory": "../whisperbook-companion",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "1f2813188359389122c900bda0255ec6728c063c91a7accf8d19ae752cf1a1f7",
+      "source_file_count": 12,
+      "debug_binary_sha256": "df2ca44ae57e305e4dc739c2fcaf7025af9e74ea7bab691be3fce04d4c9f57b8"
+    }
+  },
+  "verification": {
+    "rust_tests": {
+      "voice": 15,
+      "document": 14,
+      "cast": 15,
+      "companion": 20,
+      "conductor": 23
+    },
+    "rust_total": 87,
+    "integration_tests": 11,
+    "contract_schemas": 58,
+    "contract_checks": 348,
+    "android_conformance": {
+      "observation_valid": true,
+      "verified_artifacts": 46,
+      "utterances": 6,
+      "contiguous_ready": 6,
+      "all_sample_rates": [
+        24000
+      ]
+    },
+    "actual_speech_corrections": [
+      "artifacts/authority/en-final/report.json",
+      "artifacts/authority/fr-run3/report.json"
+    ],
+    "voice_change": {
+      "ready": 6,
+      "total": 6,
+      "changed_takes": 6,
+      "voice": "fr-FR-language"
+    },
+    "visual_qa": [
+      "artifacts/android-ui/reader-ready-fr-final.png",
+      "artifacts/android-ui/reader-playing-fr-final.png",
+      "artifacts/android-ui/voices-expanded-final.png",
+      "artifacts/android-ui/companion-final.png",
+      "artifacts/android-ui/companion-controls-final.png"
+    ],
+    "native_bundle_consumption": "verified into artifacts/native-consumer without sibling source imports"
+  },
+  "apk": {
+    "path": "../whisperbook-android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "cf8168f717002c69a04a1002a3f3728237ee5ead20288e4c834ac90e091a0dc4",
+    "byte_length": 38337320,
+    "application_id": "com.whisperbook.modular.debug",
+    "packaged_native_sha256": {
+      "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "lib/arm64-v8a/libwhisperbook_bridge.so": "81773954b711db75c588ec29d39eefb85c478b47bb1060a393bfaf20c41c816b",
+      "lib/arm64-v8a/libwhisperbook_document.so": "f1f9d39140d1f6e0300a0d75f8508ad33e233e01822c5db67a14b7e6eb1c268b",
+      "lib/arm64-v8a/libwhisperbook_voice.so": "bf314fff4e66c436ab6961b229c0891053d8e386d51a7ccfe2ab66b890cc73b5",
+      "lib/arm64-v8a/libwhisperbook_cast.so": "44b9b59afae944473548023a37bbf9f0cd1c57fc00bdc6ba2b8aa967e920a8ba",
+      "lib/arm64-v8a/libwhisperbook_conductor.so": "f489abee815106a2262c454cd3073bca56bbaae8a7a83ceffddfc38402ef7f60"
+    }
+  },
+  "native_bundle": {
+    "path": "artifacts/releases/android-arm64/0.1.0-dev/manifest.json",
+    "sha256": "cac6d18c63c0f7eb318d5b19b02ce5345f8480a19e3110a8d9c0acc20b567dcc"
+  }
+}

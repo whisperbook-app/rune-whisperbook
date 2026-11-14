@@ -1,0 +1,71 @@
+BEGIN engine=supertonic3-steps5 lang=en threads=2 battery_temp=310 thermal_status=0 t=1794673496
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=01 chars=117 rc=0 proc_cs=301 gen_s=2.198 audio_s=8.104 hwm_kb=324472
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=02 chars=106 rc=0 proc_cs=313 gen_s=2.312 audio_s=8.542 hwm_kb=323820
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=03 chars=35 rc=0 proc_cs=165 gen_s=0.934 audio_s=3.116 hwm_kb=279020
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=04 chars=92 rc=0 proc_cs=277 gen_s=2.011 audio_s=7.332 hwm_kb=314608
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=05 chars=26 rc=0 proc_cs=160 gen_s=0.819 audio_s=2.665 hwm_kb=296644
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=06 chars=71 rc=0 proc_cs=235 gen_s=1.491 audio_s=5.306 hwm_kb=305420
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=07 chars=61 rc=0 proc_cs=213 gen_s=1.371 audio_s=4.828 hwm_kb=301712
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=08 chars=27 rc=0 proc_cs=150 gen_s=0.661 audio_s=2.227 hwm_kb=291696
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=09 chars=130 rc=0 proc_cs=340 gen_s=2.619 audio_s=9.801 hwm_kb=331040
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=10 chars=139 rc=0 proc_cs=338 gen_s=2.634 audio_s=9.805 hwm_kb=332496
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=11 chars=19 rc=0 proc_cs=139 gen_s=0.659 audio_s=2.165 hwm_kb=270964
+ROW engine=supertonic3-steps5 lang=en threads=2 rep=0 i=12 chars=71 rc=0 proc_cs=249 gen_s=1.651 audio_s=6.115 hwm_kb=310036
+END engine=supertonic3-steps5 lang=en threads=2 battery_temp=310 thermal_status=0 t=1794673526
+BEGIN engine=supertonic3-steps5 lang=fr threads=2 battery_temp=310 thermal_status=0 t=1794673526
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=01 chars=125 rc=0 proc_cs=374 gen_s=2.999 audio_s=11.252 hwm_kb=334116
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=02 chars=149 rc=0 proc_cs=337 gen_s=2.638 audio_s=9.776 hwm_kb=333508
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=03 chars=97 rc=0 proc_cs=273 gen_s=1.913 audio_s=6.844 hwm_kb=312588
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=04 chars=142 rc=0 proc_cs=389 gen_s=3.057 audio_s=11.673 hwm_kb=340852
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=05 chars=100 rc=0 proc_cs=308 gen_s=2.212 audio_s=8.319 hwm_kb=323484
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=06 chars=51 rc=0 proc_cs=202 gen_s=1.210 audio_s=4.073 hwm_kb=300788
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=07 chars=98 rc=0 proc_cs=292 gen_s=2.044 audio_s=7.330 hwm_kb=307872
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=08 chars=37 rc=0 proc_cs=176 gen_s=0.937 audio_s=2.938 hwm_kb=296152
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=09 chars=18 rc=0 proc_cs=150 gen_s=0.637 audio_s=1.684 hwm_kb=263924
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=10 chars=81 rc=0 proc_cs=239 gen_s=1.629 audio_s=5.592 hwm_kb=305756
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=11 chars=42 rc=0 proc_cs=191 gen_s=1.095 audio_s=3.782 hwm_kb=301520
+ROW engine=supertonic3-steps5 lang=fr threads=2 rep=0 i=12 chars=116 rc=0 proc_cs=302 gen_s=2.205 audio_s=8.102 hwm_kb=323520
+END engine=supertonic3-steps5 lang=fr threads=2 battery_temp=310 thermal_status=0 t=1794673559
+BEGIN engine=supertonic3-steps5 lang=en threads=4 battery_temp=310 thermal_status=0 t=1794673559
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=01 chars=117 rc=0 proc_cs=303 gen_s=2.154 audio_s=8.104 hwm_kb=319556
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=02 chars=106 rc=0 proc_cs=319 gen_s=2.339 audio_s=8.542 hwm_kb=324884
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=03 chars=35 rc=0 proc_cs=176 gen_s=0.932 audio_s=3.116 hwm_kb=298396
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=04 chars=92 rc=0 proc_cs=290 gen_s=2.127 audio_s=7.332 hwm_kb=308792
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=05 chars=26 rc=0 proc_cs=174 gen_s=0.828 audio_s=2.665 hwm_kb=266908
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=06 chars=71 rc=0 proc_cs=239 gen_s=1.525 audio_s=5.306 hwm_kb=307216
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=07 chars=61 rc=0 proc_cs=229 gen_s=1.401 audio_s=4.828 hwm_kb=290044
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=08 chars=27 rc=0 proc_cs=151 gen_s=0.672 audio_s=2.227 hwm_kb=292472
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=09 chars=130 rc=0 proc_cs=355 gen_s=2.731 audio_s=9.801 hwm_kb=334492
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=10 chars=139 rc=0 proc_cs=359 gen_s=2.784 audio_s=9.805 hwm_kb=334056
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=11 chars=19 rc=0 proc_cs=154 gen_s=0.736 audio_s=2.165 hwm_kb=279840
+ROW engine=supertonic3-steps5 lang=en threads=4 rep=0 i=12 chars=71 rc=0 proc_cs=265 gen_s=1.754 audio_s=6.115 hwm_kb=297824
+END engine=supertonic3-steps5 lang=en threads=4 battery_temp=340 thermal_status=0 t=1794673590
+BEGIN engine=pocket-steps5 lang=en threads=2 battery_temp=340 thermal_status=0 t=1794673591
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=01 chars=117 rc=0 proc_cs=306 gen_s=2.106 audio_s=6.131 hwm_kb=638220
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=02 chars=106 rc=0 proc_cs=304 gen_s=2.083 audio_s=5.743 hwm_kb=637752
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=03 chars=35 rc=0 proc_cs=180 gen_s=0.815 audio_s=2.240 hwm_kb=594704
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=04 chars=92 rc=0 proc_cs=1595 gen_s=15.091 audio_s=43.412 hwm_kb=625012
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=05 chars=26 rc=0 proc_cs=167 gen_s=0.710 audio_s=1.680 hwm_kb=593512
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=06 chars=71 rc=0 proc_cs=240 gen_s=1.392 audio_s=3.566 hwm_kb=619788
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=07 chars=61 rc=0 proc_cs=242 gen_s=1.431 audio_s=3.623 hwm_kb=620912
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=08 chars=27 rc=0 proc_cs=169 gen_s=0.697 audio_s=1.600 hwm_kb=594140
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=09 chars=130 rc=0 proc_cs=1720 gen_s=16.179 audio_s=26.264 hwm_kb=627028
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=10 chars=139 rc=0 proc_cs=368 gen_s=2.652 audio_s=7.148 hwm_kb=638300
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=11 chars=19 rc=0 proc_cs=167 gen_s=0.540 audio_s=0.862 hwm_kb=555904
+ROW engine=pocket-steps5 lang=en threads=2 rep=0 i=12 chars=71 rc=0 proc_cs=302 gen_s=2.002 audio_s=4.560 hwm_kb=619392
+END engine=pocket-steps5 lang=en threads=2 battery_temp=340 thermal_status=0 t=1794673649
+BEGIN engine=kokoro-v1.0 lang=en threads=2 battery_temp=340 thermal_status=0 t=1794673649
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=01 chars=117 rc=0 proc_cs=868 gen_s=6.293 audio_s=6.297 hwm_kb=424588
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=02 chars=106 rc=0 proc_cs=743 gen_s=5.110 audio_s=4.707 hwm_kb=407544
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=03 chars=35 rc=0 proc_cs=434 gen_s=1.974 audio_s=1.911 hwm_kb=419364
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=04 chars=92 rc=0 proc_cs=728 gen_s=4.935 audio_s=4.411 hwm_kb=408272
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=05 chars=26 rc=0 proc_cs=388 gen_s=1.579 audio_s=1.433 hwm_kb=401808
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=06 chars=71 rc=0 proc_cs=605 gen_s=3.766 audio_s=3.466 hwm_kb=421048
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=07 chars=61 rc=0 proc_cs=590 gen_s=3.377 audio_s=3.079 hwm_kb=409352
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=08 chars=27 rc=0 proc_cs=391 gen_s=1.639 audio_s=1.529 hwm_kb=402780
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=09 chars=130 rc=0 proc_cs=886 gen_s=6.579 audio_s=6.321 hwm_kb=452920
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=10 chars=139 rc=0 proc_cs=952 gen_s=7.205 audio_s=6.912 hwm_kb=434128
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=11 chars=19 rc=0 proc_cs=364 gen_s=1.284 audio_s=0.968 hwm_kb=389264
+ROW engine=kokoro-v1.0 lang=en threads=2 rep=0 i=12 chars=71 rc=0 proc_cs=602 gen_s=3.614 audio_s=3.332 hwm_kb=420636
+END engine=kokoro-v1.0 lang=en threads=2 battery_temp=360 thermal_status=0 t=1794673725
+VERIFY_DONE

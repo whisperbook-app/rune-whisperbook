@@ -1,0 +1,22 @@
+{
+  "fixture_version": 1,
+  "purpose": "Authored contextual-name regression: a word that is normally a pronoun can be a fictional character's name. Not a novel-level benchmark.",
+  "cases": [
+    {
+      "id": "en-pronoun-used-as-name",
+      "language": "en",
+      "text": "Chapter 1\n\nThey called the traveler Nobody. Tom waited by the gate. “I will go first,” Nobody said.\n",
+      "expected": [
+        {"contains": "I will go first,", "speaker": "Nobody"}
+      ]
+    },
+    {
+      "id": "fr-pronoun-used-as-name",
+      "language": "fr",
+      "text": "Chapitre 1\n\nOn appelait la voyageuse Personne. Tom attendait près du portail. « Je passerai devant », déclara Personne.\n",
+      "expected": [
+        {"contains": "Je passerai devant", "speaker": "Personne"}
+      ]
+    }
+  ]
+}

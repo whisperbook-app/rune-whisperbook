@@ -1,0 +1,350 @@
+{
+  "record_version": 1,
+  "status": "development-uncommitted",
+  "date": "2026-11-14",
+  "repositories": {
+    "contracts": {
+      "directory": "../whisperbook-contracts",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "7cdf827b8d994128242689ffbcc4a9a26e73f0a55fa38b33ea84662b01cf7c62",
+      "source_file_count": 169
+    },
+    "document": {
+      "directory": "../whisperbook-document",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "93f27dc0f7cfff22443e23d5a5ca69dd05457bd1441855f30af5cd14421c696e",
+      "source_file_count": 17
+    },
+    "cast": {
+      "directory": "../whisperbook-cast",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "15cf98ec11dd9af178683acb9b924abcf913385e0eaf8a458eb322c37ba0d389",
+      "source_file_count": 27
+    },
+    "voice": {
+      "directory": "../whisperbook-voice",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "962a6c81983a576271f0d9c7a1755326232a7a38fa158982a8dfc226c5506a19",
+      "source_file_count": 21
+    },
+    "conductor": {
+      "directory": "../whisperbook-conductor",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "bcc1c4c0ffe8f43754624897bca0a2f1d6c9d38be291d863624324a253a73371",
+      "source_file_count": 47
+    },
+    "android": {
+      "directory": "../whisperbook-android",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "066bd73e67eda58c3cffba35d4ec6d0fa2f689e7abac2144da9a447619652670",
+      "source_file_count": 44
+    },
+    "companion": {
+      "directory": "../whisperbook-companion",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": null,
+      "dirty": true,
+      "remote_count": 0,
+      "source_tree_sha256": "1f2813188359389122c900bda0255ec6728c063c91a7accf8d19ae752cf1a1f7",
+      "source_file_count": 12
+    }
+  },
+  "cast_configuration": {
+    "context_tokens": 2048,
+    "context_window": "nearest 9 or fewer complete source spans, shrunk to token budget",
+    "cpu_threads": 4,
+    "entity_filter": "source-entity-classifier-v1",
+    "entity_filter_batch_candidates": 8,
+    "entity_filter_max_output_tokens": 256,
+    "entity_filter_system_sha256": "624d61c7d40c6916f0ebd4c4139594c6a3e2d5c0bb2c31539bbaed6c59c2b28a",
+    "max_output_tokens": 96,
+    "native_revision": "d81235049384534c167caea52b85a694f6103d14",
+    "neural_operations": [
+      "cast.attribute"
+    ],
+    "prompt": "source-evidence-first-speaker-v2",
+    "rules_operations": [
+      "cast.segment",
+      "cast.mentions",
+      "cast.reconcile",
+      "cast.describe"
+    ],
+    "runtime": "llama-cpp-2@0.1.161",
+    "sampler": "grammar-then-greedy",
+    "system_prompt_sha256": "3148b21c8e2f733d69715509fbe4a705d0ada0b97392904d3247445095b4dfac",
+    "template": "qwen3-instruct2507-chatml-v1",
+    "timeout_seconds_per_invocation": 600,
+    "timeout_seconds_per_utterance": 120
+  },
+  "cast_pack": {
+    "profile": {
+      "profile_id": "neural-qwen3-4b-instruct-q4-v2",
+      "adapter_id": "whisperbook-cast",
+      "adapter_version": "0.1.0",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+          "media_type": "application/vnd.gguf",
+          "byte_length": 2497280736
+        }
+      ],
+      "settings": {}
+    },
+    "source": {
+      "repository": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+      "file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "upstream_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "license": "Apache-2.0",
+      "upstream_revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    },
+    "runtime": {
+      "crate": "llama-cpp-2",
+      "version": "0.1.161",
+      "native_revision": "d81235049384534c167caea52b85a694f6103d14",
+      "backend": "cpu",
+      "threads": 4,
+      "context_tokens": 2048,
+      "max_output_tokens": 96,
+      "sampler": "GBNF candidate/evidence enums, then greedy",
+      "template": "qwen3-instruct2507-chatml-v1",
+      "prompt": "source-evidence-first-speaker-v2",
+      "timeout_seconds_per_utterance": 120,
+      "timeout_seconds_per_invocation": 600,
+      "system_prompt_sha256": "3148b21c8e2f733d69715509fbe4a705d0ada0b97392904d3247445095b4dfac",
+      "entity_filter": "source-entity-classifier-v1",
+      "entity_filter_batch_candidates": 8,
+      "entity_filter_max_output_tokens": 256,
+      "entity_filter_system_sha256": "624d61c7d40c6916f0ebd4c4139594c6a3e2d5c0bb2c31539bbaed6c59c2b28a"
+    },
+    "install": "Store exact GGUF bytes as objects/<sha256> in the host-owned object store and grant the full ArtifactRef. No runtime network or automatic downloads."
+  },
+  "voice_pack": {
+    "pack_id": "supertonic3-int8-2026-05-11",
+    "engine_id": "supertonic3",
+    "profile_id": "supertonic3-v1",
+    "runtime": "sherpa-onnx",
+    "runtime_version": "2.0.1",
+    "license": "OpenRAIL-M (weights); MIT (export code)",
+    "license_url": "https://huggingface.co/supertone-oss-archive/supertonic-3/blob/aafc6e32416a594460b32413efc49d7fe4ce6d46/LICENSE",
+    "sample_rate": 44100,
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "preset_ids": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "files": [
+      {
+        "role": "duration_predictor",
+        "filename": "duration_predictor.int8.onnx",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+          "media_type": "application/octet-stream",
+          "byte_length": 3700147
+        }
+      },
+      {
+        "role": "text_encoder",
+        "filename": "text_encoder.int8.onnx",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+          "media_type": "application/octet-stream",
+          "byte_length": 36416150
+        }
+      },
+      {
+        "role": "vector_estimator",
+        "filename": "vector_estimator.int8.onnx",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+          "media_type": "application/octet-stream",
+          "byte_length": 78400833
+        }
+      },
+      {
+        "role": "vocoder",
+        "filename": "vocoder.int8.onnx",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+          "media_type": "application/octet-stream",
+          "byte_length": 25991073
+        }
+      },
+      {
+        "role": "tts_json",
+        "filename": "tts.json",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+          "media_type": "application/octet-stream",
+          "byte_length": 8253
+        }
+      },
+      {
+        "role": "unicode_indexer",
+        "filename": "unicode_indexer.bin",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+          "media_type": "application/octet-stream",
+          "byte_length": 262144
+        }
+      },
+      {
+        "role": "voice_style",
+        "filename": "voice.bin",
+        "artifact": {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 1,
+          "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+          "media_type": "application/octet-stream",
+          "byte_length": 517168
+        }
+      }
+    ]
+  },
+  "checks": {
+    "path": "artifacts/checks/report.json",
+    "sha256": "1e3a218a5d7739c6f19aca2bb2a89ce715a48ece138144eaa0f1915c3dbe061f",
+    "passed": true
+  },
+  "evidence": [
+    {
+      "path": "artifacts/neural-cast-final/report.json",
+      "sha256": "6dd36ddc23340ec94c633ee9975ced762794d7bd4992311e1795a651ed2479b4"
+    },
+    {
+      "path": "artifacts/neural-cast-name-context/report.json",
+      "sha256": "03facb62e8f2fe48b028727c7d5b93b558e2e9e44b5b44b191418cdaf347db7d"
+    },
+    {
+      "path": "artifacts/neural-pipeline/en/report.json",
+      "sha256": "200e9ba4451f70ecd7996dcdcca4171ed670d163401213733e3461338e7526d1"
+    },
+    {
+      "path": "artifacts/neural-pipeline/fr/report.json",
+      "sha256": "333138f17c8fc8ec6463bf7ac9056e322bcd4950114e56ec4e80d24e28bb0757"
+    },
+    {
+      "path": "artifacts/neural-final-authority/en/report.json",
+      "sha256": "1078efe0ab306eab48b33f318c7c48abe0611a788159028eb2a9c76c5e3cd49e"
+    },
+    {
+      "path": "artifacts/neural-final-authority/fr/report.json",
+      "sha256": "3b0bf7bc36e0c5dca056f2959606c15be6e964b5f320f766f623ec5278b04da1"
+    },
+    {
+      "path": "artifacts/neural-android/final-apk-manifest.json",
+      "sha256": "91cedd4e9ae812bed6b278931dc98e13cc2a256e4d5fb1eafec9e7a11c5d71b0"
+    },
+    {
+      "path": "artifacts/neural-android/root-final-runtime-check.json",
+      "sha256": "2e9c5b1e81a3832c5c903ddbaca8b7cb40c833e3a2973ccc5cf32dcaf1b92e68"
+    },
+    {
+      "path": "artifacts/neural-android/physical-silent-v2-apk.json",
+      "sha256": "37535bdb2e1b99e9d778842e73564289b771c45d265a070e9d146b52fd0b8008"
+    },
+    {
+      "path": "artifacts/neural-android/physical-silent-v2-metrics.json",
+      "sha256": "b4ab52017e4eda76ba7d5bab80c1a020b20e7a044269a8496fea78570924aa09"
+    },
+    {
+      "path": "artifacts/neural-android/final-targeted-emulator.txt",
+      "sha256": "b50b17e367aabf0adb870efafa3aa224da503fab52905321a57e64677ead348e"
+    }
+  ],
+  "semantic_evaluation": {
+    "development": {
+      "rules": {
+        "correct": 4,
+        "total": 10
+      },
+      "neural": {
+        "correct": 5,
+        "total": 10
+      }
+    },
+    "contextual_names": {
+      "rules": {
+        "correct": 2,
+        "total": 2
+      },
+      "neural": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    "general_accuracy_claim": false,
+    "neural_cast_default": false
+  },
+  "apk": {
+    "path": "artifacts/releases/android-app/0.1.0/Whisperbook-Modular-neural-debug-0.1.0.apk",
+    "sha256": "2e1c672495035d49435771d1ad525eca2c8417fc75d53e83dd67f53b76c7df06",
+    "byte_length": 40316069,
+    "application_id": "com.whisperbook.modular.debug",
+    "packaged_native_sha256": {
+      "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "lib/arm64-v8a/libonnxruntime.so": "33847ad43bffe204699fd4a27f7f3603452a8cdaf2f9a44983a0bc31ffcf2da1",
+      "lib/arm64-v8a/libsherpa-onnx-c-api.so": "0eadae93c4d595a26584d7eebde7b397b9a36d01eee3ebc7262e0d34df2fce10",
+      "lib/arm64-v8a/libwhisperbook_bridge.so": "04429070be9c0b9e71b5110958b89ee075c42f741d5b47bb6e0c2612065bd37e",
+      "lib/arm64-v8a/libwhisperbook_document.so": "f1f9d39140d1f6e0300a0d75f8508ad33e233e01822c5db67a14b7e6eb1c268b",
+      "lib/arm64-v8a/libwhisperbook_conductor.so": "948ddfb8faf24f5636535081ec4a180ff49b60671a158d3b2bd491fdffeef4d2",
+      "lib/arm64-v8a/libwhisperbook_voice.so": "c7d40248c60f3a0e9808a46bfd027755573aa03e2055b76682d4ed46b92b516d",
+      "lib/arm64-v8a/libwhisperbook_cast.so": "a349d075a85187bd1f437344e6096adad2bda288608c13a5f4bd135c5a316074"
+    }
+  },
+  "native_bundle": {
+    "path": "artifacts/releases/android-arm64/0.1.0-neural-dev/manifest.json",
+    "sha256": "92c1a2303dbf58b064e2b87f6889dee098961984f75f57190c9e89d19bb797ab"
+  }
+}

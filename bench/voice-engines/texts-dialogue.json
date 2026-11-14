@@ -1,0 +1,23 @@
+{
+  "note": "Original rapid-dialogue lines written for this benchmark: very short turns, questions, exclamations, interruptions, ellipses and interjections.",
+  "en": [
+    "\"Wait.\"",
+    "\"What?\"",
+    "\"Did you hear that?\"",
+    "\"No... no, I didn't hear anything.\"",
+    "\"There! Again!\" she whispered.",
+    "\"Oh, come on, it's just the wind,\" said Tom, though he did not sound sure.",
+    "\"Then why are you shaking?\"",
+    "\"I'm not— I mean, it's cold, that's all.\""
+  ],
+  "fr": [
+    "— Attends.",
+    "— Quoi ?",
+    "— Tu as entendu ?",
+    "— Non... non, je n'ai rien entendu.",
+    "— Là ! Encore ! murmura-t-elle.",
+    "— Oh, allons, ce n'est que le vent, dit Thomas, sans avoir l'air très sûr.",
+    "— Alors pourquoi trembles-tu ?",
+    "— Je ne... enfin, il fait froid, c'est tout."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "record_version": 1,
+  "status": "local-committed-development",
+  "date": "2026-11-14",
+  "published": false,
+  "pushed": false,
+  "repositories": {
+    "contracts": {
+      "directory": "../whisperbook-contracts",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": "1af577854031c63a827559aebb77d2c535045535",
+      "git_tree": "796be83338285ec92add63add7fc448a5da5da67",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "document": {
+      "directory": "../whisperbook-document",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "cd1314375395c1f10a2c9b1d851998434e91bef6",
+      "git_tree": "a946f32276be134a5c69ab9eb87c01efa9f7aefd",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "cast": {
+      "directory": "../whisperbook-cast",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "9a12aafb968a425f88d887d8e9bdf184702648fb",
+      "git_tree": "4e19e8d8d0932267d8205e5bcd87d32dc2b7ad69",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "voice": {
+      "directory": "../whisperbook-voice",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "e5458f25d348851a91ea8caecc2d0ea7fa3d8d2f",
+      "git_tree": "85e661da6da51aee125f50e87afec2695a8fffa2",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "conductor": {
+      "directory": "../whisperbook-conductor",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "7384d73ab90ab00951588a3854d77c06b0ae69e4",
+      "git_tree": "3f69bd4fe3b5aaf3f129a79d8af9683fb39a05e5",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "android": {
+      "directory": "../whisperbook-android",
+      "version": "0.1.1",
+      "branch": "main",
+      "commit": "a33a96beafa1a05fc5a20871b17bf44e45bed6d7",
+      "git_tree": "6aefaead58ac75db7818e6f16f6a4bd2805e91a9",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "companion": {
+      "directory": "../whisperbook-companion",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "8c7b5de21dd8da5c0188f4c30beb4a9f720ab62d",
+      "git_tree": "c1bdfccb035b181fdc820b164d59e43f3a86e2f0",
+      "dirty": false,
+      "remote_count": 0
+    }
+  },
+  "android_apk": {
+    "path": "artifacts/releases/android-app/0.1.1/Whisperbook-Modular-neural-debug-0.1.1.apk",
+    "sha256": "744ff7304a1168dc2ae746a0efbb5dfb714f907e7aecc84d193d18ac04806c36",
+    "byte_length": 39289913,
+    "application_id": "com.whisperbook.modular.debug",
+    "version_name": "0.1.1",
+    "version_code": 2,
+    "packaged_native_sha256": {
+      "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "lib/arm64-v8a/libonnxruntime.so": "33847ad43bffe204699fd4a27f7f3603452a8cdaf2f9a44983a0bc31ffcf2da1",
+      "lib/arm64-v8a/libsherpa-onnx-c-api.so": "0eadae93c4d595a26584d7eebde7b397b9a36d01eee3ebc7262e0d34df2fce10",
+      "lib/arm64-v8a/libwhisperbook_bridge.so": "04429070be9c0b9e71b5110958b89ee075c42f741d5b47bb6e0c2612065bd37e",
+      "lib/arm64-v8a/libwhisperbook_cast.so": "a349d075a85187bd1f437344e6096adad2bda288608c13a5f4bd135c5a316074",
+      "lib/arm64-v8a/libwhisperbook_conductor.so": "948ddfb8faf24f5636535081ec4a180ff49b60671a158d3b2bd491fdffeef4d2",
+      "lib/arm64-v8a/libwhisperbook_document.so": "f1f9d39140d1f6e0300a0d75f8508ad33e233e01822c5db67a14b7e6eb1c268b",
+      "lib/arm64-v8a/libwhisperbook_voice.so": "c7d40248c60f3a0e9808a46bfd027755573aa03e2055b76682d4ed46b92b516d"
+    },
+    "native_libraries_identical_to_prior_functional_apk": true
+  },
+  "validation": {
+    "version_bump": {
+      "tasks": [
+        ":app:assembleDebug",
+        ":app:lintDebug"
+      ],
+      "passed": true,
+      "log": {
+        "path": "../whisperbook-android/build/commit-0.1.1-build.txt",
+        "sha256": "68a8c1e540a10f37785a7567a1c57474f1b2f74ad03a5a4c46f4bdcf7ef4a8f5",
+        "byte_length": 3247
+      },
+      "functional_tests_rerun": false
+    },
+    "prior_functional_evidence": {
+      "path": "docs/releases/neural-2026-11-14.json",
+      "sha256": "7af5e202f8716bc9d7c23ab61418536038f23b8a460287af37a20bc3bb4121af",
+      "byte_length": 12491
+    },
+    "prior_repository_checks": {
+      "path": "artifacts/checks/report.json",
+      "sha256": "1e3a218a5d7739c6f19aca2bb2a89ce715a48ece138144eaa0f1915c3dbe061f",
+      "byte_length": 5791
+    },
+    "scope": "Functional evidence was captured before the initial commits at Android 0.1.0. This commit changes the Android version and release documentation; it preserves the packaged native libraries. The 0.1.1 APK was rebuilt and linted without redeployment."
+  },
+  "device_deployment": {
+    "changed": false,
+    "last_validated_phone_version_name": "0.1.0",
+    "last_validated_phone_version_code": 1,
+    "apk_sha256": "2e1c672495035d49435771d1ad525eca2c8417fc75d53e83dd67f53b76c7df06"
+  },
+  "integration_commit": "The containing integration-repository commit pins this manifest; its own hash is intentionally not embedded."
+}

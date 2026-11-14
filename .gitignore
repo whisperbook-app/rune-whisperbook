@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.cache/
+artifacts/
+target/
+*.log
+.DS_Store
