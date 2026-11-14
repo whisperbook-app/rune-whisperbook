@@ -1,0 +1,331 @@
+{
+  "record_version": 1,
+  "candidate_version": "1.0.1",
+  "recorded_at": "2026-11-14T20:27:21.134712+00:00",
+  "status": "local-implementation-candidate-e2e-deferred",
+  "published": false,
+  "pushed": false,
+  "previous_candidate": {
+    "path": "docs/releases/v1.0.0.json",
+    "sha256": "acbfd60a8404b8af487f27af6273bf4fcfa2d336c8d0a0b577bee609c0de08bf",
+    "byte_length": 12987
+  },
+  "repositories": {
+    "contracts": {
+      "directory": "../whisperbook-contracts",
+      "version": "1.1.0",
+      "branch": "main",
+      "commit": "c01997ed423c58812a798f4af556b17a86d67cd1",
+      "git_tree": "43fe9285a90a3b39e1a39c11f1942cfac327344e",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "document": {
+      "directory": "../whisperbook-document",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": "48467ee03b810bc8848941130279f51fcbcaedda",
+      "git_tree": "2584072449bc56e54a9b394873ea79f16c4dd893",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "cast": {
+      "directory": "../whisperbook-cast",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": "8a029909410a803ffa00a37ab9c250df627b65f0",
+      "git_tree": "09b64a6559e4ea74a1ad678cc770b8c58c0434f2",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "voice": {
+      "directory": "../whisperbook-voice",
+      "version": "1.1.0",
+      "branch": "main",
+      "commit": "936928d2d2c4954403ab541104711e8986d7c86a",
+      "git_tree": "b553d6c56b30b31273d37511b3ee9547c47d3b3d",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "conductor": {
+      "directory": "../whisperbook-conductor",
+      "version": "1.0.0",
+      "branch": "main",
+      "commit": "dae25025de2daf14a40ce052c744b02a83aec118",
+      "git_tree": "1d211a0426d8ca77ba21f32225d0077c86196565",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "android": {
+      "directory": "../whisperbook-android",
+      "version": "1.0.1",
+      "branch": "main",
+      "commit": "3ec7405fceae02081449700740ffbc5cf5259dd3",
+      "git_tree": "4529be6deddc787fbcc07acc41ba150bf5425cc5",
+      "dirty": false,
+      "remote_count": 0
+    },
+    "companion": {
+      "directory": "../whisperbook-companion",
+      "version": "0.1.0",
+      "branch": "main",
+      "commit": "8c7b5de21dd8da5c0188f4c30beb4a9f720ab62d",
+      "git_tree": "c1bdfccb035b181fdc820b164d59e43f3a86e2f0",
+      "dirty": false,
+      "remote_count": 0
+    }
+  },
+  "contract_package_version": "1.1.0",
+  "apk": {
+    "path": "artifacts/releases/android-app/1.0.1/Whisperbook-Modular-1.0.1-debug.apk",
+    "sha256": "33ebf6c076915f8fa6378a0d7d26e9a27628a7c6801377f09e4c52120629d361",
+    "byte_length": 42844665,
+    "version_name": "1.0.1",
+    "version_code": 7,
+    "application_id": "com.whisperbook.modular.debug",
+    "debuggable": true,
+    "installed": false,
+    "model_weights_bundled": false
+  },
+  "instrumentation_apk": {
+    "path": "artifacts/releases/android-app/1.0.1/Whisperbook-Modular-1.0.1-androidTest.apk",
+    "sha256": "3a0c3187571283fa5493ac25c0469cc974e251459f98b08ad2fd577c98701ed5",
+    "byte_length": 517118,
+    "compiled": true,
+    "executed_for_this_candidate": false
+  },
+  "native_bundle": {
+    "path": "artifacts/releases/android-arm64/1.0.0/manifest.json",
+    "sha256": "47ddae376b9581d55cd4f90763016937562652736cc3dd188791f03dc02f64b8",
+    "byte_length": 30919,
+    "reused_unchanged": true
+  },
+  "native_in_apk": {
+    "released_processor_and_runtime_files_byte_identical": 7,
+    "elf_libraries_16k_aligned": 9,
+    "zip_alignment_passed": true,
+    "details": {
+      "path": "artifacts/acceptance-1.0.1/apk-native.json",
+      "sha256": "d9559e855253ac889e315d2fc820644dcc8857bf8e6efa5a1aaa3f2ac72f95e5",
+      "byte_length": 1991
+    },
+    "zipalign_log": {
+      "path": "artifacts/acceptance-1.0.1/zipalign.txt",
+      "sha256": "30f60579c56ea3d3151e10e460759f99c8a28858504b332f88b8c5043ec63e26",
+      "byte_length": 16755
+    }
+  },
+  "models": {
+    "english_voice": {
+      "pack_id": "supertonic3-int8-2026-05-11",
+      "profile_id": "supertonic3-v1",
+      "files": [
+        {
+          "role": "duration_predictor",
+          "filename": "duration_predictor.int8.onnx",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+            "media_type": "application/octet-stream",
+            "byte_length": 3700147
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx"
+        },
+        {
+          "role": "text_encoder",
+          "filename": "text_encoder.int8.onnx",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+            "media_type": "application/octet-stream",
+            "byte_length": 36416150
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx"
+        },
+        {
+          "role": "vector_estimator",
+          "filename": "vector_estimator.int8.onnx",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+            "media_type": "application/octet-stream",
+            "byte_length": 78400833
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx"
+        },
+        {
+          "role": "vocoder",
+          "filename": "vocoder.int8.onnx",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+            "media_type": "application/octet-stream",
+            "byte_length": 25991073
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx"
+        },
+        {
+          "role": "tts_json",
+          "filename": "tts.json",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+            "media_type": "application/octet-stream",
+            "byte_length": 8253
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json"
+        },
+        {
+          "role": "unicode_indexer",
+          "filename": "unicode_indexer.bin",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+            "media_type": "application/octet-stream",
+            "byte_length": 262144
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin"
+        },
+        {
+          "role": "voice_style",
+          "filename": "voice.bin",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+            "media_type": "application/octet-stream",
+            "byte_length": 517168
+          },
+          "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin"
+        }
+      ]
+    },
+    "french_voice": {
+      "pack_id": "piper-fr-siwis-tom-v1",
+      "profile_id": "piper-fr-v1",
+      "files": [
+        {
+          "role": "siwis",
+          "filename": "vits-piper-fr_FR-siwis-medium.tar.bz2",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b",
+            "media_type": "application/octet-stream",
+            "byte_length": 67207459
+          }
+        },
+        {
+          "role": "tom",
+          "filename": "vits-piper-fr_FR-tom-medium.tar.bz2",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "3d8258ef8466b5d5f2cc46c06e1415d3d01c9cbaeed8b6d5b3d152073672472c",
+            "media_type": "application/octet-stream",
+            "byte_length": 67202955
+          }
+        }
+      ]
+    },
+    "cast": {
+      "pack_id": "qwen3-4b-instruct-q4-2026-11-14",
+      "profile_id": "neural-qwen3-4b-instruct-q4-v3",
+      "files": [
+        {
+          "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "url": "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "artifact": {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 1,
+            "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+            "media_type": "application/vnd.gguf",
+            "byte_length": 2497280736
+          }
+        }
+      ]
+    }
+  },
+  "verification": {
+    "jvm_tests": {
+      "passed": 29,
+      "report": {
+        "path": "artifacts/acceptance-1.0.1/jvm-tests.json",
+        "sha256": "9b8564e46a6b95633bcb3159dbafb8d4ca608f37701277e47838ad66cd98aa92",
+        "byte_length": 1782
+      }
+    },
+    "focused_compilation_and_lint": {
+      "passed": true,
+      "tasks": [
+        "testDebugUnitTest",
+        "compileDebugKotlin",
+        "compileDebugAndroidTestKotlin",
+        "lintDebug"
+      ],
+      "log": {
+        "path": "artifacts/acceptance-1.0.1/focused-checks.log",
+        "sha256": "885d7888fd4a86a098ad552646fa4755e7d98688412380ef5c0b71e76938b897",
+        "byte_length": 3234
+      }
+    },
+    "android_apk_assembly": {
+      "passed": true,
+      "tasks": [
+        "assembleDebug",
+        "assembleDebugAndroidTest"
+      ],
+      "log": {
+        "path": "artifacts/acceptance-1.0.1/android-apk-build.txt",
+        "sha256": "0822bbf5517821836eb0bb30d6eaed190d7f795a6896fbcc072d4d50a0051474",
+        "byte_length": 4237
+      }
+    },
+    "source_audit": {
+      "path": "artifacts/acceptance-1.0.1/source-audit.json",
+      "sha256": "3121523cd9703ca1f549051848e87d233a4d889ff4638867e66ed400c1a72a3a",
+      "byte_length": 344
+    },
+    "unchanged_module_checks": {
+      "reference": {
+        "path": "docs/releases/v1.0.0.json",
+        "sha256": "acbfd60a8404b8af487f27af6273bf4fcfa2d336c8d0a0b577bee609c0de08bf",
+        "byte_length": 12987
+      },
+      "rerun": false,
+      "reason": "All seven non-Android source commits and native processor/runtime artifacts are unchanged."
+    }
+  },
+  "app_acceptance": {
+    "status": "deferred_by_owner",
+    "this_candidate_installed": false,
+    "this_candidate_runtime_tested": false,
+    "task_emulator": "stopped",
+    "app": "force-stopped",
+    "phone_actions_during_this_continuation": 0,
+    "earlier_1_0_0_bounded_results": {
+      "path": "artifacts/acceptance-1.0.0/bounded-results.json",
+      "sha256": "01f6adb0a6792ccc878c6e3267726e6a7d5ef52164e32891a3796cfb6179cf0e",
+      "byte_length": 3028
+    },
+    "earlier_1_0_0_failure": "A stale worker overwrote a newer requested chapter. The 1.0.1 fix has JVM coverage and source review; its app-level rerun is deferred.",
+    "pending": [
+      "Progressive three-chapter Cast/Voice handoffs, order and requested-chapter priority",
+      "Real pause/seek/cold-resume and voice-replacement playback boundaries",
+      "Worker-death recovery preserving adopted takes, corrections and cursor",
+      "Complete EN/FR PDF/EPUB import, correction, Undo and library reopen journey",
+      "Visual sentence highlighting and full model-setup/UI acceptance"
+    ],
+    "checklist": "docs/releases/v1-release-gates.md"
+  },
+  "integration_record": "The containing integration commit pins this record; its own hash is intentionally not embedded.",
+  "preserved_parallel_work": "Separate benchmark, ADR and architecture-review edits in the integration workspace are excluded."
+}

@@ -4,7 +4,11 @@ The earlier 0.1.1 and 0.2 app checks used an ARM64 Android emulator with 16 KB p
 
 ## Current verification scope
 
-After the 0.2 checks, the owner deferred further app end-to-end testing. The task emulator is stopped. Implementation, focused module tests, JVM tests, native cross-compilation and APK builds may continue toward the 1.0.0 candidate. Progressive chapter handoff, the corrected full playback timeline, and the replacement French voice route require later app acceptance; they must not be reported as passing end-to-end checks now.
+The owner has deferred further app end-to-end and UI testing. The app was force-stopped and the task emulator was shut down. Focused module tests, JVM tests, source review, compilation and APK assembly may continue; no further app installation or acceptance run is authorized by the current testing scope.
+
+Existing logs for the exact archived 1.0.0 APK record successful French pack activation, offline English/French neural TTS with actual Media3 playback, and offline Qwen attribution plus neural TTS/playback in both languages. Both playback fixtures verified exact-take heard coverage, but contain only one chapter per language. They do not establish progressive handoffs, seek/replacement boundaries, visual highlighting or the complete UI journey. Their logs are retained under `artifacts/acceptance-1.0.0/`.
+
+A separate 1.0.0 regression reproduced a stale worker overwriting a newer requested chapter. The subsequent 1.0.1 fix has focused JVM coverage; its app-level rerun remains deferred. The [1.0.1 candidate record](v1.0.1.md) separates this change from the earlier 1.0.0 runtime evidence.
 
 ## Acceptance
 
