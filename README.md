@@ -2,9 +2,9 @@
 
 Android-first, offline audiobook preparation with independently replaceable document, cast and voice processors. This repository owns architecture and integration tests. It contains **no shared product runtime**.
 
-The integration workspace is version 0.1.0 and the Android app is version 0.1.1. The seven sibling repositories have independent Git histories, builds, tests and release boundaries. Initial feature commits are local; nothing has been published or pushed.
+The integration workspace and Android app are **1.0.0 candidates**. The seven sibling repositories retain independent Git histories, builds, tests and release boundaries. Feature commits and artifacts are local; nothing has been published or pushed. The owner deferred further app end-to-end testing: builds and focused checks pass, while final app acceptance remains pending.
 
-The [debug APK](../whisperbook-android/app/build/outputs/apk/debug/app-debug.apk) is assembled from independently built native processors. [Neural verification](docs/verification-neural.md) records actual offline inference and measured limitations; [baseline verification](docs/verification.md) retains the original system-voice slice.
+The [1.0.0 debug APK](artifacts/releases/android-app/1.0.0/Whisperbook-Modular-1.0.0-debug.apk) contains independently built native processors. [Candidate notes](docs/releases/v1.0.0.md) and the [pinned manifest](docs/releases/v1.0.0.json) identify its sources, hashes, focused checks and deferred acceptance. [Earlier neural verification](docs/verification-neural.md) and [baseline verification](docs/verification.md) retain historical evidence at their stated versions.
 
 | Project | Role |
 |---|---|
@@ -27,20 +27,20 @@ for module in document cast voice conductor companion; do
   cargo build --locked --manifest-path ../whisperbook-$module/Cargo.toml
 done
 uv sync --group dev
-uv run pytest
+uv run pytest tests/test_model_artifacts.py tests/test_pipeline.py::test_independent_repositories
 ```
 
-`workspace.json` locates the sibling checkouts. The suite requires their debug executables. It validates every exchanged event and artifact against the independent contracts, checks JCS bytes and SHA-256 references, verifies streamed PCM equals committed takes, and runs real processors over certificate-verified HTTPS. Diagnostic tones are intentionally used for repeatable protocol tests and do not count as narration quality.
+`workspace.json` locates the sibling checkouts. The focused command above checks artifact integrity and repository isolation. The full `uv run pytest` suite additionally requires processor debug executables and exercises exchanged contracts, JCS bytes, PCM timelines and certificate-verified HTTPS. Full pipeline/app runs are deferred for this candidate; prior results do not establish acceptance of the updated application. Diagnostic tones test protocol behavior and do not count as narration quality.
 
-To retain a complete English/French pipeline evidence set:
+When full pipeline testing resumes, an explicit diagnostic English/French evidence run is available:
 
 ```sh
 uv run python scripts/pipeline.py --output artifacts/pipeline
 ```
 
-On macOS, `--speech --output artifacts/speech` selects the explicit installed-system speech baseline. The neural Voice processor now runs **Supertonic 3 INT8 through sherpa-onnx 2.0.1**, with English/French and ten preset voices. Cast adds **Qwen3-4B-Instruct-2507 Q4_K_M through llama.cpp** for speaker-attribution proposals. Segmentation, mention proposals and descriptions retain their explicit rule-based implementation; no custom classifier was trained.
+On macOS, `--speech --output artifacts/speech` selects the explicit installed-system baseline. New English app books use **Supertonic 3 INT8 through sherpa-onnx 2.0.1**, with ten presets. New French books use **Piper Siwis and Tom through a separately loaded 1.13.8 C API**, sharing the same pinned ONNX Runtime bytes. [French model research](docs/research/2026-11-14-french-tts-route.md) records the matched host comparison and its limits. Voice 1.1 explicitly realizes supported numbers/abbreviations while preserving old profiles. Cast uses **Qwen3-4B-Instruct-2507 Q4_K_M through llama.cpp** for constrained speaker proposals; segmentation, mentions and descriptions remain rule based. No custom classifier weights were trained.
 
-The [TTS research](docs/research/2026-11-14-neural-tts.md) and [Cast research](docs/research/2026-11-14-local-cast-model.md) identify exact artifacts, runtime choices and limitations. Weights are installed separately and verified against pinned digests. Inference uses local native APIs. Android exposes Models setup, verified downloads or local imports, and an explicit baseline selection; missing models never silently switch engines. Neural speaker inference is an experimental opt-in and includes a model check of proposed character names. Selected neural Cast remains local when document processing is offloaded to a companion; the UI explains this route.
+The [initial TTS research](docs/research/2026-11-14-neural-tts.md), [current French decision](docs/adr/0015-french-piper-candidate.md) and [Cast research](docs/research/2026-11-14-local-cast-model.md) identify artifacts and limitations. Weights are separate verified downloads/imports. Android exposes model setup and explicit alternatives; missing packs never silently switch engines. Existing books retain their profiles and takes. Neural Cast v3 remains experimental and opt-in, with evidence/identity guards and editable Unknown results. Its authored development results are 8/10 core cases and 8/8 safety cases, with two valid speakers left Unknown; these are not a novel-level accuracy estimate. Selected neural Cast stays local when Document work is offloaded.
 
 `scripts/neural_eval.py` compares actual Cast inference with the rules on authored English/French cases. `scripts/neural_book.py` exercises the real model processors through the same artifact contracts, and `scripts/authority_smoke.py` checks adoption and correction of their audio. These commands use release builds for model inference. Successful JSON validation is reported separately from correct speaker identification.
 
@@ -51,11 +51,11 @@ Android's `scripts/build-native.sh` is a development source-build convenience. I
 ```sh
 uv run python scripts/package_native.py
 python ../whisperbook-android/scripts/install-native.py \
-  artifacts/releases/android-arm64/0.1.0-dev/manifest.json \
+  artifacts/releases/android-arm64/1.0.0/manifest.json \
   --sha256 MANIFEST_DIGEST_FROM_TRUSTED_RELEASE_METADATA
 ```
 
-The installer verifies the manifest and every binary/header/license before replacing installed libraries. No sibling sources are needed to consume that bundle. The current development bundle records uncommitted source-tree identities and exact binary hashes; it is not presented as a published release.
+The installer verifies the manifest, binaries, headers and notices before replacing installed libraries. No sibling sources are needed to consume the bundle. The 1.0.0 bundle pins clean committed processor sources and seven exact binary artifacts, all retained byte-for-byte in the APK. This is a local implementation candidate, not a published or app-accepted release.
 
 The debug application ID is `com.whisperbook.modular.debug`, separate from the earlier application. See the Android README for SDK/NDK, Gradle, installation and device-test commands.
 
@@ -67,4 +67,4 @@ The debug application ID is `com.whisperbook.modular.debug`, separate from the e
 - `scripts/authority_smoke.py` verifies real-speech take adoption, source-anchored text correction, rejection of obsolete audio and preservation of unaffected takes. Each command uses a new conductor process.
 - `artifacts/` contains local test reports, stores, recordings and native bundles; it is ignored by Git. Authored fixtures are under `fixtures/`.
 
-The app supports sentence/phrase boundaries. It does not claim word alignment, OCR, arbitrary PDF layout accuracy, human-rated neural speech quality, novel-level attribution accuracy or uninterrupted generation after Android force-stop. Unsupported semantics return explicit errors; output readiness never substitutes for an accepted conductor receipt.
+The reader implements chapter selection, source-mapped text/speaker/voice corrections and Undo, per-book profile pins, progressive chapter work, saved-position playback, conservative signal screening and reversible archival. Sentence/phrase boundaries are supported. Word alignment, OCR, arbitrary PDF layouts, general voice/attribution quality, uninterrupted generation after force-stop, automatic storage eviction and remote neural narration remain outside this candidate. Revised playback, progressive service handoff and Android French Piper acceptance are still pending under the [deferred checklist](docs/releases/v1-release-gates.md).

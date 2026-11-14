@@ -17,8 +17,8 @@ QWEN_REF = {
     "media_type": "application/vnd.gguf", "byte_length": 2497280736,
 }
 QWEN_PROFILE = {
-    "profile_id": "neural-qwen3-4b-instruct-q4-v2", "adapter_id": "whisperbook-cast",
-    "adapter_version": "0.1.0", "model_assets": [QWEN_REF], "settings": {},
+    "profile_id": "neural-qwen3-4b-instruct-q4-v3", "adapter_id": "whisperbook-cast",
+    "adapter_version": "1.0.0", "model_assets": [QWEN_REF], "settings": {},
 }
 
 

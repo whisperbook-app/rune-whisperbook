@@ -1,12 +1,12 @@
 # Contract-first implementation handshake
 
-Status: implementation in progress. This is the integration workspace, not a shared runtime.
+Status: release verification in progress. This is the integration workspace, not a shared runtime.
 
 ## Ownership
 
 Sibling repositories: `whisperbook-contracts`, `whisperbook-document`, `whisperbook-cast`, `whisperbook-voice`, `whisperbook-conductor`, `whisperbook-android`, `whisperbook-companion`. Each is an independent Git repository. Processor crates must not depend on sibling implementation crates. Hosts invoke released interfaces. No common authored runtime/SDK/store implementation. Third-party libraries and schema-generated DTOs are permitted.
 
-The contracts owner publishes the normative schemas and examples first. Owners coordinate operation payloads with that owner before integration. Rust is the implementation default. Each repository owns its own tests and CLI/runtime glue. No commits or remote creation during the initial implementation; report the actual verification state.
+The contracts owner publishes the normative schemas and examples first. Owners coordinate operation payloads with that owner before integration. Rust is the implementation default. Each repository owns its own tests and CLI/runtime glue. Completed features are committed locally after validation. Each Android commit bumps both application version fields. Repository creation and feature commits do not imply publishing or pushing.
 
 ## Transport-independent v1 baseline
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import argparse
 import json
 import os
 import subprocess
@@ -68,4 +69,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT,
+                        help="Separate evidence directory; existing files in it may be replaced")
+    OUTPUT = parser.parse_args().output.resolve()
     raise SystemExit(main())

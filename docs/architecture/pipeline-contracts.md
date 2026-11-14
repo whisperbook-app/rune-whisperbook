@@ -2,6 +2,8 @@
 
 The normative contracts are in the independent [whisperbook-contracts repository](../../../whisperbook-contracts/README.md). This integration guide replaces the old shared-core vocabulary; [v0 is archived](../archive/2026-11-14-pipeline-contracts-v0.md). Exact fields live in schemas, and semantic rules live in that repository's docs. There is no shared executable transport, database, scheduler or inference SDK.
 
+The current schema package is 1.1.0. Operation, artifact and implementation versions remain independent. Conductor snapshot 2 includes explicit chapter selection, correction activation/history and accepted character anchors; the original snapshot 1 remains frozen. Chapter selection and Undo use negotiated command features. This package version does not imply that older processor implementations support newly required behavior.
+
 ## Entry points
 
 Processors expose `describe() -> Capabilities` and `execute(TypedRequest, ExecutionContext) -> EventStream`. The CLI adapter is `describe` or `execute --store PATH`, reading one invocation from stdin and writing NDJSON events to stdout. Native interfaces exchange UTF-8 JSON using independently versioned C ABI allocation/free pairs, never Rust object layouts. The host supplies storage, grants, cancellation and resource limits outside portable artifact identity.
@@ -55,3 +57,5 @@ Host observation cursors are durable ledger positions, not portable event sequen
 Schemas use JSON Schema 2020-12. Unknown optional descriptive artifact metadata is tolerated where the schema permits it; unknown required semantics are rejected. Breaking coordinate, dependency, normalization or lifecycle changes require operation/schema version negotiation. Renaming a type does not establish compatibility.
 
 Each module runs its own fixture tests. The integration workspace executes the real binaries, validates every event and referenced artifact, verifies canonical bytes and UTF-8/sample boundaries, and compares durable streamed PCM with final takes. HTTPS tests use real processors, certificate verification, duplicate submission, scoped transfer and restart recovery. Diagnostic audio only verifies the protocol; actual system-speech tests are reported separately.
+
+The 1.0.0 Android candidate pins an explicit compatible source/binary tuple and retains processor/runtime bytes inside its APK. Focused module/JVM checks and native assembly were repeated after the latest changes. Full pipeline and app acceptance remain deferred at the owner's request; historical integration results are not described as a pass of the updated candidate.

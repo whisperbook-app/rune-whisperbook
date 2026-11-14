@@ -1,6 +1,6 @@
 [project]
 name = "whisperbook-integration"
-version = "0.1.0"
+version = "1.0.0"
 description = "Black-box verification of independently built Whisperbook modules"
 requires-python = ">=3.11"
 dependencies = ["jsonschema>=4.23,<5", "referencing>=0.35,<1", "rfc8785>=0.1.4,<1"]
