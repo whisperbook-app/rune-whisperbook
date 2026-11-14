@@ -2,9 +2,9 @@
 
 Android-first, offline audiobook preparation with independently replaceable document, cast and voice processors. This repository owns architecture and integration tests. It contains **no shared product runtime**.
 
-The Android app is a **1.0.1 implementation candidate**. The seven sibling repositories retain independent Git histories, builds, tests and release boundaries. Feature commits and artifacts are local; nothing has been published or pushed. Further app end-to-end testing is deferred by the owner; the task emulator is stopped. Focused checks continue, while full app acceptance remains pending.
+The Android app has passed **local acceptance as 1.0.2** and is installed on the phone. The seven sibling repositories retain independent Git histories, builds, tests and release boundaries. Feature commits and artifacts are local; nothing has been published or pushed. Offline English/French inference and playback, fourteen targeted emulator cases, and the visible import/correction/voice/spoiler controls have passed within the documented bounds.
 
-The [1.0.1 debug APK](artifacts/releases/android-app/1.0.1/Whisperbook-Modular-1.0.1-debug.apk) contains independently built native processors. [Candidate notes](docs/releases/v1.0.1.md) and the [pinned manifest](docs/releases/v1.0.1.json) identify its sources, hashes, focused checks and deferred acceptance. Before the latest deferral, bounded offline English/French attribution, synthesis and Media3 tests passed on the [1.0.0 candidate](docs/releases/v1.0.0.json); those results do not qualify the newer app or its progressive/UI flows. [Earlier neural verification](docs/verification-neural.md) and [baseline verification](docs/verification.md) retain historical evidence at their stated versions.
+The [1.0.2 debug APK](artifacts/releases/android-app/1.0.2/Whisperbook-Modular-1.0.2-debug.apk) contains independently built native processors. [Acceptance notes](docs/releases/v1.0.2.md) and the [pinned manifest](docs/releases/v1.0.2.json) identify exact sources, installed hashes, test versions and retained failures. The physical full-neural run used 1.0.1; 1.0.2 preserves its production code and processor/model artifacts and adds tested acceptance tooling plus a version bump. [Earlier neural verification](docs/verification-neural.md) and [baseline verification](docs/verification.md) retain historical evidence at their stated versions.
 
 | Project | Role |
 |---|---|
@@ -30,9 +30,9 @@ uv sync --group dev
 uv run pytest tests/test_model_artifacts.py tests/test_pipeline.py::test_independent_repositories
 ```
 
-`workspace.json` locates the sibling checkouts. The focused command above checks artifact integrity and repository isolation. The full `uv run pytest` suite additionally requires processor debug executables and exercises exchanged contracts, JCS bytes, PCM timelines and certificate-verified HTTPS. Full pipeline/app runs are deferred for this candidate; prior results do not establish acceptance of the updated application. Diagnostic tones test protocol behavior and do not count as narration quality.
+`workspace.json` locates the sibling checkouts. The focused command above checks artifact integrity and repository isolation. The full `uv run pytest` suite additionally requires processor debug executables and exercises exchanged contracts, JCS bytes, PCM timelines and certificate-verified HTTPS. Current local runtime acceptance is recorded separately from this diagnostic suite. Diagnostic tones test protocol behavior and do not count as narration quality.
 
-When full pipeline testing resumes, an explicit diagnostic English/French evidence run is available:
+An explicit diagnostic English/French evidence run is also available:
 
 ```sh
 uv run python scripts/pipeline.py --output artifacts/pipeline
@@ -55,7 +55,7 @@ python ../whisperbook-android/scripts/install-native.py \
   --sha256 MANIFEST_DIGEST_FROM_TRUSTED_RELEASE_METADATA
 ```
 
-The installer verifies the manifest, binaries, headers and notices before replacing installed libraries. No sibling sources are needed to consume the bundle. The 1.0.0 bundle pins clean committed processor sources and seven exact binary artifacts, all retained byte-for-byte in the APK. This is a local implementation candidate, not a published or app-accepted release.
+The installer verifies the manifest, binaries, headers and notices before replacing installed libraries. No sibling sources are needed to consume the bundle. The unchanged 1.0.0 native bundle pins clean committed processor sources and seven exact binary artifacts, all retained byte-for-byte in the locally accepted 1.0.2 APK. Nothing has been published.
 
 The debug application ID is `com.whisperbook.modular.debug`, separate from the earlier application. See the Android README for SDK/NDK, Gradle, installation and device-test commands.
 
@@ -67,4 +67,4 @@ The debug application ID is `com.whisperbook.modular.debug`, separate from the e
 - `scripts/authority_smoke.py` verifies real-speech take adoption, source-anchored text correction, rejection of obsolete audio and preservation of unaffected takes. Each command uses a new conductor process.
 - `artifacts/` contains local test reports, stores, recordings and native bundles; it is ignored by Git. Authored fixtures are under `fixtures/`.
 
-The reader implements chapter selection, source-mapped text/speaker/voice corrections and Undo, per-book profile pins, progressive chapter work, saved-position playback, conservative signal screening and reversible archival. Sentence/phrase boundaries are supported. Word alignment, OCR, arbitrary PDF layouts, general voice/attribution quality, uninterrupted generation after force-stop, automatic storage eviction and remote neural narration remain outside this candidate. Progressive service handoffs, pause/seek/replacement boundaries and complete UI acceptance remain pending under the [deferred checklist](docs/releases/v1-release-gates.md).
+The reader implements chapter selection, source-mapped text/speaker/voice corrections and Undo, per-book profile pins, progressive chapter work, saved-position playback, conservative signal screening and reversible archival. Sentence/phrase boundaries are supported. Word alignment, OCR, arbitrary PDF layouts, general voice/attribution quality, uninterrupted generation after force-stop, automatic storage eviction and remote neural narration remain outside this release. The [acceptance gates](docs/releases/v1-release-gates.md) and exact versioned evidence describe what was tested.
