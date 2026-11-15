@@ -115,7 +115,83 @@ def package(destination: Path) -> dict:
     return {"manifest": str(destination / "manifest.json"), "sha256": hashlib.sha256(data).hexdigest()}
 
 
+def compose(destination: Path, base_manifest: Path, expected_digest: str,
+            replacements: list[str]) -> dict:
+    """Keep immutable released modules while replacing explicitly built modules."""
+    data = base_manifest.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("Base manifest digest mismatch")
+    manifest = json.loads(data)
+    owners = {"document", "cast", "voice", "conductor"}
+    if (manifest.get("bundle_version") != 1 or manifest.get("target") != "aarch64-linux-android"
+            or {m["module_id"] for m in manifest["modules"]} != {f"whisperbook-{o}" for o in owners}):
+        raise ValueError("Unsupported base bundle")
+    if replacements != ["conductor"]:
+        raise ValueError("This composition route replaces only Conductor; runtime dependencies remain pinned")
+    if destination.exists() and any(destination.iterdir()):
+        raise ValueError("Composition destination must be empty")
+
+    def checked_file(record: dict) -> Path:
+        relative = Path(record["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Unsafe base bundle path")
+        source = base_manifest.parent / relative
+        if source.is_symlink() or not source.is_file():
+            raise ValueError("Missing regular base bundle file")
+        with source.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if source.stat().st_size != record["byte_length"] or digest != record["sha256"]:
+            raise ValueError("Base bundle file digest/length mismatch")
+        return source
+
+    records = [f for m in manifest["modules"] for f in m["files"]]
+    records += manifest.get("native_dependencies", []) + manifest.get("runtime_notices", [])
+    # Validate the complete trusted release before creating any output.
+    verified = {record["path"]: checked_file(record) for record in records}
+    destination.mkdir(parents=True, exist_ok=True)
+    for relative, source in verified.items():
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    for owner in replacements:
+        repository = ROOT.parent / f"whisperbook-{owner}"
+        library = ROOT.parent / "whisperbook-android/app/src/main/jniLibs/arm64-v8a" / f"libwhisperbook_{owner}.so"
+        files = []
+        for source, relative in [(library, f"lib/{library.name}"),
+                                 (repository / "include" / f"whisperbook_{owner}.h", f"include/whisperbook_{owner}.h"),
+                                 (repository / "LICENSE", f"licenses/{owner}.txt")]:
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+            with target.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            files.append({"path": relative, "sha256": digest, "byte_length": target.stat().st_size})
+        old = next(m for m in manifest["modules"] if m["module_id"] == f"whisperbook-{owner}")
+        old.update(version=tomllib.loads((repository / "Cargo.toml").read_text())["package"]["version"],
+                   source=source_identity(repository), files=files)
+    manifest["contract_version"] = json.loads((ROOT / "workspace.json").read_text())["contract_version"]
+    manifest["base_bundle"] = {"sha256": expected_digest, "replaced_modules": replacements}
+    manifest["release_status"] = "local-committed" if all(
+        m.get("source", {}).get("commit") and not m["source"].get("dirty", True)
+        for m in manifest["modules"]) else "development-uncommitted"
+    output = json.dumps(manifest, sort_keys=True, indent=2).encode() + b"\n"
+    (destination / "manifest.json").write_bytes(output)
+    digest = hashlib.sha256(output).hexdigest()
+    (destination / "manifest.sha256").write_text(digest + "  manifest.json\n")
+    return {"manifest": str(destination / "manifest.json"), "sha256": digest}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/releases/android-arm64/1.0.0")
-    print(json.dumps(package(parser.parse_args().output.resolve())))
+    parser.add_argument("--base-manifest", type=Path)
+    parser.add_argument("--base-sha256")
+    parser.add_argument("--replace-module", choices=["conductor"], action="append")
+    args = parser.parse_args()
+    if any([args.base_manifest, args.base_sha256, args.replace_module]):
+        if not all([args.base_manifest, args.base_sha256, args.replace_module]):
+            parser.error("Composition requires --base-manifest, --base-sha256 and --replace-module")
+        result = compose(args.output.resolve(), args.base_manifest.resolve(), args.base_sha256, args.replace_module)
+    else:
+        result = package(args.output.resolve())
+    print(json.dumps(result))

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import subprocess
 import time
 import wave
@@ -57,6 +58,12 @@ class Pipeline:
         self.verified_binary_artifacts: dict[tuple, tuple] = {}
 
     def binary(self, owner: str) -> Path:
+        released = os.environ.get(f"WHISPERBOOK_{owner.upper()}_BINARY")
+        if released:
+            binary = Path(released).resolve()
+            if not binary.is_file():
+                raise RuntimeError(f"Released {owner} binary is missing: {binary}")
+            return binary
         entry = WORKSPACE["repositories"][owner]
         binary = (ROOT / entry["directory"] / "target" / "debug" / entry["binary"]).resolve()
         if not binary.is_file():

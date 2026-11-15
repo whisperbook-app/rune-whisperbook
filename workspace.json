@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "release_status": "candidate-e2e-deferred",
-  "contract_version": "1.1.0",
+  "release_status": "candidate-validation",
+  "contract_version": "1.2.0",
   "repositories": {
     "contracts": {
       "directory": "../whisperbook-contracts",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "document": {
       "directory": "../whisperbook-document",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "binary": "whisperbook-document"
     },
     "cast": {
       "directory": "../whisperbook-cast",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "binary": "whisperbook-cast"
     },
     "voice": {
@@ -24,12 +24,12 @@
     },
     "conductor": {
       "directory": "../whisperbook-conductor",
-      "version": "1.0.0",
+      "version": "1.1.6",
       "binary": "whisperbook-conductor"
     },
     "android": {
       "directory": "../whisperbook-android",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "companion": {
       "directory": "../whisperbook-companion",
