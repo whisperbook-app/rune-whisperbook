@@ -1,0 +1,5513 @@
+{
+ "args": {
+  "books": "frd",
+  "runs": "accept-all",
+  "chapters": 12,
+  "hear": "all",
+  "work": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/bkw",
+  "out": "/Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e/results",
+  "debug": false
+ },
+ "texts": {
+  "en": {
+   "chapters": 12,
+   "illustration_blocks_removed": 34,
+   "first_line": "It is a truth universally acknowledged, that a sin",
+   "bytes": 102121,
+   "words": 17846
+  },
+  "fr": {
+   "chapters": 12,
+   "first_marker": "I / Marseille.--L'arrivée.",
+   "bytes": 239502,
+   "words": 39104
+  },
+  "frd": {
+   "chapters": 12,
+   "first_marker": "I / Marseille.--L'arrivée.",
+   "paragraph_initial_dashes_rewritten": 863,
+   "bytes": 241228,
+   "words": 39967
+  }
+ },
+ "session": {
+  "book": "frd",
+  "run": "accept-all",
+  "chapters": 12,
+  "hear": "all",
+  "document_secs": 1.08,
+  "document": {
+   "reading_schema_version": 2,
+   "blocks": 1693,
+   "chapters": 12,
+   "chapter_titles": [
+    "I  Marseille.--L'arrivée.",
+    "II  Le père et le fils.",
+    "III  Les Catalans.",
+    "IV  Complot.",
+    "V  Le repas des fiançailles.",
+    "VI  Le substitut du procureur du roi.",
+    "VII  L'interrogatoire.",
+    "VIII  Le château d'If.",
+    "IX  Le soir des fiançailles.",
+    "X  Le petit cabinet des Tuileries.",
+    "XI  L'Ogre de Corse.",
+    "XII  Le père et le fils."
+   ],
+   "roles": {
+    "heading": 12,
+    "narration": 571,
+    "dialogue": 1110
+   },
+   "blocks_starting_like_dialogue": 1071
+  },
+  "analysis_mode": "chapter_slice",
+  "voice_policy_status": "supported",
+  "cast_requests": 48,
+  "cast_total_secs": 2.44,
+  "pending_analysis_after": 0,
+  "analysis_per_prefix": {
+   "1": {
+    "candidates": 96,
+    "named": 96,
+    "mention_sets": 1,
+    "evidence_kinds": {
+     "name": 260
+    },
+    "speaking_candidates": 2
+   },
+   "2": {
+    "candidates": 143,
+    "named": 143,
+    "mention_sets": 2,
+    "evidence_kinds": {
+     "name": 463
+    },
+    "speaking_candidates": 4
+   },
+   "3": {
+    "candidates": 184,
+    "named": 184,
+    "mention_sets": 3,
+    "evidence_kinds": {
+     "name": 765
+    },
+    "speaking_candidates": 6
+   },
+   "4": {
+    "candidates": 227,
+    "named": 227,
+    "mention_sets": 4,
+    "evidence_kinds": {
+     "name": 996
+    },
+    "speaking_candidates": 3
+   },
+   "5": {
+    "candidates": 292,
+    "named": 292,
+    "mention_sets": 5,
+    "evidence_kinds": {
+     "name": 1379
+    },
+    "speaking_candidates": 4
+   },
+   "6": {
+    "candidates": 361,
+    "named": 361,
+    "mention_sets": 6,
+    "evidence_kinds": {
+     "name": 1648
+    },
+    "speaking_candidates": 3
+   },
+   "7": {
+    "candidates": 394,
+    "named": 394,
+    "mention_sets": 7,
+    "evidence_kinds": {
+     "name": 1900
+    },
+    "speaking_candidates": 2
+   },
+   "8": {
+    "candidates": 433,
+    "named": 433,
+    "mention_sets": 8,
+    "evidence_kinds": {
+     "name": 2115
+    },
+    "speaking_candidates": 1
+   },
+   "9": {
+    "candidates": 450,
+    "named": 450,
+    "mention_sets": 9,
+    "evidence_kinds": {
+     "name": 2272
+    },
+    "speaking_candidates": 1
+   },
+   "10": {
+    "candidates": 506,
+    "named": 506,
+    "mention_sets": 10,
+    "evidence_kinds": {
+     "name": 2555
+    },
+    "speaking_candidates": 4
+   },
+   "11": {
+    "candidates": 537,
+    "named": 537,
+    "mention_sets": 11,
+    "evidence_kinds": {
+     "name": 2825
+    },
+    "speaking_candidates": 3
+   },
+   "12": {
+    "candidates": 557,
+    "named": 557,
+    "mention_sets": 12,
+    "evidence_kinds": {
+     "name": 2992
+    },
+    "speaking_candidates": 2
+   }
+  },
+  "dialogue_lines_by_speaker_kind": {
+   "1": {
+    "unknown": 142,
+    "candidate": 6
+   },
+   "2": {
+    "unknown": 143,
+    "candidate": 24
+   },
+   "3": {
+    "unknown": 115,
+    "candidate": 35
+   },
+   "4": {
+    "candidate": 41,
+    "unknown": 95
+   },
+   "5": {
+    "unknown": 99,
+    "candidate": 52
+   },
+   "6": {
+    "unknown": 121,
+    "candidate": 34
+   },
+   "7": {
+    "unknown": 109,
+    "candidate": 14
+   },
+   "8": {
+    "unknown": 91,
+    "candidate": 9
+   },
+   "9": {
+    "unknown": 50,
+    "candidate": 1
+   },
+   "10": {
+    "unknown": 105,
+    "candidate": 18
+   },
+   "11": {
+    "unknown": 99,
+    "candidate": 22
+   },
+   "12": {
+    "candidate": 10,
+    "unknown": 106
+   }
+  },
+  "stability": {
+   "heard_lines": 2790,
+   "lines_changed_without_command": 0,
+   "lines_changed_by_merge_command": 17,
+   "accepted_character_voice_changes": [],
+   "accepted_characters_whose_lines_ever_used_more_than_one_voice": {},
+   "spontaneous_samples": [],
+   "merge_samples": [
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-370ff5e1f64705a76db0fbcc",
+     "line": "— Je me tiens prêt à répondre à madame si elle veu",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    },
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-403b0f8985a109106a71e518",
+     "line": " de Villefort.",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    },
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-1bf7613257340f35548462f7",
+     "line": "— Oui, il était question de cela lors de notre dép",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    },
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+     "line": "— Eh bien, on y manquera",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    },
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-80ee797873a0d9c9e39d42a0",
+     "line": " de Salvieux. ",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    },
+    {
+     "snapshot": "end-6-after-merge-1",
+     "lu": "lu-9a38c98699eaa9ed811ec0b7",
+     "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+     "chapter_heard": 6,
+     "from": [
+      "lc-bea27df978f7965254b91f2a",
+      "voice-6-nicolas"
+     ],
+     "to": [
+      "lc-79a41d6708e114aa1ccfffee",
+      "voice-1-amelie"
+     ]
+    }
+   ]
+  },
+  "snapshots": [
+   {
+    "label": "start-1",
+    "chapter": 1,
+    "revision": 64,
+    "accepted_characters": 0,
+    "derived_identities_book": 15,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 0,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 0,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {},
+    "accepted_char_line_voices": {}
+   },
+   {
+    "label": "end-1",
+    "chapter": 1,
+    "revision": 757,
+    "accepted_characters": 2,
+    "derived_identities_book": 13,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 355.29589037501137,
+    "heard_lines_so_far": 231,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 19606,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "start-2",
+    "chapter": 2,
+    "revision": 757,
+    "accepted_characters": 2,
+    "derived_identities_book": 13,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 231,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 19606,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "end-2",
+    "chapter": 2,
+    "revision": 1483,
+    "accepted_characters": 4,
+    "derived_identities_book": 11,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 382.9826969160058,
+    "heard_lines_so_far": 473,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 34603,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-3",
+    "chapter": 3,
+    "revision": 1483,
+    "accepted_characters": 4,
+    "derived_identities_book": 11,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 473,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 34603,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-3",
+    "chapter": 3,
+    "revision": 2335,
+    "accepted_characters": 6,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 441.56494133299566,
+    "heard_lines_so_far": 757,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 58536,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ]
+    }
+   },
+   {
+    "label": "start-4",
+    "chapter": 4,
+    "revision": 2335,
+    "accepted_characters": 6,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 757,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 58536,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ]
+    }
+   },
+   {
+    "label": "end-4",
+    "chapter": 4,
+    "revision": 3049,
+    "accepted_characters": 6,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 351.02334008400794,
+    "heard_lines_so_far": 995,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 72507,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ]
+    }
+   },
+   {
+    "label": "start-5",
+    "chapter": 5,
+    "revision": 3049,
+    "accepted_characters": 6,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 1,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 995,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 72507,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ]
+    }
+   },
+   {
+    "label": "end-5",
+    "chapter": 5,
+    "revision": 4099,
+    "accepted_characters": 7,
+    "derived_identities_book": 8,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 526.5726565000077,
+    "heard_lines_so_far": 1345,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 101504,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-6",
+    "chapter": 6,
+    "revision": 4099,
+    "accepted_characters": 7,
+    "derived_identities_book": 8,
+    "derived_identities_up_to_chapter": 3,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1345,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 101504,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-6",
+    "chapter": 6,
+    "revision": 4807,
+    "accepted_characters": 10,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 1,
+    "hear_secs": 364.72692316700704,
+    "heard_lines_so_far": 1581,
+    "proposals_new": 1,
+    "proposals": [
+     {
+      "basis": "same_label",
+      "label": "m",
+      "parties": [
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-79a41d6708e114aa1ccfffee"
+       },
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-bea27df978f7965254b91f2a"
+       }
+      ],
+      "n_evidence": 32,
+      "keys": [
+       "basis",
+       "evidence",
+       "label",
+       "parties"
+      ]
+     }
+    ],
+    "heard_to_source_offset": 124261,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-bea27df978f7965254b91f2a": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-bea27df978f7965254b91f2a": [
+      "voice-6-nicolas"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-6-after-merge-1",
+    "chapter": 6,
+    "revision": 4808,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1581,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 124261,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-7",
+    "chapter": 7,
+    "revision": 4808,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1581,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 124261,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-7",
+    "chapter": 7,
+    "revision": 5510,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 358.9429602920136,
+    "heard_lines_so_far": 1815,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 150676,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-8",
+    "chapter": 8,
+    "revision": 5510,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1815,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 150676,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-8",
+    "chapter": 8,
+    "revision": 6263,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 388.79082620801637,
+    "heard_lines_so_far": 2066,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 176380,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-9",
+    "chapter": 9,
+    "revision": 6263,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2066,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 176380,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-9",
+    "chapter": 9,
+    "revision": 6650,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 200.6083104169811,
+    "heard_lines_so_far": 2195,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 190109,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-10",
+    "chapter": 10,
+    "revision": 6650,
+    "accepted_characters": 9,
+    "derived_identities_book": 5,
+    "derived_identities_up_to_chapter": 3,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2195,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 190109,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-10",
+    "chapter": 10,
+    "revision": 7262,
+    "accepted_characters": 12,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 1,
+    "hear_secs": 328.05433033400914,
+    "heard_lines_so_far": 2399,
+    "proposals_new": 1,
+    "proposals": [
+     {
+      "basis": "same_label",
+      "label": "m",
+      "parties": [
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-79a41d6708e114aa1ccfffee"
+       },
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-810417ed7625e367a784355b"
+       }
+      ],
+      "n_evidence": 55,
+      "keys": [
+       "basis",
+       "evidence",
+       "label",
+       "parties"
+      ]
+     }
+    ],
+    "heard_to_source_offset": 207751,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-810417ed7625e367a784355b": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ],
+     "lc-810417ed7625e367a784355b": [
+      "voice-4-jacques"
+     ]
+    }
+   },
+   {
+    "label": "end-10-after-merge-1",
+    "chapter": 10,
+    "revision": 7263,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2399,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 207751,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "start-11",
+    "chapter": 11,
+    "revision": 7263,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 1,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2399,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 207751,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "end-11",
+    "chapter": 11,
+    "revision": 7932,
+    "accepted_characters": 12,
+    "derived_identities_book": 1,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 1,
+    "hear_secs": 356.3711982090026,
+    "heard_lines_so_far": 2622,
+    "proposals_new": 1,
+    "proposals": [
+     {
+      "basis": "same_label",
+      "label": "m",
+      "parties": [
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-79a41d6708e114aa1ccfffee"
+       },
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-dd3c5c85b31ba879836596df"
+       }
+      ],
+      "n_evidence": 66,
+      "keys": [
+       "basis",
+       "evidence",
+       "label",
+       "parties"
+      ]
+     }
+    ],
+    "heard_to_source_offset": 225514,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null,
+     "lc-dd3c5c85b31ba879836596df": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ],
+     "lc-dd3c5c85b31ba879836596df": [
+      "voice-3-aurelie"
+     ]
+    }
+   },
+   {
+    "label": "end-11-after-merge-1",
+    "chapter": 11,
+    "revision": 7933,
+    "accepted_characters": 11,
+    "derived_identities_book": 1,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2622,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 225514,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-7706ef7b2514e703b215ffb8",
+      "line": "— Heureusement, Sire",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-2c94c9f711e2ae79b70d57bb",
+      "line": " de Blacas, que nous pouvons compter sur l'armée. ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-e147bcc54c020af81e5e9b98",
+      "line": "Votre Majesté sait combien tous les rapports nous ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "start-12",
+    "chapter": 12,
+    "revision": 7933,
+    "accepted_characters": 11,
+    "derived_identities_book": 1,
+    "derived_identities_up_to_chapter": 1,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2622,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 225514,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-7706ef7b2514e703b215ffb8",
+      "line": "— Heureusement, Sire",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-2c94c9f711e2ae79b70d57bb",
+      "line": " de Blacas, que nous pouvons compter sur l'armée. ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-e147bcc54c020af81e5e9b98",
+      "line": "Votre Majesté sait combien tous les rapports nous ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "end-12",
+    "chapter": 12,
+    "revision": 8437,
+    "accepted_characters": 12,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 1,
+    "hear_secs": 273.8612983750063,
+    "heard_lines_so_far": 2790,
+    "proposals_new": 1,
+    "proposals": [
+     {
+      "basis": "same_label",
+      "label": "m",
+      "parties": [
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-79a41d6708e114aa1ccfffee"
+       },
+       {
+        "accepted": true,
+        "heard": true,
+        "labels": [
+         "M"
+        ],
+        "logical_character_id": "lc-a20c7877f34b3e4722718d27"
+       }
+      ],
+      "n_evidence": 71,
+      "keys": [
+       "basis",
+       "evidence",
+       "label",
+       "parties"
+      ]
+     }
+    ],
+    "heard_to_source_offset": 241227,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-7706ef7b2514e703b215ffb8",
+      "line": "— Heureusement, Sire",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-2c94c9f711e2ae79b70d57bb",
+      "line": " de Blacas, que nous pouvons compter sur l'armée. ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-e147bcc54c020af81e5e9b98",
+      "line": "Votre Majesté sait combien tous les rapports nous ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a20c7877f34b3e4722718d27": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ],
+     "lc-a20c7877f34b3e4722718d27": [
+      "voice-3-aurelie"
+     ]
+    }
+   },
+   {
+    "label": "end-12-after-merge-1",
+    "chapter": 12,
+    "revision": 8438,
+    "accepted_characters": 11,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2790,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 241227,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [
+     {
+      "lu": "lu-370ff5e1f64705a76db0fbcc",
+      "line": "— Je me tiens prêt à répondre à madame si elle veu",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-403b0f8985a109106a71e518",
+      "line": " de Villefort.",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1bf7613257340f35548462f7",
+      "line": "— Oui, il était question de cela lors de notre dép",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-1fe2bb0a7c1861f9a4a5fdd9",
+      "line": "— Eh bien, on y manquera",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-80ee797873a0d9c9e39d42a0",
+      "line": " de Salvieux. ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-9a38c98699eaa9ed811ec0b7",
+      "line": "Y a-t-il regardé de si près, lui, lorsqu'il s'est ",
+      "chapter_heard": 6,
+      "from": [
+       "lc-bea27df978f7965254b91f2a",
+       "voice-6-nicolas"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-8e567c310ccc55b16318ea99",
+      "line": "— Et moi, Sire",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-41a1baada05b1da1fa27e08b",
+      "line": " de Blacas, je vais chercher mon messager.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-976f3e50a8b60529119793a6",
+      "line": "— Sire, j'écoute",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-3fceab4d5b2274f8c798c967",
+      "line": " de Blacas, se rongeant les poings d'impatience.",
+      "chapter_heard": 10,
+      "from": [
+       "lc-810417ed7625e367a784355b",
+       "voice-4-jacques"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-7706ef7b2514e703b215ffb8",
+      "line": "— Heureusement, Sire",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-2c94c9f711e2ae79b70d57bb",
+      "line": " de Blacas, que nous pouvons compter sur l'armée. ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-e147bcc54c020af81e5e9b98",
+      "line": "Votre Majesté sait combien tous les rapports nous ",
+      "chapter_heard": 11,
+      "from": [
+       "lc-dd3c5c85b31ba879836596df",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-ac5aedda13ba22e4350256a0",
+      "line": "— Ah! ",
+      "chapter_heard": 12,
+      "from": [
+       "lc-a20c7877f34b3e4722718d27",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-77b9f4293c41d06d41f6a21d",
+      "line": "vraiment",
+      "chapter_heard": 12,
+      "from": [
+       "lc-a20c7877f34b3e4722718d27",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-0049a7a4c5694ea2cf0b88a4",
+      "line": " Noirtier en s'allongeant nonchalamment dans le fa",
+      "chapter_heard": 12,
+      "from": [
+       "lc-a20c7877f34b3e4722718d27",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     },
+     {
+      "lu": "lu-366ef88986910d3207e674fb",
+      "line": "contez-moi donc cela, monsieur le magistrat, ce do",
+      "chapter_heard": 12,
+      "from": [
+       "lc-a20c7877f34b3e4722718d27",
+       "voice-3-aurelie"
+      ],
+      "to": [
+       "lc-79a41d6708e114aa1ccfffee",
+       "voice-1-amelie"
+      ]
+     }
+    ],
+    "character_voices": {
+     "lc-1553e829344781cf40e3c59d": null,
+     "lc-25d24beb4dfea0551f527f6f": null,
+     "lc-28b12dfef3a3a3f3849660cc": null,
+     "lc-4e98508fa92681ae45f06efb": null,
+     "lc-676f4d7318afbde31ba18c8c": null,
+     "lc-79a41d6708e114aa1ccfffee": null,
+     "lc-7a07830ab13690bdb2b00d5a": null,
+     "lc-911281b55234d87a69f340c1": null,
+     "lc-a013c5276188c4e0c73ee7e8": null,
+     "lc-a6d9be99930b2d51f0ded4ba": null,
+     "lc-ab21aa978a89cdf965909e2e": null
+    },
+    "accepted_char_line_voices": {
+     "lc-676f4d7318afbde31ba18c8c": [
+      "voice-6-nicolas"
+     ],
+     "lc-7a07830ab13690bdb2b00d5a": [
+      "voice-2-audrey"
+     ],
+     "lc-1553e829344781cf40e3c59d": [
+      "voice-7-sylvie"
+     ],
+     "lc-25d24beb4dfea0551f527f6f": [
+      "voice-5-marie"
+     ],
+     "lc-4e98508fa92681ae45f06efb": [
+      "voice-6-nicolas"
+     ],
+     "lc-28b12dfef3a3a3f3849660cc": [
+      "voice-4-jacques"
+     ],
+     "lc-79a41d6708e114aa1ccfffee": [
+      "voice-1-amelie"
+     ],
+     "lc-911281b55234d87a69f340c1": [
+      "voice-5-marie"
+     ],
+     "lc-a013c5276188c4e0c73ee7e8": [
+      "voice-1-amelie"
+     ],
+     "lc-ab21aa978a89cdf965909e2e": [
+      "voice-7-sylvie"
+     ],
+     "lc-a6d9be99930b2d51f0ded4ba": [
+      "voice-2-audrey"
+     ]
+    }
+   }
+  ],
+  "characters_end": {
+   "lc-1553e829344781cf40e3c59d": {
+    "aliases": [
+     "Edmond"
+    ],
+    "voice_id": null,
+    "n_anchors": 12,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-25d24beb4dfea0551f527f6f": {
+    "aliases": [
+     "Caderousse"
+    ],
+    "voice_id": null,
+    "n_anchors": 7,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-28b12dfef3a3a3f3849660cc": {
+    "aliases": [
+     "Fernand"
+    ],
+    "voice_id": null,
+    "n_anchors": 9,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-4e98508fa92681ae45f06efb": {
+    "aliases": [
+     "Mercédès"
+    ],
+    "voice_id": null,
+    "n_anchors": 9,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-676f4d7318afbde31ba18c8c": {
+    "aliases": [
+     "Danglars"
+    ],
+    "voice_id": null,
+    "n_anchors": 3,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-79a41d6708e114aa1ccfffee": {
+    "aliases": [
+     "M"
+    ],
+    "voice_id": null,
+    "n_anchors": 35,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-7a07830ab13690bdb2b00d5a": {
+    "aliases": [
+     "Dantès"
+    ],
+    "voice_id": null,
+    "n_anchors": 6,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-911281b55234d87a69f340c1": {
+    "aliases": [
+     "Villefort"
+    ],
+    "voice_id": null,
+    "n_anchors": 7,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-a013c5276188c4e0c73ee7e8": {
+    "aliases": [
+     "Renée"
+    ],
+    "voice_id": null,
+    "n_anchors": 1,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-a6d9be99930b2d51f0ded4ba": {
+    "aliases": [
+     "Blacas"
+    ],
+    "voice_id": null,
+    "n_anchors": 3,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-ab21aa978a89cdf965909e2e": {
+    "aliases": [
+     "Louis XVIII"
+    ],
+    "voice_id": null,
+    "n_anchors": 3,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   }
+  },
+  "merges": [
+   {
+    "chapter": 6,
+    "basis": "same_label",
+    "label": "m",
+    "from": "lc-bea27df978f7965254b91f2a",
+    "into": "lc-79a41d6708e114aa1ccfffee",
+    "accepted": true,
+    "secs": 2.834767499996815,
+    "affected": 6,
+    "error": null
+   },
+   {
+    "chapter": 10,
+    "basis": "same_label",
+    "label": "m",
+    "from": "lc-810417ed7625e367a784355b",
+    "into": "lc-79a41d6708e114aa1ccfffee",
+    "accepted": true,
+    "secs": 2.811009874974843,
+    "affected": 4,
+    "error": null
+   },
+   {
+    "chapter": 11,
+    "basis": "same_label",
+    "label": "m",
+    "from": "lc-dd3c5c85b31ba879836596df",
+    "into": "lc-79a41d6708e114aa1ccfffee",
+    "accepted": true,
+    "secs": 2.870370415999787,
+    "affected": 3,
+    "error": null
+   },
+   {
+    "chapter": 12,
+    "basis": "same_label",
+    "label": "m",
+    "from": "lc-a20c7877f34b3e4722718d27",
+    "into": "lc-79a41d6708e114aa1ccfffee",
+    "accepted": true,
+    "secs": 2.8233394169947132,
+    "affected": 4,
+    "error": null
+   }
+  ],
+  "questions_total": 4,
+  "hear_refusals": {},
+  "script_utterance_keys": [
+   "block_id",
+   "language",
+   "pause_after_ms",
+   "range",
+   "speaker_kind",
+   "text",
+   "utterance_id",
+   "voice_id"
+  ],
+  "recurrence": [
+   {
+    "name": "Danglars",
+    "lines": 48,
+    "lines_heard": 48,
+    "chapters_with_lines": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 1,
+    "voice_stable_from_chapter": 1,
+    "per_chapter": {
+     "1": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 19
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 17
+     }
+    }
+   },
+   {
+    "name": "Dantès",
+    "lines": 48,
+    "lines_heard": 48,
+    "chapters_with_lines": [
+     1,
+     2,
+     3,
+     5,
+     7,
+     8
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 1,
+    "voice_stable_from_chapter": 1,
+    "per_chapter": {
+     "1": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 21
+     },
+     "7": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     },
+     "8": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 9
+     }
+    }
+   },
+   {
+    "name": "Caderousse",
+    "lines": 47,
+    "lines_heard": 47,
+    "chapters_with_lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 2,
+    "voice_stable_from_chapter": 2,
+    "per_chapter": {
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 10
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 15
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 14
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     }
+    }
+   },
+   {
+    "name": "Villefort",
+    "lines": 39,
+    "lines_heard": 39,
+    "chapters_with_lines": [
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 15
+     },
+     "7": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     },
+     "9": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 1
+     },
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 2
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 7
+     },
+     "12": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     }
+    }
+   },
+   {
+    "name": "M",
+    "lines": 23,
+    "lines_heard": 23,
+    "chapters_with_lines": [
+     5,
+     6,
+     10,
+     11,
+     12
+    ],
+    "identities_heard": 5,
+    "voices_heard": 4,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 12,
+    "voice_stable_from_chapter": 11,
+    "per_chapter": {
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     },
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     },
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "12": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "Louis XVIII",
+    "lines": 22,
+    "lines_heard": 22,
+    "chapters_with_lines": [
+     10,
+     11
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 10,
+    "voice_stable_from_chapter": 10,
+    "per_chapter": {
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 10
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 12
+     }
+    }
+   },
+   {
+    "name": "Renée",
+    "lines": 13,
+    "lines_heard": 13,
+    "chapters_with_lines": [
+     6
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 13
+     }
+    }
+   },
+   {
+    "name": "Fernand",
+    "lines": 11,
+    "lines_heard": 11,
+    "chapters_with_lines": [
+     3,
+     4
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 3,
+    "voice_stable_from_chapter": 3,
+    "per_chapter": {
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     }
+    }
+   },
+   {
+    "name": "Edmond",
+    "lines": 9,
+    "lines_heard": 9,
+    "chapters_with_lines": [
+     2,
+     3
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 2,
+    "voice_stable_from_chapter": 2,
+    "per_chapter": {
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "Mercédès",
+    "lines": 4,
+    "lines_heard": 4,
+    "chapters_with_lines": [
+     3
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 3,
+    "voice_stable_from_chapter": 3,
+    "per_chapter": {
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "Blacas",
+    "lines": 2,
+    "lines_heard": 2,
+    "chapters_with_lines": [
+     10
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 10,
+    "voice_stable_from_chapter": 10,
+    "per_chapter": {
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 2
+     }
+    }
+   }
+  ],
+  "candidate_lines": [
+   {
+    "candidate_id": "candidate-46c9365a671eb6bb959c739b",
+    "labels": [
+     "Danglars"
+    ],
+    "lines": 48,
+    "evidence_in_last_prefix": 129,
+    "named": true,
+    "chapters": {
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 19,
+     "5": 17
+    },
+    "evidence_texts": {
+     "Danglars": 129
+    },
+    "samples": [
+     [
+      1,
+      "— Et un excellent marin surtout, vieilli entre le ciel et l'eau, comme il convient à un homme chargé des intér"
+     ],
+     [
+      1,
+      "— Vous voyez"
+     ],
+     [
+      1,
+      " il se croit déjà capitaine, sur ma parole."
+     ],
+     [
+      2,
+      "— Eh bien"
+     ],
+     [
+      2,
+      " l'as-tu vu?"
+     ],
+     [
+      2,
+      "— Que si nous le voulons bien"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-a2491c38799e08188305af27",
+    "labels": [
+     "Dantès"
+    ],
+    "lines": 48,
+    "evidence_in_last_prefix": 249,
+    "named": true,
+    "chapters": {
+     "1": 3,
+     "2": 5,
+     "3": 4,
+     "5": 21,
+     "7": 6,
+     "8": 9
+    },
+    "evidence_texts": {
+     "Dantès": 249
+    },
+    "samples": [
+     [
+      1,
+      "— Pardon, monsieur"
+     ],
+     [
+      1,
+      " je suis à vous dans un instant.»"
+     ],
+     [
+      1,
+      "— Pas pour nous, monsieur"
+     ],
+     [
+      2,
+      "— On n'est jamais quitte envers ceux qui nous ont obligés"
+     ],
+     [
+      2,
+      " car lorsqu'on ne leur doit plus l'argent, on leur doit la reconnaissance."
+     ],
+     [
+      2,
+      "— C'était de bon coeur"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-9f499f801a74bfb3e509550d",
+    "labels": [
+     "Caderousse"
+    ],
+    "lines": 47,
+    "evidence_in_last_prefix": 103,
+    "named": true,
+    "chapters": {
+     "2": 10,
+     "3": 15,
+     "4": 14,
+     "5": 8
+    },
+    "evidence_texts": {
+     "Caderousse": 103
+    },
+    "samples": [
+     [
+      2,
+      "— Non pas, garçon"
+     ],
+     [
+      2,
+      " je n'ai besoin de rien, et, Dieu merci l'état nourrit son homme. "
+     ],
+     [
+      2,
+      "Garde ton argent, garde: on n'en a jamais de trop; ce qui n'empêche pas que je ne te sois obligé de ton offre "
+     ],
+     [
+      2,
+      "— N'importe, n'importe"
+     ],
+     [
+      2,
+      " tu as bien fait de te dépêcher, garçon."
+     ],
+     [
+      2,
+      "— Je le quitte"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-3130c0856e83cf6b83ff5527",
+    "labels": [
+     "Villefort"
+    ],
+    "lines": 39,
+    "evidence_in_last_prefix": 202,
+    "named": true,
+    "chapters": {
+     "6": 15,
+     "7": 8,
+     "9": 1,
+     "10": 2,
+     "11": 7,
+     "12": 6
+    },
+    "evidence_texts": {
+     "Villefort": 202
+    },
+    "samples": [
+     [
+      6,
+      "— Non, madame"
+     ],
+     [
+      6,
+      " je laisse chacun sur son piédestal:"
+     ],
+     [
+      6,
+      "— Madame"
+     ],
+     [
+      6,
+      " je me joindrai à Mlle de Saint-Méran pour vous demander bien humblement l'oubli du passé. "
+     ],
+     [
+      6,
+      "À quoi bon récriminer sur des choses dans lesquelles la volonté de Dieu même est impuissante?"
+     ],
+     [
+      6,
+      "— Hélas! "
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-96071f5073cb603349d2c950",
+    "labels": [
+     "Louis XVIII"
+    ],
+    "lines": 22,
+    "evidence_in_last_prefix": 34,
+    "named": true,
+    "chapters": {
+     "10": 10,
+     "11": 12
+    },
+    "evidence_texts": {
+     "Louis XVIII": 34
+    },
+    "samples": [
+     [
+      10,
+      "— Eh bien, mon cher duc"
+     ],
+     [
+      10,
+      " je vous crois mal renseigné, et je sais positivement, au contraire, qu'il fait très beau temps de ce côté-là."
+     ],
+     [
+      10,
+      "«Allons, allons, Dandré"
+     ],
+     [
+      10,
+      " Blacas n'est point encore convaincu, passez à la conversion de l'usurpateur.»"
+     ],
+     [
+      10,
+      "— C'est bien; allez, monsieur"
+     ],
+     [
+      10,
+      " et songez que je vous attends."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-db9459a1a32e758061825969",
+    "labels": [
+     "Renée"
+    ],
+    "lines": 13,
+    "evidence_in_last_prefix": 33,
+    "named": true,
+    "chapters": {
+     "6": 13
+    },
+    "evidence_texts": {
+     "Renée": 33
+    },
+    "samples": [
+     [
+      6,
+      "— Ma mère, ma mère"
+     ],
+     [
+      6,
+      " vous savez qu'il était convenu qu'on ne parlerait plus de ces mauvais souvenirs."
+     ],
+     [
+      6,
+      "— Oh! "
+     ],
+     [
+      6,
+      "pour les parricides"
+     ],
+     [
+      6,
+      " oh! "
+     ],
+     [
+      6,
+      "peu m'importe, il n'y a pas de supplice assez grand pour de pareils hommes; mais pour les malheureux accusés p"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-ef77f68618f6059da8106197",
+    "labels": [
+     "Fernand"
+    ],
+    "lines": 11,
+    "evidence_in_last_prefix": 112,
+    "named": true,
+    "chapters": {
+     "3": 3,
+     "4": 8
+    },
+    "evidence_texts": {
+     "Fernand": 112
+    },
+    "samples": [
+     [
+      3,
+      "— Oui, je comprends"
+     ],
+     [
+      3,
+      " vous supportez patiemment votre misère, mais vous avez peur de la mienne. "
+     ],
+     [
+      3,
+      "Eh bien, Mercédès, aimé de vous, je tenterai la fortune; vous me porterez bonheur, et je deviendrai riche: je "
+     ],
+     [
+      4,
+      "— Il me désespère"
+     ],
+     [
+      4,
+      "— La mort seule les séparera"
+     ],
+     [
+      4,
+      "— Oh! "
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-d851ecb97e76fcd7bf31a11b",
+    "labels": [
+     "Edmond"
+    ],
+    "lines": 9,
+    "evidence_in_last_prefix": 59,
+    "named": true,
+    "chapters": {
+     "2": 5,
+     "3": 4
+    },
+    "evidence_texts": {
+     "Edmond": 59
+    },
+    "samples": [
+     [
+      2,
+      "— Bon, encore des lèvres qui disent une chose tandis que le coeur en pense une autre"
+     ],
+     [
+      2,
+      " mais, n'importe, c'est un voisin qui nous a rendu service autrefois, qu'il soit le bienvenu.»"
+     ],
+     [
+      2,
+      "— Non; mais, selon toute probabilité"
+     ],
+     [
+      2,
+      " elle ne tardera pas à le devenir."
+     ],
+     [
+      2,
+      "— J'y vais»"
+     ],
+     [
+      3,
+      "— Ah! "
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-a910d6159c83bd82102d2c5c",
+    "labels": [
+     "M"
+    ],
+    "lines": 6,
+    "evidence_in_last_prefix": 22,
+    "named": true,
+    "chapters": {
+     "5": 6
+    },
+    "evidence_texts": {
+     "M": 22
+    },
+    "samples": [
+     [
+      5,
+      "— Je le crois"
+     ],
+     [
+      5,
+      " Morrel, mais on l'accuse...."
+     ],
+     [
+      5,
+      "— Oui, mais en attendant"
+     ],
+     [
+      5,
+      " Morrel, voilà le _Pharaon_ sans capitaine."
+     ],
+     [
+      5,
+      "— Enfin"
+     ],
+     [
+      5,
+      " Morrel avec un soupir, nous verrons; allez à bord, je vous y rejoins.»"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-ba64fa36f89f1d4a37699a3c",
+    "labels": [
+     "M"
+    ],
+    "lines": 6,
+    "evidence_in_last_prefix": 10,
+    "named": true,
+    "chapters": {
+     "6": 6
+    },
+    "evidence_texts": {
+     "M": 10
+    },
+    "samples": [
+     [
+      6,
+      "— Je me tiens prêt à répondre à madame si elle veut bien renouveler sa question que j'ai mal entendue"
+     ],
+     [
+      6,
+      " de Villefort."
+     ],
+     [
+      6,
+      "— Oui, il était question de cela lors de notre départ de Paris"
+     ],
+     [
+      6,
+      "— Eh bien, on y manquera"
+     ],
+     [
+      6,
+      " de Salvieux. "
+     ],
+     [
+      6,
+      "Y a-t-il regardé de si près, lui, lorsqu'il s'est agi de faire fusiller le malheureux duc d'Enghien?"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-e0914a093332de20fc3c95b1",
+    "labels": [
+     "Mercédès"
+    ],
+    "lines": 4,
+    "evidence_in_last_prefix": 91,
+    "named": true,
+    "chapters": {
+     "3": 4
+    },
+    "evidence_texts": {
+     "Mercédès": 91
+    },
+    "samples": [
+     [
+      3,
+      "— Ce n'est pas moi du moins qui vous ai jamais encouragé dans cet espoir, Fernand"
+     ],
+     [
+      3,
+      " vous n'avez pas une seule coquetterie à me reprocher à votre égard. "
+     ],
+     [
+      3,
+      "Je vous ai toujours dit: «Je vous aime comme un frère, mais n'exigez jamais de moi autre chose que cette amiti"
+     ],
+     [
+      3,
+      "Vous ai-je toujours dit cela, Fernand?"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-60390de849e5b5767aef52bc",
+    "labels": [
+     "M"
+    ],
+    "lines": 4,
+    "evidence_in_last_prefix": 23,
+    "named": true,
+    "chapters": {
+     "10": 4
+    },
+    "evidence_texts": {
+     "M": 23
+    },
+    "samples": [
+     [
+      10,
+      "— Et moi, Sire"
+     ],
+     [
+      10,
+      " de Blacas, je vais chercher mon messager."
+     ],
+     [
+      10,
+      "— Sire, j'écoute"
+     ],
+     [
+      10,
+      " de Blacas, se rongeant les poings d'impatience."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-9db8ff1182531c21b91f22f6",
+    "labels": [
+     "M"
+    ],
+    "lines": 4,
+    "evidence_in_last_prefix": 5,
+    "named": true,
+    "chapters": {
+     "12": 4
+    },
+    "evidence_texts": {
+     "M": 5
+    },
+    "samples": [
+     [
+      12,
+      "— Ah! "
+     ],
+     [
+      12,
+      "vraiment"
+     ],
+     [
+      12,
+      " Noirtier en s'allongeant nonchalamment dans le fauteuil où il était assis; vraiment! "
+     ],
+     [
+      12,
+      "contez-moi donc cela, monsieur le magistrat, ce doit être curieux."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-43f5cf0d151dd13ba3be5f38",
+    "labels": [
+     "M"
+    ],
+    "lines": 3,
+    "evidence_in_last_prefix": 11,
+    "named": true,
+    "chapters": {
+     "11": 3
+    },
+    "evidence_texts": {
+     "M": 11
+    },
+    "samples": [
+     [
+      11,
+      "— Heureusement, Sire"
+     ],
+     [
+      11,
+      " de Blacas, que nous pouvons compter sur l'armée. "
+     ],
+     [
+      11,
+      "Votre Majesté sait combien tous les rapports nous la peignent dévouée à votre gouvernement."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-984cd770625cd69a801c87e4",
+    "labels": [
+     "Blacas"
+    ],
+    "lines": 2,
+    "evidence_in_last_prefix": 27,
+    "named": true,
+    "chapters": {
+     "10": 2
+    },
+    "evidence_texts": {
+     "Blacas": 27
+    },
+    "samples": [
+     [
+      10,
+      "— Sire"
+     ],
+     [
+      10,
+      " qui avait eu un instant l'espoir de confisquer"
+     ]
+    ]
+   }
+  ],
+  "dialogue_total": 1541,
+  "cost": {
+   "cast_secs": {
+    "cast.segment:chapter-1": 0.123,
+    "cast.segment:chapter-2": 0.114,
+    "cast.segment:chapter-3": 0.129,
+    "cast.segment:chapter-4": 0.104,
+    "cast.segment:chapter-5": 0.147,
+    "cast.segment:chapter-6": 0.097,
+    "cast.segment:chapter-7": 0.119,
+    "cast.segment:chapter-8": 0.113,
+    "cast.segment:chapter-9": 0.076,
+    "cast.segment:chapter-10": 0.111,
+    "cast.segment:chapter-11": 0.107,
+    "cast.segment:chapter-12": 0.077,
+    "cast.mentions:chapter-1": 0.018,
+    "cast.mentions:chapter-2": 0.017,
+    "cast.mentions:chapter-3": 0.018,
+    "cast.mentions:chapter-4": 0.02,
+    "cast.mentions:chapter-5": 0.019,
+    "cast.mentions:chapter-6": 0.019,
+    "cast.mentions:chapter-7": 0.018,
+    "cast.mentions:chapter-8": 0.018,
+    "cast.mentions:chapter-9": 0.018,
+    "cast.mentions:chapter-10": 0.018,
+    "cast.mentions:chapter-11": 0.018,
+    "cast.mentions:chapter-12": 0.017,
+    "cast.reconcile:chapter-1": 0.018,
+    "cast.reconcile:chapter-2": 0.023,
+    "cast.reconcile:chapter-3": 0.027,
+    "cast.reconcile:chapter-4": 0.032,
+    "cast.reconcile:chapter-5": 0.041,
+    "cast.reconcile:chapter-6": 0.043,
+    "cast.reconcile:chapter-7": 0.05,
+    "cast.reconcile:chapter-8": 0.053,
+    "cast.reconcile:chapter-9": 0.056,
+    "cast.reconcile:chapter-10": 0.06,
+    "cast.reconcile:chapter-11": 0.068,
+    "cast.reconcile:chapter-12": 0.069,
+    "cast.attribute:chapter-1": 0.019,
+    "cast.attribute:chapter-2": 0.021,
+    "cast.attribute:chapter-3": 0.023,
+    "cast.attribute:chapter-4": 0.025,
+    "cast.attribute:chapter-5": 0.027,
+    "cast.attribute:chapter-6": 0.03,
+    "cast.attribute:chapter-7": 0.034,
+    "cast.attribute:chapter-8": 0.034,
+    "cast.attribute:chapter-9": 0.035,
+    "cast.attribute:chapter-10": 0.038,
+    "cast.attribute:chapter-11": 0.038,
+    "cast.attribute:chapter-12": 0.04
+   },
+   "adopt_analysis_secs": {
+    "cast.segment:chapter-1": 0.024,
+    "cast.segment:chapter-2": 0.022,
+    "cast.segment:chapter-3": 0.021,
+    "cast.segment:chapter-4": 0.021,
+    "cast.segment:chapter-5": 0.023,
+    "cast.segment:chapter-6": 0.021,
+    "cast.segment:chapter-7": 0.022,
+    "cast.segment:chapter-8": 0.022,
+    "cast.segment:chapter-9": 0.021,
+    "cast.segment:chapter-10": 0.02,
+    "cast.segment:chapter-11": 0.021,
+    "cast.segment:chapter-12": 0.02,
+    "cast.mentions:chapter-1": 0.022,
+    "cast.mentions:chapter-2": 0.022,
+    "cast.mentions:chapter-3": 0.023,
+    "cast.mentions:chapter-4": 0.021,
+    "cast.mentions:chapter-5": 0.024,
+    "cast.mentions:chapter-6": 0.024,
+    "cast.mentions:chapter-7": 0.026,
+    "cast.mentions:chapter-8": 0.022,
+    "cast.mentions:chapter-9": 0.021,
+    "cast.mentions:chapter-10": 0.023,
+    "cast.mentions:chapter-11": 0.021,
+    "cast.mentions:chapter-12": 0.02,
+    "cast.reconcile:chapter-1": 0.021,
+    "cast.reconcile:chapter-2": 0.024,
+    "cast.reconcile:chapter-3": 0.027,
+    "cast.reconcile:chapter-4": 0.029,
+    "cast.reconcile:chapter-5": 0.033,
+    "cast.reconcile:chapter-6": 0.036,
+    "cast.reconcile:chapter-7": 0.041,
+    "cast.reconcile:chapter-8": 0.042,
+    "cast.reconcile:chapter-9": 0.047,
+    "cast.reconcile:chapter-10": 0.046,
+    "cast.reconcile:chapter-11": 0.048,
+    "cast.reconcile:chapter-12": 0.051,
+    "cast.attribute:chapter-1": 0.022,
+    "cast.attribute:chapter-2": 0.025,
+    "cast.attribute:chapter-3": 0.029,
+    "cast.attribute:chapter-4": 0.031,
+    "cast.attribute:chapter-5": 0.035,
+    "cast.attribute:chapter-6": 0.04,
+    "cast.attribute:chapter-7": 0.044,
+    "cast.attribute:chapter-8": 0.043,
+    "cast.attribute:chapter-9": 0.048,
+    "cast.attribute:chapter-10": 0.058,
+    "cast.attribute:chapter-11": 0.051,
+    "cast.attribute:chapter-12": 0.055
+   },
+   "accept_script_secs": {
+    "chapter-1": 0.236,
+    "chapter-2": 0.435,
+    "chapter-3": 0.883,
+    "chapter-4": 1.064,
+    "chapter-5": 1.513,
+    "chapter-6": 1.711,
+    "chapter-7": 2.008,
+    "chapter-8": 2.365,
+    "chapter-9": 2.458,
+    "chapter-10": 2.774,
+    "chapter-11": 3.044,
+    "chapter-12": 3.189
+   },
+   "listen_commands_by_chapter": {
+    "1": {
+     "observe": {
+      "n": 3,
+      "mean": 0.052,
+      "max": 0.061
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.057,
+      "max": 0.057
+     },
+     "accept_artifacts": {
+      "n": 231,
+      "mean": 1.338,
+      "max": 1.519
+     },
+     "adopt_take": {
+      "n": 231,
+      "mean": 0.07,
+      "max": 0.104
+     },
+     "record_playback": {
+      "n": 231,
+      "mean": 0.064,
+      "max": 3.511
+     }
+    },
+    "2": {
+     "observe": {
+      "n": 3,
+      "mean": 0.104,
+      "max": 0.129
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.053,
+      "max": 0.053
+     },
+     "accept_artifacts": {
+      "n": 242,
+      "mean": 1.378,
+      "max": 1.455
+     },
+     "adopt_take": {
+      "n": 242,
+      "mean": 0.075,
+      "max": 0.092
+     },
+     "record_playback": {
+      "n": 242,
+      "mean": 0.064,
+      "max": 3.265
+     }
+    },
+    "3": {
+     "observe": {
+      "n": 3,
+      "mean": 0.198,
+      "max": 0.235
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.054,
+      "max": 0.054
+     },
+     "accept_artifacts": {
+      "n": 284,
+      "mean": 1.346,
+      "max": 1.557
+     },
+     "adopt_take": {
+      "n": 284,
+      "mean": 0.081,
+      "max": 0.102
+     },
+     "record_playback": {
+      "n": 284,
+      "mean": 0.061,
+      "max": 3.23
+     }
+    },
+    "4": {
+     "observe": {
+      "n": 3,
+      "mean": 0.316,
+      "max": 0.369
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.05,
+      "max": 0.05
+     },
+     "accept_artifacts": {
+      "n": 238,
+      "mean": 1.285,
+      "max": 1.604
+     },
+     "adopt_take": {
+      "n": 238,
+      "mean": 0.083,
+      "max": 0.088
+     },
+     "record_playback": {
+      "n": 238,
+      "mean": 0.04,
+      "max": 0.042
+     }
+    },
+    "5": {
+     "observe": {
+      "n": 3,
+      "mean": 0.524,
+      "max": 0.609
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.05,
+      "max": 0.05
+     },
+     "accept_artifacts": {
+      "n": 350,
+      "mean": 1.292,
+      "max": 1.663
+     },
+     "adopt_take": {
+      "n": 350,
+      "mean": 0.09,
+      "max": 0.098
+     },
+     "record_playback": {
+      "n": 350,
+      "mean": 0.053,
+      "max": 3.77
+     }
+    },
+    "6": {
+     "observe": {
+      "n": 4,
+      "mean": 0.777,
+      "max": 0.849
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.05,
+      "max": 0.05
+     },
+     "accept_artifacts": {
+      "n": 236,
+      "mean": 1.298,
+      "max": 1.698
+     },
+     "adopt_take": {
+      "n": 236,
+      "mean": 0.095,
+      "max": 0.114
+     },
+     "record_playback": {
+      "n": 236,
+      "mean": 0.082,
+      "max": 3.11
+     },
+     "merge_characters": {
+      "n": 1,
+      "mean": 2.835,
+      "max": 2.835
+     }
+    },
+    "7": {
+     "observe": {
+      "n": 3,
+      "mean": 0.988,
+      "max": 1.08
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.052,
+      "max": 0.052
+     },
+     "accept_artifacts": {
+      "n": 234,
+      "mean": 1.313,
+      "max": 1.66
+     },
+     "adopt_take": {
+      "n": 234,
+      "mean": 0.101,
+      "max": 0.108
+     },
+     "record_playback": {
+      "n": 234,
+      "mean": 0.048,
+      "max": 0.053
+     }
+    },
+    "8": {
+     "observe": {
+      "n": 3,
+      "mean": 1.291,
+      "max": 1.389
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.055,
+      "max": 0.055
+     },
+     "accept_artifacts": {
+      "n": 251,
+      "mean": 1.32,
+      "max": 1.714
+     },
+     "adopt_take": {
+      "n": 251,
+      "mean": 0.106,
+      "max": 0.12
+     },
+     "record_playback": {
+      "n": 251,
+      "mean": 0.05,
+      "max": 0.053
+     }
+    },
+    "9": {
+     "observe": {
+      "n": 3,
+      "mean": 1.612,
+      "max": 1.71
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.053,
+      "max": 0.053
+     },
+     "accept_artifacts": {
+      "n": 129,
+      "mean": 1.319,
+      "max": 1.604
+     },
+     "adopt_take": {
+      "n": 129,
+      "mean": 0.109,
+      "max": 0.117
+     },
+     "record_playback": {
+      "n": 129,
+      "mean": 0.052,
+      "max": 0.057
+     }
+    },
+    "10": {
+     "observe": {
+      "n": 4,
+      "mean": 1.974,
+      "max": 2.131
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.054,
+      "max": 0.054
+     },
+     "accept_artifacts": {
+      "n": 204,
+      "mean": 1.323,
+      "max": 1.661
+     },
+     "adopt_take": {
+      "n": 204,
+      "mean": 0.114,
+      "max": 0.131
+     },
+     "record_playback": {
+      "n": 204,
+      "mean": 0.096,
+      "max": 2.901
+     },
+     "merge_characters": {
+      "n": 1,
+      "mean": 2.811,
+      "max": 2.811
+     }
+    },
+    "11": {
+     "observe": {
+      "n": 4,
+      "mean": 2.325,
+      "max": 2.465
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.063,
+      "max": 0.063
+     },
+     "accept_artifacts": {
+      "n": 223,
+      "mean": 1.331,
+      "max": 1.701
+     },
+     "adopt_take": {
+      "n": 223,
+      "mean": 0.12,
+      "max": 0.126
+     },
+     "record_playback": {
+      "n": 223,
+      "mean": 0.07,
+      "max": 2.957
+     },
+     "merge_characters": {
+      "n": 1,
+      "mean": 2.87,
+      "max": 2.87
+     }
+    },
+    "12": {
+     "observe": {
+      "n": 4,
+      "mean": 2.787,
+      "max": 2.939
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.063,
+      "max": 0.063
+     },
+     "accept_artifacts": {
+      "n": 168,
+      "mean": 1.35,
+      "max": 1.775
+     },
+     "adopt_take": {
+      "n": 168,
+      "mean": 0.124,
+      "max": 0.13
+     },
+     "record_playback": {
+      "n": 168,
+      "mean": 0.077,
+      "max": 2.897
+     },
+     "merge_characters": {
+      "n": 1,
+      "mean": 2.823,
+      "max": 2.823
+     }
+    }
+   },
+   "commands_over_one_second": {
+    "accept_artifacts/plan": 9,
+    "accept_artifacts/listen": 2790,
+    "record_playback/listen": 15,
+    "merge_characters/accept-proposal": 4,
+    "observe/chapter-end": 12,
+    "observe/listen": 5,
+    "observe/accept-proposal": 3
+   },
+   "slowest": [
+    {
+     "type": "record_playback",
+     "secs": 3.77,
+     "phase": "listen",
+     "chapter": 5
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.51,
+     "phase": "listen",
+     "chapter": 1
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.26,
+     "phase": "listen",
+     "chapter": 2
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.23,
+     "phase": "listen",
+     "chapter": 1
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.23,
+     "phase": "listen",
+     "chapter": 3
+    },
+    {
+     "type": "accept_artifacts",
+     "secs": 3.19,
+     "phase": "plan",
+     "chapter": 12
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.18,
+     "phase": "listen",
+     "chapter": 3
+    },
+    {
+     "type": "record_playback",
+     "secs": 3.12,
+     "phase": "listen",
+     "chapter": 2
+    }
+   ],
+   "observe_secs_by_chapter": {
+    "1": [
+     0.04,
+     0.06,
+     0.06
+    ],
+    "2": [
+     0.06,
+     0.13,
+     0.13
+    ],
+    "3": [
+     0.13,
+     0.23,
+     0.23
+    ],
+    "4": [
+     0.24,
+     0.37,
+     0.34
+    ],
+    "5": [
+     0.37,
+     0.61,
+     0.59
+    ],
+    "6": [
+     0.64,
+     0.85,
+     0.83
+    ],
+    "7": [
+     0.84,
+     1.08,
+     1.05
+    ],
+    "8": [
+     1.12,
+     1.36,
+     1.39
+    ],
+    "9": [
+     1.5,
+     1.63,
+     1.71
+    ],
+    "10": [
+     1.8,
+     1.88,
+     2.08
+    ],
+    "11": [
+     2.14,
+     2.26,
+     2.43
+    ],
+    "12": [
+     2.94,
+     2.63,
+     2.75
+    ]
+   }
+  },
+  "wall_secs": 4454.7,
+  "errors": [],
+  "findings": [
+   {
+    "id": "schema-command-merge_characters",
+    "severity": "contract",
+    "title": "conductor command merge_characters is not valid under conductor-command.schema.json",
+    "scenarios": [
+     "frd-accept-all"
+    ],
+    "errors": [
+     "<root>: {'command_id': 'cmd-04808', 'book_id': 'book-frd-accept-all' | best: type: 'open_book' was expected",
+     "<root>: {'command_id': 'cmd-07263', 'book_id': 'book-frd-accept-all' | best: type: 'open_book' was expected"
+    ],
+    "count": 2
+   },
+   {
+    "id": "schema-receipt-merge_characters",
+    "severity": "contract",
+    "title": "receipt for merge_characters violates conductor-receipt schema",
+    "scenarios": [
+     "frd-accept-all"
+    ],
+    "errors": [
+     "result: {'affected_utterance_ids': ['lu-370ff5e1f64705a76db0fbcc', ' | best: result: {'affected_utterance_ids': ['lu-370ff5e1f64705a76db0fbcc', 'lu-403b0f8985a109106a71e518', 'lu-1bf7613257340f35548462f7', 'lu-1fe2bb0a7c1861f9a4a5fdd9', 'lu-80ee797873a0d9c9e39d42a0', ",
+     "result: {'affected_utterance_ids': ['lu-370ff5e1f64705a76db0fbcc', ' | best: result: 'opened' is a required property",
+     "result: {'affected_utterance_ids': ['lu-8e567c310ccc55b16318ea99', ' | best: result: {'affected_utterance_ids': ['lu-8e567c310ccc55b16318ea99', 'lu-41a1baada05b1da1fa27e08b', 'lu-976f3e50a8b60529119793a6', 'lu-3fceab4d5b2274f8c798c967'], 'cast_snapshot': {'bindings': ",
+     "result: {'affected_utterance_ids': ['lu-8e567c310ccc55b16318ea99', ' | best: result: 'opened' is a required property"
+    ],
+    "count": 2
+   }
+  ]
+ }
+}

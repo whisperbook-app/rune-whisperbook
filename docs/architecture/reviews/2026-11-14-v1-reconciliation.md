@@ -132,6 +132,17 @@ Update, same day: a first benchmark was run on the Mac and on one phone (see `be
 - A model pack is kept while a started book uses it.
 - Style is not an input to engine choice.
 
+**C12. What the transcription check requires of the pipeline (policy; text normaliser and planner).**
+
+Evidence: `bench/voice-engines/README.md`, section "Transcription check".
+- **Numbers are written out before synthesis.** Supertonic 3 dropped "1815" and garbled "1969" in French, and misread "4.5% in 2011" in English.
+- **Abbreviations are written out** ("Mr.", "Mrs.", "M."). Pocket TTS repeats phrases after them; it costs nothing for other engines.
+- **With Supertonic 3 in French, a short sentence is not synthesized alone** when a neighbouring sentence in the same voice exists; the two form one utterance. This relaxes "one sentence per utterance": highlighting for such an utterance is at utterance level.
+- **A short French line with no same-voice neighbour remains a known defect.** It is the case to watch in dialogue.
+- **The per-take check should include a transcription comparison where it can run** (while charging, or on a worker). The length check passed every one of the garbled French takes.
+- **For Pocket TTS in French, a mid-sentence exclamation or question mark is replaced by a comma** before synthesis; otherwise the model stops there. This is an engine-specific normaliser rule, so the normaliser needs per-engine rules as well as common ones.
+- **Pocket TTS April (French) loses text in about 3% of takes at random, and a retry recovers it.** It is only usable behind a check that detects lost text and retries. On an offload worker both the model's speed and the transcription check are affordable.
+
 ### Not to be lost
 
 The owner's experience decisions are no longer in the current plan. They are recorded in the archived plan, section 2, and should be carried into whatever document guides the Android app:

@@ -2,7 +2,7 @@
 
 Date: 2026-11-14 · Decision it feeds: [decision record 0012](../../docs/adr/0012-supertonic-3-first-neural-engine.md)
 
-**Result: Supertonic 3 is the only tested engine that read English and French reliably, and it was also the fastest and smallest.** Pocket TTS (January 2026 export) and Kokoro v1.0 each have a defect in this runtime that rules them out for novels today.
+**Result: Supertonic 3 is the fastest and smallest engine tested and is reliable in English. In French it drops nothing, but it mispronounces short lines and digits, so French is not qualified yet.** Pocket TTS (January 2026 export) and Kokoro v1.0 each have a defect in this runtime that rules them out for novels today.
 
 Full tables are in [results/summary.md](results/summary.md).
 
@@ -64,14 +64,67 @@ How the engines rank on this evidence. This is a ranking, not a qualification: t
 - **Kokoro would need a full text normaliser** (numbers into words) and a pronunciation fallback for names before it could be offered for any style, and it was slower than real time on the test phone.
 - **A plausible length does not prove a number was read correctly.** The non-fiction samples under `samples/styles/non-fiction/` are the ones to listen to for that.
 
+## Transcription check
+
+To go beyond length, each take was transcribed by a speech recogniser (Whisper large-v3-turbo) and compared with the text. A take fails when its length is implausible or when four or more words in a row are missing from, or added to, the transcript. Sentences: the first 300 of *Pride and Prejudice* and of *Le Comte de Monte-Cristo*, cleaned of quotation marks and dashes. Details: [results/roundtrip.md](results/roundtrip.md), [results/french-control.md](results/french-control.md), [results/probes.md](results/probes.md).
+
+| Engine | Language | Failed | Failure rate (95% upper bound) | Recogniser word error, mean | Takes heard back almost exactly |
+| --- | --- | --- | --- | --- | --- |
+| Supertonic 3 | English | 0 of 300 | 0% (at most 1.0%) | 1.7% | 94% |
+| Supertonic 3 | French | 2 of 300 | 0.7% (at most 2.1%) | 12.2% | 61% |
+| Pocket TTS, Jan 2026 export | English | 9 of 300 | 3.0% (at most 5.2%) | n/a | 84% |
+
+1. **Supertonic 3 passes in English.** Nothing dropped or added in 300 sentences.
+2. **Supertonic 3 drops nothing in French, but mispronounces short lines.** Of French sentences under 40 characters read on their own, 38% came back badly garbled ("Oui, balbutia le vieillard." heard as "Au début, le boulbouche…"). English short lines are fine.
+3. **It is the engine, not the recogniser.** The same recogniser heard the macOS French voice correctly on the same sentences: 16% word error against 47% for Supertonic 3 on the thirty worst, and the two were equal (8% and 9%) on thirty others. All ten voices behave alike, and more synthesis steps do not help.
+4. **Reading a short line together with the sentence before it removes the garbling** in this sample of 40 (0% badly garbled against 38% alone). Slowing down helps only partly. Merging is only possible when both sentences have the same voice.
+5. **Digits are unsafe, above all in French.** English read most numbers correctly but misread "4.5% in 2011". French dropped "1815" entirely and garbled "1969" and "12 400". Writing the numbers out in words fixed the years but not "12 400".
+6. **Pocket TTS still fails 3% of English takes with cleaned text.** The failures repeat a phrase after "Mr." or "Mrs.", which points at the abbreviation's dot. Spelling abbreviations out is the next thing to try.
+
+What this means for qualification under decision record 0014:
+
+| | English | French |
+| --- | --- | --- |
+| Supertonic 3 | Passes length, transcription and the owner's listening | Not qualified: short lines and digits are mispronounced. Usable with two mitigations, both still to be validated at scale: never synthesize a short line alone when a same-voice neighbour exists, and write numbers out first |
+| Pocket TTS, Jan 2026 export | Not qualified: 3% failures | Not usable |
+
+The owner's listening verdict was given on ten-second samples, which this check shows are the case that works. Pairs to listen to for the defect are in `samples/roundtrip/french-control/` (the same short sentence by Supertonic 3 and by the macOS voice).
+
+## A French alternative: Pocket TTS, April 2026 export
+
+Because Supertonic 3 mispronounces short French lines, the newer Pocket TTS export was tested. It has a separate French model (`french_24l`, 377 MB) and its own Python runner, which was read in full before use. It does not load in sherpa-onnx, so it ran on the Mac only. Voice: cloned from a ten-second French reference clip. Same 300 sentences, same recogniser.
+
+| French, 300 sentences | Supertonic 3 | Pocket TTS, April French model |
+| --- | --- | --- |
+| Takes that dropped or added text | 2 (0.7%, at most 2.1%) | 10 (3.3%, at most 5.6%) |
+| Of those, caught by the length check | 0 | 2 |
+| Short lines (under 40 characters) badly garbled | 29% | 14% |
+| Longer lines badly garbled | 4% | 7% |
+| Recogniser word error, mean | 12.2% | 10.9% |
+| Speed on the Mac | 10x faster than real time | 2.9x faster |
+| Model size | 139 MB | 377 MB |
+| On the phone | 3.5x faster than real time, measured | Cannot run yet; roughly real time by extrapolation |
+| Voices | 10 built in | Any, cloned from a clip |
+
+1. **It pronounces short French lines about twice as well.** "Oui, balbutia le vieillard." came back almost exactly.
+2. **It stops at a mid-sentence exclamation or question mark** ("Patience ! dit Danglars, il se presse…" became "Patience."). Replacing such marks with a comma before synthesis removed this; the 300-sentence run used that rule (54 sentences changed).
+3. **About 3% of takes still lose text, at random.** Part or all of the sentence comes out as non-speech. Retrying the ten failed sentences three times each succeeded 29 times out of 30, so a retry recovers them, but only if the failure is detected, and the length check caught just 2 of the 10.
+4. **It is about three times slower and nearly three times larger** than Supertonic 3. The phone figure is an extrapolation from the older Pocket model's phone-to-Mac ratio, not a measurement.
+
+Neither engine qualifies for French under decision record 0014. On this evidence:
+
+- **Supertonic 3 stays the French default**, because it runs on the phone today with a wide speed margin and rarely loses text. Its short-line defect needs the merging rule.
+- **Pocket TTS April is the better voice for dialogue-heavy French**, once three things exist: a runner for the phone (or use on an offload worker, where its speed is no concern), a per-take check that can detect lost text (a transcription comparison), and a retry.
+
 ## Limits of this benchmark
 
 - **Voice quality was not measured by the benchmark.** Only length and loudness were. The project owner listened to the Supertonic 3 voice samples on 2026-11-14 and judged that they sound correct; the other engines have had no listening verdict. The audio is saved under `samples/` for listening: `samples/voices/supertonic3/` has every built-in voice in both languages, `samples/mac/` and `samples/phone/` have the test sentences per engine.
 - **The phone is not mid-range.** A slower phone was not available. Supertonic 3's margin (3.5x) suggests it would stay faster than real time on a chip half as fast, but that is an inference, not a measurement.
 - **Energy was not measured.** Battery current cannot be read on this phone without root.
 - **The first phone run was disturbed.** Another job was reading large files on the phone at the time, so its timings are inflated. Both runs are in the summary; the verification run is the one to trust.
-- **Only what loads in sherpa-onnx 2.0.1 was tested.** Not tested: the April 2026 Pocket TTS export (it has a separate French model, about four times larger than the English one, and needs its own runner), Phonon, and anything for an offload worker.
-- **Small sample.** Twelve sentences per language for fiction, eight for each other style, and one run per cell in the style matrix.
+- **The phone tests cover only what loads in sherpa-onnx 2.0.1.** The April 2026 Pocket TTS French model was tested on the Mac only. Not tested at all: its English model, Phonon, and anything for an offload worker.
+- **Small sample for speed and style.** Twelve sentences per language for fiction, eight for each other style, and one run per cell in the style matrix. The transcription check uses 300 sentences per run.
+- **The transcription check is one book per language, one voice.** The control used a different kind of voice (the macOS system voice), which shows the recogniser can hear those sentences, not that every engine would.
 
 ## How it was run
 
@@ -84,6 +137,11 @@ How the engines rank on this evidence. This is a ranking, not a qualification: t
 | `summarize.py` | Builds `results/summary.md` from the raw results |
 | `texts-nonfiction.json`, `texts-dialogue.json` | Eight sentences per language for each extra style, written for this benchmark |
 | `styles.py` | Mac: runs every engine on the three styles, raw and cleaned, and builds `results/styles.md` |
+| `roundtrip.py` | Mac: synthesizes 300 book sentences, transcribes them and builds `results/roundtrip.md` |
+| `french_control.py` | Mac: compares Supertonic 3 with the macOS French voice through the same recogniser |
+| `probes.py` | Mac: short French lines read differently, and digits against written-out numbers |
+| `pocket_april.py` | Mac, separate environment `.venv-pocket`: synthesizes with the April 2026 Pocket TTS export through its own runner |
+| `score_wavs.py` | Mac: transcribes and scores the takes written by `pocket_april.py` |
 
 ```bash
 .venv/bin/python bench.py && .venv/bin/python summarize.py
@@ -98,6 +156,10 @@ Downloads (kept under `.cache/`, ignored by git):
 | `sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2` | GitHub, k2-fsa/sherpa-onnx `tts-models` |
 | `kokoro-int8-multi-lang-v1_0.tar.bz2` and `…-v1_1.tar.bz2` | GitHub, k2-fsa/sherpa-onnx `tts-models` |
 | Supertonic 3 int8 | Copied from the earlier project's assets on this Mac |
+| `sherpa-onnx-whisper-turbo.tar.bz2` (speech recogniser) | GitHub, k2-fsa/sherpa-onnx `asr-models` |
+| `pg1342.txt`, `pg17989.txt` (book texts) | gutenberg.org |
+| Pocket TTS `french_24l` model files and `pocket_tts_onnx.py` runner (about 394 MB) | Hugging Face, KevinAHM/pocket-tts-onnx |
+| `onnxruntime`, `sentencepiece`, `scipy`, `huggingface_hub`, `safetensors` | PyPI |
 
 Two archives turned out not to be needed: the first Android build (`…-termux-shared`) and Kokoro v1.1, which is the English and Chinese edition.
 

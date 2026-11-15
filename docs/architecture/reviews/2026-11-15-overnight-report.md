@@ -1,0 +1,162 @@
+# Overnight report, night of 2026-11-14 to 2026-11-15
+
+Author: the design-review session, working under "make the right call". Status: for the project owner to read and overturn where needed.
+
+**State:** every change from the hand-off (C1 to C12) that could be done without a download or a device is implemented on local `handoff/*` branches, tested, and run end to end on two real novels. As of the morning of 2026-11-15 nothing was merged or pushed and the seven main checkouts were untouched; since then the contract branch alone has been merged into its `main` (see item 3). Left: your decisions below, real audio, a device run.
+
+This report supersedes the status column of `2026-11-14-v1-gap-list.md`.
+
+## Yours to decide
+
+1. **Licence position on the French voice.** The Piper runtime carries GPL eSpeak-ng and the "Tom" voice is AGPL. **Decided 2026-11-15: both voices stay and the French pack is distributed as a GPL component** (record 0017). The Android French manifest is corrected on the hand-off branch (`9f06042`).
+2. **Decision record 0016** (a passage the book voice cannot speak is read in the book language, explicitly). **Decided 2026-11-15: accepted by the owner.** A French book is read with a French accent, quoted passages included.
+3. **Merging.** **Contracts merged 2026-11-15 on the owner's instruction** (the other session has since started new, uncommitted schema work on top of it in that checkout)**:** `main` of `whisperbook-contracts` fast-forwarded from `c01997e` to `a68152b` (five commits, no merge commit, not pushed; the repository has no remote). The three validations pass on merged `main`. **Voice merged the same day, also on instruction:** `main` of `whisperbook-voice` fast-forwarded from `936928d` to `5ae2cd0` (three commits, not pushed, no remote); 77 tests pass and 5 are ignored on that commit. The other four branches are not merged. **Document merged the same day, on instruction, after a rebase onto its `main` (`50ec49d`, the other session's PDF batches):** `main` of `whisperbook-document` fast-forwarded to `9bb8f6d` (six commits, not pushed, no remote). The rebase met a collision: both sides had named their release 1.1.0. The branch is now adapter 1.2.0, with 1.1.0 as the prior version it still accepts and 1.0.0 refused, as `main` already refuses it. The head before the rebase is kept as `handoff/block-language-pre-rebase` (`248d4cb`). The other session kept committing to cast, conductor and Android during the day (performance work with frozen-output tests, large-PDF import). For those three, `main` is merged into the hand-off branch instead of rebasing commit by commit: one conflict resolution against the final state of both sides, and `main` still fast-forwards to the result. State on the afternoon of 2026-11-15:
+   - **Conductor: merged into the branch (`9bfc102`), not into `main`.** At 15:10 the other session had uncommitted work in the conductor `main` checkout (five files changed, two new), so git refused the fast-forward and nothing was changed there. The branch has to take that work in once it is committed. With the merged build the end-to-end scenarios give the same four notes and the English novel the same results as before. Three conflicts. A command applies to its owned state as on `main`; the snapshot is built as on `main` with the identity proposals and voice language policy added. `main`'s two frozen oracles were copies of its old code and are brought up to the branch's pre-merge code, so they still hold the new paths to the old bytes. Package 1.1.0, planner execution identity still 1.0.0. Backup: `handoff/slices-and-language-pre-rebase` (`cfc1305`).
+   - **Android: merged into the branch (`2b90256`), not into `main`.** One conflict, in the import path. App version 1.0.4 / versionCode 10. Android `main` now requests Document 1.1.0, which the merged document library still serves with the old output. Backup: `handoff/take-check-pre-rebase` (`9f06042`).
+   - **Cast: merged into `main` (`a54b1a0`, fast-forward, 15:25, not pushed).** An agent combined the two reworks; I re-ran its checks. Whole-book analysis goes through `main`'s verified input session and indexed rules; slice analysis keeps reading only what it names; there is one rules implementation with a mode. Neither side's test files changed, except one line of one `main` test (`read_json` to `read_closure`, the transitive read under the branch's name for it). 84 tests pass, 1 ignored (`main`'s large-shape diagnostic, run once by the agent: same digest as `main`). The agent's differential run on 12 chapters of both novels found byte-identical output against `main` (whole-book) and against the branch (slices), and slice analysis became faster (99 s to 3.4 s on the French chapters). Package 1.1.0, execution profile still 1.0.0. With that build the end-to-end scenarios give the same four notes, and both novels (12 chapters each) give the same results as before, timings aside, with 0 errors. Backup: `handoff/chapter-slices-pre-rebase` (`61acfdc`).
+   - **Conductor, second round: merged into the branch (`2b09729`), not into `main`.** The other session's `194bc63` (a command-local cache for cast anchors) is combined with the identity-based cast acceptance: one cache, the other session's, serving the branch's evidence resolution. No oracle or test body changed. The agent restored three lookup behaviours that my speed-up commit `dc3d404` had changed without meaning to (first of two mentions with the same id wins; a non-string mention id still matches; a malformed source-map row of another block is ignored). 151 tests pass, 1 ignored; my re-run agrees. End-to-end scenarios and the English novel unchanged.
+   - **Conductor, third round: merged into the branch (`43c7eed`), not into `main`.** At 15:44 the other session landed script windows (`5116d0a`, about 3,750 lines, package 1.1.0): bounded planner output, `head`/`page` reads with snapshot version 3, bounded command acknowledgements. It solves, by another route, the reply-size and per-command-cost problems listed below, and it overlaps this branch's design, not only its code. The merge is a union with no cross-product, behind one gate (the book has windows or it has not): a book without windows behaves as on the branch, a window book as on `main`. No test file of either side changed; four tests were added for the boundary. 180 tests pass, 1 ignored; my re-run agrees. Against the current contract `main` (`f539f3d`, which now carries the other session's window schemas on top of round 4) the end-to-end scenarios give the same four notes; the English novel is unchanged (the agent's run). Package 1.2.0, planner execution identity still 1.0.0. **At 16:21 the conductor `main` checkout again held uncommitted work by the other session (nine files), so `main` was not moved, and its next commit will need a fourth round.** I stopped there: see "Window books" below.
+4. **The unused `network_allowed` flag.** The conductor stores it, nothing reads it, and the contract requires it without defining it. The real offload consent is in the Android app. **Decided 2026-11-15: deprecated, not removed.** Removing a required field needs a new snapshot version and a breaking command change; the contract now says the flag carries no meaning and schedules its removal for the next snapshot version. `power_connected` is also stored and never read; it is left as it is.
+5. **The 145 MB Gradle distribution** an agent's build downloaded into `~/.gradle/wrapper/dists/gradle-8.13-bin` without your go-ahead. **Decided 2026-11-15: kept.**
+
+## Branches
+
+All under `/Users/chakib/Documents/code/ai/wb-worktrees/`. Test counts are from my own runs.
+
+| Module | Branch | Head | Tests |
+| --- | --- | --- | --- |
+| Contracts | `handoff/contract-round-4` (on rounds 3, 2 and wave 1) | `a68152b` | Extended validator 1,735 checks; original validator on this tree 496; original examples against these schemas 389 |
+| Document | `handoff/block-language`, rebased on `main` `50ec49d` | `9bb8f6d` | 58 pass, `main`'s 7 PDF batch tests included; lints and format clean; contract check passes against merged contracts |
+| Cast | `handoff/chapter-slices`, with `main` `46852a1` merged in; now `main` | `a54b1a0` | 84 pass, 1 ignored (`main`'s large diagnostic); lints and format clean |
+| Voice | `handoff/utterance-language` (on `handoff/take-check-and-dashes`) | `5ae2cd0` | 77 pass, 5 ignored (need model files) |
+| Conductor | `handoff/slices-and-language`, with `main` `39c5492` merged in, plus identity per book | `a542616` (now `main`) | 243 pass, 3 ignored (the open gap below, and two benchmarks of the other session); lints and format clean |
+| Contracts (new) | `handoff/identity-per-book`, from `main` `f539f3d`, with `0b27978` merged in | `08aae7e` | Validator 2,357 checks (`main` alone: 2,121) |
+| Android | `handoff/take-check`, with `main` `d62fcd9` merged in | `2b90256` | 47 unit tests; device tests compile; never run on a device |
+
+Voice and Android were not changed after wave 2; the voice count was re-run at the merge. After the document rebase the end-to-end scenarios give the same four notes and the English novel gives the same results as before, timings aside (frozen builds `r7`).
+
+## Window books: the open design question
+
+The other session's script windows and this hand-off's conductor features now sit side by side on `handoff/slices-and-language`, and do not combine. This is the owner's decision, not a merge detail. In a window book today:
+
+1. **No language per passage.** Window planning takes version-1 inputs only, so record 0016 (read a foreign passage in the book language, explicitly) cannot apply. Version-2 artefacts and voice capabilities are refused.
+2. **No cast analysis by chapter slice.** `set_cast_processor` and `adopt_analysis` are refused, and no analysis work is planned.
+3. **No character identity rules.** Merge, separate and confirmed merges are refused; a cast is bound by candidate id with no check on anchored lines; nothing heard is committed to the register; `head` and `page` carry no identity proposals and no listening horizon.
+4. **A book cannot enter window mode once it uses any of these** (a pinned cast processor, adopted analyses, voice capabilities, a version-2 Script, derived speakers, merged characters): the first fragment is refused.
+5. **Before the first fragment the branch's rules apply**, so a host following the other session's window flow can meet `unconfirmed_merge` at `accept_cast`. Not verified against the Android app, which is being moved onto windows now.
+
+Two smaller points from the merge: `page(work)` on a book without windows follows the other session's order and does not carry the branch's language rules, and a book that mixes whole-Script chapters with windows is untested on both sides.
+
+A design proposal for combining them is in [2026-11-15-windows-with-language-analysis-identity.md](2026-11-15-windows-with-language-analysis-identity.md) (second draft, fact-checked by a separate reviewer; not implemented). **The owner accepted its first decision on 2026-11-15: character identity is turned on per book** (record 0018). Step 1 of the proposal, state at 18:30:
+   - **Contract: done on `handoff/identity-per-book` (`3cef3d6`, from contract `main` `f539f3d`), not merged.** The command `enable_character_identity`, its result and event, the flag in the snapshot and the bounded head, the rules for a book that is not switched, conversion of an existing cast, and 17 conformance cases. Validator: 2,290 checks pass (2,054 before); the validator as it was at `f539f3d` also passes on the new tree. One line of the other session's window fixture had to change: it pins the digest of the snapshot schema file, which gains the optional flag. The contract `main` has since moved (`0b27978`), so this branch needs a merge before it can go in.
+   - **Conductor, fourth merge: done on the branch (`be2a33a`), verified by me: 196 tests pass, 1 ignored.** The two sides pinned opposite behaviour for the grants of `conductor.plan` (the branch read payload references only; `main`'s new tests require that a granted nested reference is verified and that the operation does not advertise dereferenced grants). The merge applies a rule neither side wrote: a nested reference is verified when it is granted and not opened when it is not. This needs the owner's eye.
+   - **Conductor, opt-in command and bounded reader repairs: done on the branch (`578aa13`), verified by me, not merged.** A book is switched by `enable_character_identity`; a book that is not switched uses the earlier rules, which are the same code the window books already used. The stored state, receipts, events and snapshot of a book that is not switched are compared byte for byte with a record written by the other session's `main` (`7940767`); the one remaining difference is the voice language policy, which belongs to another feature and appears whenever the reading has a language. The bounded reader now returns the real work, policy, proposals and analysis rows for books without windows. 212 tests pass, 1 ignored (196 before); 16 of the contract's 17 conformance book cases are executed against the real authority (the 17th needs a conductor without the capability). End-to-end scenarios against the new contract branch: the same four notes, no contract finding, every book switched. English novel: same results as before, apart from one more revision per snapshot (the new command) and two new result keys; the French novel likewise, 0 errors. Frozen builds `r11`.
+   - **Catch-up, 21:20: both branches contain their `main` again.** Contract `08aae7e` (merged with the other session's utterance-anchor commit `0b27978`; 2,357 checks pass) **was merged into the contract `main` at 21:21 on the owner's instruction** (fast-forward from `0b27978`, not pushed, no remote; the validator passes on `main`). Conductor `50127a9` (fifth merge, with `9142708`; 236 tests pass, 2 ignored, one of them the other session's own benchmark; end-to-end scenarios and the English novel unchanged) could not at that time: that checkout held uncommitted files of the other session. Frozen builds `r12`.
+   - **Conductor merged into `main` at 21:33, on the owner's standing instruction ("when clean").** The other session committed `39c5492` at 21:28 (the loaded reading is borrowed instead of read again) and its checkout was clean. A sixth merge, done by me: five small conflicts; a book that is not switched accepts a cast through a cache seeded with the loaded reading, as on `main`; a switched book keeps an unseeded one, because the register is updated between candidates. `main` fast-forwarded from `39c5492` to `a542616` (17 commits, not pushed, no remote). On `a542616`: 243 tests pass, 3 ignored (the open gap below and two benchmarks of the other session), lints and format clean; end-to-end scenarios against the merged contract `main`: the same four notes, every book switched; English and French novels unchanged apart from the opt-in revision, 0 errors. Frozen builds `r13`. Since this report was written the conductor `main` moved twice more (`45346d6`, `7940767`), so the branch is two commits behind again.
+
+The Android app is moving to windows, so as things stand the hand-off's conductor features would be unreachable from the app. Options, in the order I would take them: (a) extend windows to carry them (version-2 inputs in `plan_window`, analysis and identity in `head`/`page`), designed with the other session's window contract; (b) keep them for whole-Script books only; (c) drop the hand-off's conductor branch. Until that is decided, merging the branch into `main` changes nothing for window books and adds the identity rule of point 5 to every book.
+
+## What two novels showed
+
+The harness in `integration/handoff-e2e/` drives the real document, cast, voice and conductor programs through the first 12 chapters of *Pride and Prejudice* and *Le Comte de Monte-Cristo*, simulating a listener who hears every line. Audio is stood in (200 silent frames per take); everything else is real.
+
+"Before" is the state at 02:00 (results kept in `integration/handoff-e2e/results/round3/`). "After" is the final builds.
+
+| | English before | English after | French before | French after |
+| --- | --- | --- | --- | --- |
+| Accepted characters | 18, of which 8 bare titles or surnames | 13, all real people | 3 | 13, all real people |
+| Names heard in more than one voice | Mr Bennet 3, Mrs Bennet 3, Darcy 2 | none | none (3 speakers) | none |
+| Questions shown to the listener | 5, all "Mr vs Mr" or "Mrs vs Mrs" | 0 | 0 | 0 |
+| Dialogue lines with a known speaker | 160 of 614 (26%) | 184 of 729 (25%) | 8 of 114 (7%) | 278 of 1,660 (17%) |
+| Session time | 765 s | 264 s | 3,967 s | 1,220 s |
+| Conductor database | 320 MB | 10 MB | 1.2 GB | 21 MB |
+| Heard voice changed without a command | 0 | 0 | 0 | 0 |
+| Spoiler problems, errors, schema findings | 0 | 0 | 0 | 0 |
+
+French is the text as downloaded, where dialogue opens with `--`. Session times were taken with three sessions running at once.
+
+What held from the start: no heard voice ever changed, and nothing from beyond the listening position was ever shown.
+
+## What was wrong and is fixed
+
+1. **Cast split titles from names.** "Mr. Bennet" became `Mr` and `Bennet`. A title now joins its name, a bare title is never a speaker, and sentence-opening words (`Et`, `Eh`, `Ah`) are no longer names. Candidates at chapter 12 went from 233 to 98 (English) and 557 to 200 (French).
+2. **French dialogue was missed.** Neither document nor cast recognised `--` as a dialogue dash. Both do now.
+3. **Document cut paragraphs at line breaks.** On hard-wrapped text, 114 of 554 block boundaries (English) and 234 of 1,692 (French) fell inside a paragraph, including "…said Mrs." then "Bennet…". Both books now have none.
+4. **Cost grew with the book on every command.** One file was re-read twice per utterance, the whole reading was copied once per name mention, and each accept stored the full list of accepted artefacts twice.
+5. **Identity rules had gaps.** Three spoiler leaks in proposals, a heroine who never received her name because her first line precedes the tag naming her, and a narrator whose heard voice could be changed by a re-plan.
+
+## Calls I made by delegation
+
+Design rules, each with its reason:
+
+1. **A passage the voice cannot speak is read in the book language** (record 0016, since accepted by the owner). Blocking a whole book for one quoted paragraph is worse than a mispronounced passage.
+2. **The listening horizon is the furthest position heard; it is stored and only grows.** Seeking back must not hide what the listener already knows.
+3. **What a character shows follows the horizon:** its lines from chapters already left, the first heard line naming each label, and a placeholder until a name is heard. A value fixed at the moment of acceptance depended on timing.
+4. **One narrator voice per book, fixed once narration is heard,** changed only by the listener. Lines with no known speaker follow it. They are 75 to 83% of dialogue today.
+5. **"Mr. Darcy" and "Darcy" are one person; every other title stays distinct** ("Mrs", "Miss", "Lady", "père"). In these novels a bare surname is the man; merging on any other title joins different people.
+
+Scope and compatibility calls:
+
+1. **Old outputs are pinned byte for byte.** New cast rules apply in chapter-slice mode only; new document rules under adapter 1.2.0 only (1.1.0 until the rebase of 2026-11-15, when `main` released its own 1.1.0 with the old rules). A request pinned to 1.1.0 gets the old output.
+2. **No automatic link between a first name and a surname.** It would have merged Mr Bennet with Elizabeth. Edmond and Dantès stay two characters until the listener merges them.
+3. **No guessing speakers by alternation.** A wrong voice is worse than the narrator's.
+4. **Accepting a whole cast in one command still publishes lines ahead of the listener.** That command is the old pre-listening flow, where the app has read the analysis itself.
+5. **The cost fix leaves the wire unchanged.** The reply that returns the whole growing list needs a contract change, which I recorded and did not make.
+
+## Corrections to things I said earlier
+
+- **My wave 1 claim that the original validator passed on the changed contract was wrong.** The validator finds its root from its own path, so it had re-checked `main`. Run properly it fails on the wave 1 tree and passes from round 2 on. Stated in the round 2 commit message.
+- **"Offload consent is stored but never checked" (gap list, C5) was imprecise.** What is stored and unread is the conductor's `network_allowed` flag. The app's actual consent is per import and is checked before dispatch.
+- **"The neural cast has never been run and needs a model download" was wrong on both counts.** The model was already on this machine, and the other session had run a 10-line evaluation (neural 5 of 10, rules 4 of 10). It had not been run on a novel or through the conductor until 2026-11-15.
+- **The rule that a lone title forms a chapter-scoped candidate,** which I added in round 3, is withdrawn in round 4.
+
+## Not done, not verified
+
+Quality still open:
+
+- **Most dialogue has no known speaker** (75 to 83%). The rule-based cast only reads explicit speech tags. The neural cast does not close the gap: on English chapters 1 and 2 (my run, 2026-11-15) it named 5 of 102 dialogue lines against 9 for the rules, in 374 s against 0.13 s, and every line it named the rules had named too. A full novel was not run.
+- **The conductor does not grant the cast model.** Its planned cast requests omit the profile's model from the grants, and the cast processor refuses an ungranted model. The harness adds the grant itself; the real fix is not decided.
+- **Aliases stay separate:** Edmond and Dantès, Charlotte and Miss Lucas, Kitty and Catherine, Lizzy and Elizabeth.
+- **Places remain candidates** (Netherfield, Marseille, Paris). They never speak, so the listener never sees them.
+- **Bingley's first label is "BINGLEY",** taken from an upper-case line.
+
+Not verified:
+
+- **No real audio anywhere.** The voice models are on this machine, but no harness run has used them, and the conductor refuses diagnostic takes by design.
+- **Android has never run on a device or emulator** with these branches.
+- **The thresholds that detect hard-wrapped text are tuned on these two books.** PDF and EPUB are not covered.
+- **Some agent checks I did not repeat:** the precision spot checks (30 of 30 per book), the contract mutation tests, and the per-phase timings.
+
+Design questions left open:
+
+- **Analysis requests carry no priority.** An app with one worker analyses every chapter before finishing chapter 1. Needs a wire change; kept as an ignored test.
+- **The accept reply returns the whole list of accepted artefacts,** about 240 KB per heard line at chapter 12.
+- **A revised source cannot revise an open book.**
+- **The voice module verifies whole model archives at suggest and prepare.**
+- **Per-command cost still has a floor that grows with the book** (state read and write, closure checks): about 0.1 s per command in English at chapter 12.
+
+Not started: declared equivalence between pack versions (C1), naming the two kinds of offload (C8), storage clean-up (C9, deferred on purpose).
+
+## How to repeat
+
+```sh
+W=/Users/chakib/Documents/code/ai/wb-worktrees
+PY=/Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python
+export PYTHONDONTWRITEBYTECODE=1
+
+# contract
+$PY $W/contracts-round-4/tooling/validate.py
+
+# modules (one per repo: document, cast, voice, conductor)
+cd $W/conductor-slices-language && CARGO_HOME=$W/.cargo-homes/conductor cargo test --offline
+
+# end to end, then the two novels, on the frozen final builds
+cd /Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e
+export WB_BIN_DIR=$W/.frozen-bins/r13   # document 9bb8f6d, cast a54b1a0, conductor a542616, voice 5ae2cd0 (all on their mains)
+export WB_CONTRACT_DIR=/Users/chakib/Documents/code/ai/whisperbook-contracts   # contract main, which knows the opt-in command
+$PY run_e2e.py
+$PY run_books.py --books en --runs main --work /tmp/wb-books --out results
+$PY run_books.py --books fr --runs main --work /tmp/wb-books --out results
+```
+
+`README_books.md` in that folder says what is real and what is stood in.

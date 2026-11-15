@@ -1,0 +1,22 @@
+{
+ "contract": {
+  "head": "40eee30",
+  "git_status_short": ""
+ },
+ "document": {
+  "head": "87fe59b",
+  "git_status_short": ""
+ },
+ "cast": {
+  "head": "582a644",
+  "git_status_short": ""
+ },
+ "voice": {
+  "head": "5ae2cd0",
+  "git_status_short": ""
+ },
+ "conductor": {
+  "head": "dc3d404",
+  "git_status_short": ""
+ }
+}

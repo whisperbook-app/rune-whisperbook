@@ -1,0 +1,3218 @@
+{
+ "args": {
+  "books": "fr",
+  "runs": "main",
+  "chapters": 12,
+  "hear": "all",
+  "work": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/r6/work",
+  "out": "results",
+  "debug": false
+ },
+ "texts": {
+  "en": {
+   "chapters": 12,
+   "illustration_blocks_removed": 34,
+   "first_line": "It is a truth universally acknowledged, that a sin",
+   "bytes": 102121,
+   "words": 17846
+  },
+  "fr": {
+   "chapters": 12,
+   "first_marker": "I / Marseille.--L'arrivée.",
+   "bytes": 239502,
+   "words": 39104
+  },
+  "frd": {
+   "chapters": 12,
+   "first_marker": "I / Marseille.--L'arrivée.",
+   "paragraph_initial_dashes_rewritten": 863,
+   "bytes": 241228,
+   "words": 39967
+  }
+ },
+ "session": {
+  "book": "fr",
+  "run": "main",
+  "chapters": 12,
+  "hear": "all",
+  "document_secs": 1.06,
+  "document": {
+   "reading_schema_version": 2,
+   "blocks": 1459,
+   "chapters": 12,
+   "chapter_titles": [
+    "I  Marseille.--L'arrivée.",
+    "II  Le père et le fils.",
+    "III  Les Catalans.",
+    "IV  Complot.",
+    "V  Le repas des fiançailles.",
+    "VI  Le substitut du procureur du roi.",
+    "VII  L'interrogatoire.",
+    "VIII  Le château d'If.",
+    "IX  Le soir des fiançailles.",
+    "X  Le petit cabinet des Tuileries.",
+    "XI  L'Ogre de Corse.",
+    "XII  Le père et le fils."
+   ],
+   "roles": {
+    "heading": 12,
+    "narration": 377,
+    "dialogue": 1070
+   },
+   "blocks_starting_like_dialogue": 1070
+  },
+  "analysis_mode": "chapter_slice",
+  "voice_policy_status": "supported",
+  "cast_requests": 48,
+  "cast_total_secs": 1.29,
+  "pending_analysis_after": 0,
+  "analysis_per_prefix": {
+   "1": {
+    "candidates": 39,
+    "named": 39,
+    "mention_sets": 1,
+    "evidence_kinds": {
+     "name": 158
+    },
+    "speaking_candidates": 2
+   },
+   "2": {
+    "candidates": 52,
+    "named": 52,
+    "mention_sets": 2,
+    "evidence_kinds": {
+     "name": 263
+    },
+    "speaking_candidates": 4
+   },
+   "3": {
+    "candidates": 63,
+    "named": 63,
+    "mention_sets": 3,
+    "evidence_kinds": {
+     "name": 479
+    },
+    "speaking_candidates": 6
+   },
+   "4": {
+    "candidates": 72,
+    "named": 72,
+    "mention_sets": 4,
+    "evidence_kinds": {
+     "name": 640
+    },
+    "speaking_candidates": 3
+   },
+   "5": {
+    "candidates": 90,
+    "named": 90,
+    "mention_sets": 5,
+    "evidence_kinds": {
+     "name": 892
+    },
+    "speaking_candidates": 4
+   },
+   "6": {
+    "candidates": 132,
+    "named": 132,
+    "mention_sets": 6,
+    "evidence_kinds": {
+     "name": 1056
+    },
+    "speaking_candidates": 4
+   },
+   "7": {
+    "candidates": 140,
+    "named": 140,
+    "mention_sets": 7,
+    "evidence_kinds": {
+     "name": 1206
+    },
+    "speaking_candidates": 2
+   },
+   "8": {
+    "candidates": 154,
+    "named": 154,
+    "mention_sets": 8,
+    "evidence_kinds": {
+     "name": 1319
+    },
+    "speaking_candidates": 1
+   },
+   "9": {
+    "candidates": 161,
+    "named": 161,
+    "mention_sets": 9,
+    "evidence_kinds": {
+     "name": 1413
+    },
+    "speaking_candidates": 1
+   },
+   "10": {
+    "candidates": 188,
+    "named": 188,
+    "mention_sets": 10,
+    "evidence_kinds": {
+     "name": 1541
+    },
+    "speaking_candidates": 3
+   },
+   "11": {
+    "candidates": 202,
+    "named": 202,
+    "mention_sets": 11,
+    "evidence_kinds": {
+     "name": 1682
+    },
+    "speaking_candidates": 3
+   },
+   "12": {
+    "candidates": 212,
+    "named": 212,
+    "mention_sets": 12,
+    "evidence_kinds": {
+     "name": 1780
+    },
+    "speaking_candidates": 1
+   }
+  },
+  "dialogue_lines_by_speaker_kind": {
+   "1": {
+    "unknown": 148,
+    "candidate": 6
+   },
+   "2": {
+    "unknown": 149,
+    "candidate": 24
+   },
+   "3": {
+    "unknown": 134,
+    "candidate": 35
+   },
+   "4": {
+    "candidate": 47,
+    "unknown": 103
+   },
+   "5": {
+    "unknown": 114,
+    "candidate": 50
+   },
+   "6": {
+    "unknown": 131,
+    "candidate": 41
+   },
+   "7": {
+    "unknown": 112,
+    "candidate": 14
+   },
+   "8": {
+    "unknown": 97,
+    "candidate": 9
+   },
+   "9": {
+    "unknown": 51,
+    "candidate": 1
+   },
+   "10": {
+    "unknown": 114,
+    "candidate": 20
+   },
+   "11": {
+    "unknown": 106,
+    "candidate": 25
+   },
+   "12": {
+    "candidate": 6,
+    "unknown": 123
+   }
+  },
+  "stability": {
+   "heard_lines": 2600,
+   "lines_changed_without_command": 0,
+   "lines_changed_by_merge_command": 0,
+   "accepted_character_voice_changes": [],
+   "accepted_characters_whose_lines_ever_used_more_than_one_voice": {},
+   "spontaneous_samples": [],
+   "merge_samples": []
+  },
+  "snapshots": [
+   {
+    "label": "start-1",
+    "chapter": 1,
+    "revision": 64,
+    "accepted_characters": 0,
+    "derived_identities_book": 13,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 0,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 0,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {},
+    "accepted_char_line_voices": {}
+   },
+   {
+    "label": "end-1",
+    "chapter": 1,
+    "revision": 724,
+    "accepted_characters": 2,
+    "derived_identities_book": 11,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 75.479958040989,
+    "heard_lines_so_far": 220,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 19416,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "start-2",
+    "chapter": 2,
+    "revision": 724,
+    "accepted_characters": 2,
+    "derived_identities_book": 11,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 220,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 19416,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ]
+    }
+   },
+   {
+    "label": "end-2",
+    "chapter": 2,
+    "revision": 1429,
+    "accepted_characters": 4,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 82.31812866698601,
+    "heard_lines_so_far": 455,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 34219,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ]
+    }
+   },
+   {
+    "label": "start-3",
+    "chapter": 3,
+    "revision": 1429,
+    "accepted_characters": 4,
+    "derived_identities_book": 9,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 455,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 34219,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ]
+    }
+   },
+   {
+    "label": "end-3",
+    "chapter": 3,
+    "revision": 2239,
+    "accepted_characters": 6,
+    "derived_identities_book": 7,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 97.22576041601133,
+    "heard_lines_so_far": 725,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 58034,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-4",
+    "chapter": 4,
+    "revision": 2239,
+    "accepted_characters": 6,
+    "derived_identities_book": 7,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 725,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 58034,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-4",
+    "chapter": 4,
+    "revision": 2896,
+    "accepted_characters": 6,
+    "derived_identities_book": 7,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 77.03676191600971,
+    "heard_lines_so_far": 944,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 71869,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-5",
+    "chapter": 5,
+    "revision": 2896,
+    "accepted_characters": 6,
+    "derived_identities_book": 7,
+    "derived_identities_up_to_chapter": 1,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 944,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 71869,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-5",
+    "chapter": 5,
+    "revision": 3859,
+    "accepted_characters": 7,
+    "derived_identities_book": 6,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 118.22917362500448,
+    "heard_lines_so_far": 1265,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 100718,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ]
+    }
+   },
+   {
+    "label": "start-6",
+    "chapter": 6,
+    "revision": 3859,
+    "accepted_characters": 7,
+    "derived_identities_book": 6,
+    "derived_identities_up_to_chapter": 4,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1265,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 100718,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ]
+    }
+   },
+   {
+    "label": "end-6",
+    "chapter": 6,
+    "revision": 4522,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 84.73385041599977,
+    "heard_lines_so_far": 1486,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 123323,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-7",
+    "chapter": 7,
+    "revision": 4522,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1486,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 123323,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-7",
+    "chapter": 7,
+    "revision": 5197,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 88.2479835000122,
+    "heard_lines_so_far": 1711,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 149614,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-8",
+    "chapter": 8,
+    "revision": 5197,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1711,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 149614,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-8",
+    "chapter": 8,
+    "revision": 5914,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 96.85783791699214,
+    "heard_lines_so_far": 1950,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 175200,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-9",
+    "chapter": 9,
+    "revision": 5914,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 1950,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 175200,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-9",
+    "chapter": 9,
+    "revision": 6265,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 48.34894566697767,
+    "heard_lines_so_far": 2067,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 188859,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "start-10",
+    "chapter": 10,
+    "revision": 6265,
+    "accepted_characters": 11,
+    "derived_identities_book": 2,
+    "derived_identities_up_to_chapter": 2,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2067,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 188859,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ]
+    }
+   },
+   {
+    "label": "end-10",
+    "chapter": 10,
+    "revision": 6799,
+    "accepted_characters": 13,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 75.41571145900525,
+    "heard_lines_so_far": 2245,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 206317,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-1c6d3e3f445890da0a89e94f": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-bc01c3e55c8e76b47602829e": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ],
+     "lc-bc01c3e55c8e76b47602829e": [
+      "voice-5-marie"
+     ],
+     "lc-1c6d3e3f445890da0a89e94f": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "start-11",
+    "chapter": 11,
+    "revision": 6799,
+    "accepted_characters": 13,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2245,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 206317,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-1c6d3e3f445890da0a89e94f": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-bc01c3e55c8e76b47602829e": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ],
+     "lc-bc01c3e55c8e76b47602829e": [
+      "voice-5-marie"
+     ],
+     "lc-1c6d3e3f445890da0a89e94f": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "end-11",
+    "chapter": 11,
+    "revision": 7399,
+    "accepted_characters": 13,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 86.65691437499481,
+    "heard_lines_so_far": 2445,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 223936,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-1c6d3e3f445890da0a89e94f": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-bc01c3e55c8e76b47602829e": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ],
+     "lc-bc01c3e55c8e76b47602829e": [
+      "voice-5-marie"
+     ],
+     "lc-1c6d3e3f445890da0a89e94f": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "start-12",
+    "chapter": 12,
+    "revision": 7399,
+    "accepted_characters": 13,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": null,
+    "heard_lines_so_far": 2445,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 223936,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-1c6d3e3f445890da0a89e94f": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-bc01c3e55c8e76b47602829e": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ],
+     "lc-bc01c3e55c8e76b47602829e": [
+      "voice-5-marie"
+     ],
+     "lc-1c6d3e3f445890da0a89e94f": [
+      "voice-2-audrey"
+     ]
+    }
+   },
+   {
+    "label": "end-12",
+    "chapter": 12,
+    "revision": 7864,
+    "accepted_characters": 13,
+    "derived_identities_book": 0,
+    "derived_identities_up_to_chapter": 0,
+    "proposals_visible": 0,
+    "hear_secs": 68.73839979199693,
+    "heard_lines_so_far": 2600,
+    "proposals_new": 0,
+    "proposals": [],
+    "heard_to_source_offset": 239501,
+    "spoiler_problems": [],
+    "heard_lines_changed_since_heard": [],
+    "character_voices": {
+     "lc-04d89b9e453a4b43fedcf4e1": null,
+     "lc-0613e8b0b4838dc5ea35563f": null,
+     "lc-089e1106072c464e448cb558": null,
+     "lc-0a488cd2a1c8c5d14dbdd0cf": null,
+     "lc-154a4cfcf87cb1b6c7972351": null,
+     "lc-1c6d3e3f445890da0a89e94f": null,
+     "lc-23404ffa7046fc45b00651a5": null,
+     "lc-399f93d5bce1dc0bcb302a8d": null,
+     "lc-83bef4b4e39beecd2754ce02": null,
+     "lc-bc01c3e55c8e76b47602829e": null,
+     "lc-ee61781364c4d0966202cec9": null,
+     "lc-f32f22f54ca04bcc31b4c498": null,
+     "lc-fafce84446a7a8e9fdac14a2": null
+    },
+    "accepted_char_line_voices": {
+     "lc-f32f22f54ca04bcc31b4c498": [
+      "voice-3-aurelie"
+     ],
+     "lc-04d89b9e453a4b43fedcf4e1": [
+      "voice-1-amelie"
+     ],
+     "lc-154a4cfcf87cb1b6c7972351": [
+      "voice-2-audrey"
+     ],
+     "lc-0613e8b0b4838dc5ea35563f": [
+      "voice-3-aurelie"
+     ],
+     "lc-0a488cd2a1c8c5d14dbdd0cf": [
+      "voice-3-aurelie"
+     ],
+     "lc-ee61781364c4d0966202cec9": [
+      "voice-5-marie"
+     ],
+     "lc-23404ffa7046fc45b00651a5": [
+      "voice-6-nicolas"
+     ],
+     "lc-fafce84446a7a8e9fdac14a2": [
+      "voice-1-amelie"
+     ],
+     "lc-83bef4b4e39beecd2754ce02": [
+      "voice-1-amelie"
+     ],
+     "lc-399f93d5bce1dc0bcb302a8d": [
+      "voice-6-nicolas"
+     ],
+     "lc-089e1106072c464e448cb558": [
+      "voice-5-marie"
+     ],
+     "lc-bc01c3e55c8e76b47602829e": [
+      "voice-5-marie"
+     ],
+     "lc-1c6d3e3f445890da0a89e94f": [
+      "voice-2-audrey"
+     ]
+    }
+   }
+  ],
+  "characters_end": {
+   "lc-04d89b9e453a4b43fedcf4e1": {
+    "aliases": [
+     "Dantès",
+     "M. Dantès",
+     "monsieur Dantès"
+    ],
+    "voice_id": null,
+    "n_anchors": 231,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-0613e8b0b4838dc5ea35563f": {
+    "aliases": [
+     "Caderousse"
+    ],
+    "voice_id": null,
+    "n_anchors": 104,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-089e1106072c464e448cb558": {
+    "aliases": [
+     "M. de Salvieux"
+    ],
+    "voice_id": null,
+    "n_anchors": 1,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-0a488cd2a1c8c5d14dbdd0cf": {
+    "aliases": [
+     "Mercédès"
+    ],
+    "voice_id": null,
+    "n_anchors": 38,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-154a4cfcf87cb1b6c7972351": {
+    "aliases": [
+     "monsieur Edmond",
+     "Edmond",
+     "M. Edmond"
+    ],
+    "voice_id": null,
+    "n_anchors": 40,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-1c6d3e3f445890da0a89e94f": {
+    "aliases": [
+     "Blacas",
+     "M. de Blacas"
+    ],
+    "voice_id": null,
+    "n_anchors": 23,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-23404ffa7046fc45b00651a5": {
+    "aliases": [
+     "monsieur Morrel",
+     "Morrel",
+     "M. Morrel"
+    ],
+    "voice_id": null,
+    "n_anchors": 45,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-399f93d5bce1dc0bcb302a8d": {
+    "aliases": [
+     "M. de Saint-Méran"
+    ],
+    "voice_id": null,
+    "n_anchors": 2,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-83bef4b4e39beecd2754ce02": {
+    "aliases": [
+     "Renée"
+    ],
+    "voice_id": null,
+    "n_anchors": 24,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-bc01c3e55c8e76b47602829e": {
+    "aliases": [
+     "Louis XVIII"
+    ],
+    "voice_id": null,
+    "n_anchors": 35,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-ee61781364c4d0966202cec9": {
+    "aliases": [
+     "Fernand",
+     "monsieur Fernand",
+     "M. Fernand"
+    ],
+    "voice_id": null,
+    "n_anchors": 83,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-f32f22f54ca04bcc31b4c498": {
+    "aliases": [
+     "M. Danglars",
+     "Danglars",
+     "monsieur Danglars"
+    ],
+    "voice_id": null,
+    "n_anchors": 130,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   },
+   "lc-fafce84446a7a8e9fdac14a2": {
+    "aliases": [
+     "M. de Villefort",
+     "Villefort",
+     "Monsieur de Villefort",
+     "monsieur de Villefort"
+    ],
+    "voice_id": null,
+    "n_anchors": 192,
+    "keys": [
+     "aliases",
+     "anchors",
+     "logical_character_id",
+     "voice_id"
+    ]
+   }
+  },
+  "merges": [],
+  "questions_total": 0,
+  "hear_refusals": {},
+  "script_utterance_keys": [
+   "block_id",
+   "language",
+   "pause_after_ms",
+   "range",
+   "speaker_kind",
+   "text",
+   "utterance_id",
+   "voice_id"
+  ],
+  "recurrence": [
+   {
+    "name": "Caderousse",
+    "lines": 52,
+    "lines_heard": 52,
+    "chapters_with_lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 2,
+    "voice_stable_from_chapter": 2,
+    "per_chapter": {
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 10
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 15
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 19
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     }
+    }
+   },
+   {
+    "name": "M. de Villefort",
+    "lines": 51,
+    "lines_heard": 51,
+    "chapters_with_lines": [
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 24
+     },
+     "7": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     },
+     "9": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 1
+     },
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 2
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 10
+     },
+     "12": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     }
+    }
+   },
+   {
+    "name": "Danglars",
+    "lines": 49,
+    "lines_heard": 49,
+    "chapters_with_lines": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 1,
+    "voice_stable_from_chapter": 1,
+    "per_chapter": {
+     "1": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 20
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 17
+     }
+    }
+   },
+   {
+    "name": "Dantès",
+    "lines": 48,
+    "lines_heard": 48,
+    "chapters_with_lines": [
+     1,
+     2,
+     3,
+     5,
+     7,
+     8
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 1,
+    "voice_stable_from_chapter": 1,
+    "per_chapter": {
+     "1": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     },
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 21
+     },
+     "7": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 6
+     },
+     "8": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 9
+     }
+    }
+   },
+   {
+    "name": "Louis XVIII",
+    "lines": 22,
+    "lines_heard": 22,
+    "chapters_with_lines": [
+     10,
+     11
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 10,
+    "voice_stable_from_chapter": 10,
+    "per_chapter": {
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 10
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 12
+     }
+    }
+   },
+   {
+    "name": "Renée",
+    "lines": 13,
+    "lines_heard": 13,
+    "chapters_with_lines": [
+     6
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 13
+     }
+    }
+   },
+   {
+    "name": "Fernand",
+    "lines": 11,
+    "lines_heard": 11,
+    "chapters_with_lines": [
+     3,
+     4
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 3,
+    "voice_stable_from_chapter": 3,
+    "per_chapter": {
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     },
+     "4": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     }
+    }
+   },
+   {
+    "name": "Blacas",
+    "lines": 11,
+    "lines_heard": 11,
+    "chapters_with_lines": [
+     10,
+     11
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 10,
+    "voice_stable_from_chapter": 10,
+    "per_chapter": {
+     "10": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 8
+     },
+     "11": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 3
+     }
+    }
+   },
+   {
+    "name": "Edmond",
+    "lines": 9,
+    "lines_heard": 9,
+    "chapters_with_lines": [
+     2,
+     3
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 2,
+    "voice_stable_from_chapter": 2,
+    "per_chapter": {
+     "2": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 5
+     },
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "Mercédès",
+    "lines": 4,
+    "lines_heard": 4,
+    "chapters_with_lines": [
+     3
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 3,
+    "voice_stable_from_chapter": 3,
+    "per_chapter": {
+     "3": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "M. Morrel",
+    "lines": 4,
+    "lines_heard": 4,
+    "chapters_with_lines": [
+     5
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 5,
+    "voice_stable_from_chapter": 5,
+    "per_chapter": {
+     "5": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 4
+     }
+    }
+   },
+   {
+    "name": "M. de Saint-Méran",
+    "lines": 2,
+    "lines_heard": 2,
+    "chapters_with_lines": [
+     6
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 2
+     }
+    }
+   },
+   {
+    "name": "M. de Salvieux",
+    "lines": 2,
+    "lines_heard": 2,
+    "chapters_with_lines": [
+     6
+    ],
+    "identities_heard": 1,
+    "voices_heard": 1,
+    "identities_final_state": 1,
+    "voices_final_state": 1,
+    "identity_stable_from_chapter": 6,
+    "voice_stable_from_chapter": 6,
+    "per_chapter": {
+     "6": {
+      "identities": 1,
+      "voices": 1,
+      "lines": 2
+     }
+    }
+   }
+  ],
+  "candidate_lines": [
+   {
+    "candidate_id": "candidate-9f499f801a74bfb3e509550d",
+    "labels": [
+     "Caderousse"
+    ],
+    "lines": 52,
+    "evidence_in_last_prefix": 105,
+    "named": true,
+    "chapters": {
+     "2": 10,
+     "3": 15,
+     "4": 19,
+     "5": 8
+    },
+    "evidence_texts": {
+     "Caderousse": 105
+    },
+    "samples": [
+     [
+      2,
+      "--Non pas, garçon"
+     ],
+     [
+      2,
+      " je n'ai besoin de rien, et, Dieu merci l'état nourrit son homme. "
+     ],
+     [
+      2,
+      "Garde ton argent, garde: on n'en a jamais de trop; ce qui n'empêche pas que je ne te sois obligé de ton offre "
+     ],
+     [
+      2,
+      "--N'importe, n'importe"
+     ],
+     [
+      2,
+      " tu as bien fait de te dépêcher, garçon."
+     ],
+     [
+      2,
+      "--Je le quitte"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-3130c0856e83cf6b83ff5527",
+    "labels": [
+     "M. de Villefort",
+     "Monsieur de Villefort",
+     "Villefort",
+     "monsieur de Villefort"
+    ],
+    "lines": 51,
+    "evidence_in_last_prefix": 205,
+    "named": true,
+    "chapters": {
+     "6": 24,
+     "7": 8,
+     "9": 1,
+     "10": 2,
+     "11": 10,
+     "12": 6
+    },
+    "evidence_texts": {
+     "Villefort": 174,
+     "M. de Villefort": 17,
+     "monsieur de Villefort": 12,
+     "Monsieur de Villefort": 2
+    },
+    "samples": [
+     [
+      6,
+      "--Je me tiens prêt à répondre à madame si elle veut bien renouveler sa question que j'ai mal entendue"
+     ],
+     [
+      6,
+      "--Non, madame"
+     ],
+     [
+      6,
+      " je laisse chacun sur son piédestal: Robespierre, place Louis XV, sur son échafaud; Napoléon, place Vendôme, s"
+     ],
+     [
+      6,
+      "Cela ne veut pas dire, ajouta Villefort en riant, que tous deux ne soient pas d'infâmes révolutionnaires, et q"
+     ],
+     [
+      6,
+      "Que voulez-vous, marquise? "
+     ],
+     [
+      6,
+      "Cromwell, qui n'était que la moitié de tout ce qu'a été Napoléon, avait bien les siens!"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-46c9365a671eb6bb959c739b",
+    "labels": [
+     "Danglars",
+     "M. Danglars",
+     "monsieur Danglars"
+    ],
+    "lines": 49,
+    "evidence_in_last_prefix": 134,
+    "named": true,
+    "chapters": {
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 20,
+     "5": 17
+    },
+    "evidence_texts": {
+     "Danglars": 129,
+     "monsieur Danglars": 4,
+     "M. Danglars": 1
+    },
+    "samples": [
+     [
+      1,
+      "--Et un excellent marin surtout, vieilli entre le ciel et l'eau, comme il convient à un homme chargé des intér"
+     ],
+     [
+      1,
+      "--Vous voyez"
+     ],
+     [
+      1,
+      " il se croit déjà capitaine, sur ma parole."
+     ],
+     [
+      2,
+      "--Eh bien"
+     ],
+     [
+      2,
+      " l'as-tu vu?"
+     ],
+     [
+      2,
+      "--Que si nous le voulons bien"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-a2491c38799e08188305af27",
+    "labels": [
+     "Dantès",
+     "M. Dantès",
+     "monsieur Dantès"
+    ],
+    "lines": 48,
+    "evidence_in_last_prefix": 239,
+    "named": true,
+    "chapters": {
+     "1": 3,
+     "2": 5,
+     "3": 4,
+     "5": 21,
+     "7": 6,
+     "8": 9
+    },
+    "evidence_texts": {
+     "Dantès": 237,
+     "monsieur Dantès": 1,
+     "M. Dantès": 1
+    },
+    "samples": [
+     [
+      1,
+      "--Pardon, monsieur"
+     ],
+     [
+      1,
+      " je suis à vous dans un instant.»"
+     ],
+     [
+      1,
+      "--Pas pour nous, monsieur"
+     ],
+     [
+      2,
+      "--On n'est jamais quitte envers ceux qui nous ont obligés"
+     ],
+     [
+      2,
+      " car lorsqu'on ne leur doit plus l'argent, on leur doit la reconnaissance."
+     ],
+     [
+      2,
+      "--C'était de bon coeur"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-96071f5073cb603349d2c950",
+    "labels": [
+     "Louis XVIII"
+    ],
+    "lines": 22,
+    "evidence_in_last_prefix": 35,
+    "named": true,
+    "chapters": {
+     "10": 10,
+     "11": 12
+    },
+    "evidence_texts": {
+     "Louis XVIII": 35
+    },
+    "samples": [
+     [
+      10,
+      "--Eh bien, mon cher duc"
+     ],
+     [
+      10,
+      " je vous crois mal renseigné, et je sais positivement, au contraire, qu'il fait très beau temps de ce côté-là."
+     ],
+     [
+      10,
+      "«Allons, allons, Dandré"
+     ],
+     [
+      10,
+      " Blacas n'est point encore convaincu, passez à la conversion de l'usurpateur.»"
+     ],
+     [
+      10,
+      "--C'est bien; allez, monsieur"
+     ],
+     [
+      10,
+      " et songez que je vous attends."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-db9459a1a32e758061825969",
+    "labels": [
+     "Renée"
+    ],
+    "lines": 13,
+    "evidence_in_last_prefix": 35,
+    "named": true,
+    "chapters": {
+     "6": 13
+    },
+    "evidence_texts": {
+     "Renée": 35
+    },
+    "samples": [
+     [
+      6,
+      "--Ma mère, ma mère"
+     ],
+     [
+      6,
+      " vous savez qu'il était convenu qu'on ne parlerait plus de ces mauvais souvenirs."
+     ],
+     [
+      6,
+      "--Oh! "
+     ],
+     [
+      6,
+      "pour les parricides"
+     ],
+     [
+      6,
+      " oh! "
+     ],
+     [
+      6,
+      "peu m'importe, il n'y a pas de supplice assez grand pour de pareils hommes; mais pour les malheureux accusés p"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-ef77f68618f6059da8106197",
+    "labels": [
+     "Fernand",
+     "M. Fernand",
+     "monsieur Fernand"
+    ],
+    "lines": 11,
+    "evidence_in_last_prefix": 115,
+    "named": true,
+    "chapters": {
+     "3": 3,
+     "4": 8
+    },
+    "evidence_texts": {
+     "Fernand": 111,
+     "M. Fernand": 3,
+     "monsieur Fernand": 1
+    },
+    "samples": [
+     [
+      3,
+      "--Oui, je comprends"
+     ],
+     [
+      3,
+      " vous supportez patiemment votre misère, mais vous avez peur de la mienne. "
+     ],
+     [
+      3,
+      "Eh bien, Mercédès, aimé de vous, je tenterai la fortune; vous me porterez bonheur, et je deviendrai riche: je "
+     ],
+     [
+      4,
+      "--Il me désespère"
+     ],
+     [
+      4,
+      "--La mort seule les séparera"
+     ],
+     [
+      4,
+      "--Oh! "
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-984cd770625cd69a801c87e4",
+    "labels": [
+     "Blacas",
+     "M. de Blacas"
+    ],
+    "lines": 11,
+    "evidence_in_last_prefix": 23,
+    "named": true,
+    "chapters": {
+     "10": 8,
+     "11": 3
+    },
+    "evidence_texts": {
+     "M. de Blacas": 12,
+     "Blacas": 11
+    },
+    "samples": [
+     [
+      10,
+      "--Sire"
+     ],
+     [
+      10,
+      " qui avait eu un instant l'espoir de confisquer Villefort à son profit, je suis forcé de vous dire que ce ne s"
+     ],
+     [
+      10,
+      "C'est un homme bien-pensant méritant toute ma confiance, et chargé par moi de surveiller le Midi (le duc hésit"
+     ],
+     [
+      10,
+      "Alors, je suis accouru, Sire."
+     ],
+     [
+      10,
+      "--Et moi, Sire"
+     ],
+     [
+      10,
+      " je vais chercher mon messager."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-d851ecb97e76fcd7bf31a11b",
+    "labels": [
+     "Edmond",
+     "M. Edmond",
+     "monsieur Edmond"
+    ],
+    "lines": 9,
+    "evidence_in_last_prefix": 61,
+    "named": true,
+    "chapters": {
+     "2": 5,
+     "3": 4
+    },
+    "evidence_texts": {
+     "Edmond": 59,
+     "monsieur Edmond": 1,
+     "M. Edmond": 1
+    },
+    "samples": [
+     [
+      2,
+      "--Bon, encore des lèvres qui disent une chose tandis que le coeur en pense une autre"
+     ],
+     [
+      2,
+      " mais, n'importe, c'est un voisin qui nous a rendu service autrefois, qu'il soit le bienvenu.»"
+     ],
+     [
+      2,
+      "--Non; mais, selon toute probabilité"
+     ],
+     [
+      2,
+      " elle ne tardera pas à le devenir."
+     ],
+     [
+      2,
+      "--J'y vais»"
+     ],
+     [
+      3,
+      "--Ah! "
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-e0914a093332de20fc3c95b1",
+    "labels": [
+     "Mercédès"
+    ],
+    "lines": 4,
+    "evidence_in_last_prefix": 91,
+    "named": true,
+    "chapters": {
+     "3": 4
+    },
+    "evidence_texts": {
+     "Mercédès": 91
+    },
+    "samples": [
+     [
+      3,
+      "--Ce n'est pas moi du moins qui vous ai jamais encouragé dans cet espoir, Fernand"
+     ],
+     [
+      3,
+      " vous n'avez pas une seule coquetterie à me reprocher à votre égard. "
+     ],
+     [
+      3,
+      "Je vous ai toujours dit: «Je vous aime comme un frère, mais n'exigez jamais de moi autre chose que cette amiti"
+     ],
+     [
+      3,
+      "Vous ai-je toujours dit cela, Fernand?"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-75920779b21913e800f662c2",
+    "labels": [
+     "M. Morrel",
+     "Morrel",
+     "monsieur Morrel"
+    ],
+    "lines": 4,
+    "evidence_in_last_prefix": 58,
+    "named": true,
+    "chapters": {
+     "5": 4
+    },
+    "evidence_texts": {
+     "M. Morrel": 29,
+     "monsieur Morrel": 18,
+     "Morrel": 11
+    },
+    "samples": [
+     [
+      5,
+      "--Je le crois"
+     ],
+     [
+      5,
+      " mais on l'accuse...."
+     ],
+     [
+      5,
+      "--Oui, mais en attendant"
+     ],
+     [
+      5,
+      " voilà le _Pharaon_ sans capitaine."
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-a687e141e45d41d258749668",
+    "labels": [
+     "M. de Saint-Méran"
+    ],
+    "lines": 2,
+    "evidence_in_last_prefix": 5,
+    "named": true,
+    "chapters": {
+     "6": 2
+    },
+    "evidence_texts": {
+     "M. de Saint-Méran": 5
+    },
+    "samples": [
+     [
+      6,
+      "--Oui, il était question de cela lors de notre départ de Paris"
+     ],
+     [
+      6,
+      " Et où l'envoie-t-on?"
+     ]
+    ]
+   },
+   {
+    "candidate_id": "candidate-bbd937f78a0638801aa02975",
+    "labels": [
+     "M. de Salvieux",
+     "Salvieux"
+    ],
+    "lines": 2,
+    "evidence_in_last_prefix": 6,
+    "named": true,
+    "chapters": {
+     "6": 2
+    },
+    "evidence_texts": {
+     "M. de Salvieux": 5,
+     "Salvieux": 1
+    },
+    "samples": [
+     [
+      6,
+      "--Eh bien, on y manquera"
+     ],
+     [
+      6,
+      " Y a-t-il regardé de si près, lui, lorsqu'il s'est agi de faire fusiller le malheureux duc d'Enghien?"
+     ]
+    ]
+   }
+  ],
+  "dialogue_total": 1660,
+  "cost": {
+   "cast_secs": {
+    "cast.segment:chapter-1": 0.018,
+    "cast.segment:chapter-2": 0.021,
+    "cast.segment:chapter-3": 0.019,
+    "cast.segment:chapter-4": 0.029,
+    "cast.segment:chapter-5": 0.021,
+    "cast.segment:chapter-6": 0.018,
+    "cast.segment:chapter-7": 0.021,
+    "cast.segment:chapter-8": 0.017,
+    "cast.segment:chapter-9": 0.015,
+    "cast.segment:chapter-10": 0.017,
+    "cast.segment:chapter-11": 0.022,
+    "cast.segment:chapter-12": 0.017,
+    "cast.mentions:chapter-1": 0.018,
+    "cast.mentions:chapter-2": 0.018,
+    "cast.mentions:chapter-3": 0.019,
+    "cast.mentions:chapter-4": 0.018,
+    "cast.mentions:chapter-5": 0.019,
+    "cast.mentions:chapter-6": 0.018,
+    "cast.mentions:chapter-7": 0.018,
+    "cast.mentions:chapter-8": 0.02,
+    "cast.mentions:chapter-9": 0.018,
+    "cast.mentions:chapter-10": 0.024,
+    "cast.mentions:chapter-11": 0.018,
+    "cast.mentions:chapter-12": 0.019,
+    "cast.reconcile:chapter-1": 0.022,
+    "cast.reconcile:chapter-2": 0.022,
+    "cast.reconcile:chapter-3": 0.032,
+    "cast.reconcile:chapter-4": 0.038,
+    "cast.reconcile:chapter-5": 0.034,
+    "cast.reconcile:chapter-6": 0.038,
+    "cast.reconcile:chapter-7": 0.042,
+    "cast.reconcile:chapter-8": 0.055,
+    "cast.reconcile:chapter-9": 0.057,
+    "cast.reconcile:chapter-10": 0.053,
+    "cast.reconcile:chapter-11": 0.054,
+    "cast.reconcile:chapter-12": 0.056,
+    "cast.attribute:chapter-1": 0.019,
+    "cast.attribute:chapter-2": 0.028,
+    "cast.attribute:chapter-3": 0.022,
+    "cast.attribute:chapter-4": 0.023,
+    "cast.attribute:chapter-5": 0.026,
+    "cast.attribute:chapter-6": 0.026,
+    "cast.attribute:chapter-7": 0.026,
+    "cast.attribute:chapter-8": 0.028,
+    "cast.attribute:chapter-9": 0.03,
+    "cast.attribute:chapter-10": 0.031,
+    "cast.attribute:chapter-11": 0.032,
+    "cast.attribute:chapter-12": 0.033
+   },
+   "adopt_analysis_secs": {
+    "cast.segment:chapter-1": 0.022,
+    "cast.segment:chapter-2": 0.023,
+    "cast.segment:chapter-3": 0.022,
+    "cast.segment:chapter-4": 0.02,
+    "cast.segment:chapter-5": 0.023,
+    "cast.segment:chapter-6": 0.021,
+    "cast.segment:chapter-7": 0.021,
+    "cast.segment:chapter-8": 0.024,
+    "cast.segment:chapter-9": 0.021,
+    "cast.segment:chapter-10": 0.02,
+    "cast.segment:chapter-11": 0.021,
+    "cast.segment:chapter-12": 0.028,
+    "cast.mentions:chapter-1": 0.025,
+    "cast.mentions:chapter-2": 0.022,
+    "cast.mentions:chapter-3": 0.022,
+    "cast.mentions:chapter-4": 0.027,
+    "cast.mentions:chapter-5": 0.023,
+    "cast.mentions:chapter-6": 0.02,
+    "cast.mentions:chapter-7": 0.021,
+    "cast.mentions:chapter-8": 0.021,
+    "cast.mentions:chapter-9": 0.023,
+    "cast.mentions:chapter-10": 0.028,
+    "cast.mentions:chapter-11": 0.025,
+    "cast.mentions:chapter-12": 0.022,
+    "cast.reconcile:chapter-1": 0.024,
+    "cast.reconcile:chapter-2": 0.025,
+    "cast.reconcile:chapter-3": 0.031,
+    "cast.reconcile:chapter-4": 0.035,
+    "cast.reconcile:chapter-5": 0.03,
+    "cast.reconcile:chapter-6": 0.033,
+    "cast.reconcile:chapter-7": 0.035,
+    "cast.reconcile:chapter-8": 0.041,
+    "cast.reconcile:chapter-9": 0.041,
+    "cast.reconcile:chapter-10": 0.044,
+    "cast.reconcile:chapter-11": 0.042,
+    "cast.reconcile:chapter-12": 0.046,
+    "cast.attribute:chapter-1": 0.023,
+    "cast.attribute:chapter-2": 0.024,
+    "cast.attribute:chapter-3": 0.027,
+    "cast.attribute:chapter-4": 0.03,
+    "cast.attribute:chapter-5": 0.031,
+    "cast.attribute:chapter-6": 0.033,
+    "cast.attribute:chapter-7": 0.035,
+    "cast.attribute:chapter-8": 0.038,
+    "cast.attribute:chapter-9": 0.039,
+    "cast.attribute:chapter-10": 0.042,
+    "cast.attribute:chapter-11": 0.043,
+    "cast.attribute:chapter-12": 0.045
+   },
+   "accept_script_secs": {
+    "chapter-1": 0.088,
+    "chapter-2": 0.104,
+    "chapter-3": 0.117,
+    "chapter-4": 0.14,
+    "chapter-5": 0.167,
+    "chapter-6": 0.179,
+    "chapter-7": 0.197,
+    "chapter-8": 0.221,
+    "chapter-9": 0.239,
+    "chapter-10": 0.257,
+    "chapter-11": 0.298,
+    "chapter-12": 0.301
+   },
+   "listen_commands_by_chapter": {
+    "1": {
+     "observe": {
+      "n": 2,
+      "mean": 0.044,
+      "max": 0.054
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.048,
+      "max": 0.048
+     },
+     "accept_artifacts": {
+      "n": 220,
+      "mean": 0.167,
+      "max": 0.194
+     },
+     "adopt_take": {
+      "n": 220,
+      "mean": 0.072,
+      "max": 0.122
+     },
+     "record_playback": {
+      "n": 220,
+      "mean": 0.038,
+      "max": 0.27
+     }
+    },
+    "2": {
+     "observe": {
+      "n": 2,
+      "mean": 0.079,
+      "max": 0.105
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.05,
+      "max": 0.05
+     },
+     "accept_artifacts": {
+      "n": 235,
+      "mean": 0.172,
+      "max": 0.222
+     },
+     "adopt_take": {
+      "n": 235,
+      "mean": 0.074,
+      "max": 0.092
+     },
+     "record_playback": {
+      "n": 235,
+      "mean": 0.04,
+      "max": 0.258
+     }
+    },
+    "3": {
+     "observe": {
+      "n": 2,
+      "mean": 0.154,
+      "max": 0.2
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.048,
+      "max": 0.048
+     },
+     "accept_artifacts": {
+      "n": 270,
+      "mean": 0.174,
+      "max": 0.197
+     },
+     "adopt_take": {
+      "n": 270,
+      "mean": 0.077,
+      "max": 0.097
+     },
+     "record_playback": {
+      "n": 270,
+      "mean": 0.042,
+      "max": 0.246
+     }
+    },
+    "4": {
+     "observe": {
+      "n": 2,
+      "mean": 0.238,
+      "max": 0.295
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.045,
+      "max": 0.045
+     },
+     "accept_artifacts": {
+      "n": 219,
+      "mean": 0.17,
+      "max": 0.184
+     },
+     "adopt_take": {
+      "n": 219,
+      "mean": 0.078,
+      "max": 0.082
+     },
+     "record_playback": {
+      "n": 219,
+      "mean": 0.039,
+      "max": 0.052
+     }
+    },
+    "5": {
+     "observe": {
+      "n": 2,
+      "mean": 0.383,
+      "max": 0.478
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.046,
+      "max": 0.046
+     },
+     "accept_artifacts": {
+      "n": 321,
+      "mean": 0.176,
+      "max": 0.203
+     },
+     "adopt_take": {
+      "n": 321,
+      "mean": 0.083,
+      "max": 0.089
+     },
+     "record_playback": {
+      "n": 321,
+      "mean": 0.041,
+      "max": 0.242
+     }
+    },
+    "6": {
+     "observe": {
+      "n": 2,
+      "mean": 0.565,
+      "max": 0.64
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.046,
+      "max": 0.046
+     },
+     "accept_artifacts": {
+      "n": 221,
+      "mean": 0.18,
+      "max": 0.19
+     },
+     "adopt_take": {
+      "n": 221,
+      "mean": 0.088,
+      "max": 0.093
+     },
+     "record_playback": {
+      "n": 221,
+      "mean": 0.047,
+      "max": 0.269
+     }
+    },
+    "7": {
+     "observe": {
+      "n": 2,
+      "mean": 0.747,
+      "max": 0.831
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.046,
+      "max": 0.046
+     },
+     "accept_artifacts": {
+      "n": 225,
+      "mean": 0.185,
+      "max": 0.203
+     },
+     "adopt_take": {
+      "n": 225,
+      "mean": 0.092,
+      "max": 0.097
+     },
+     "record_playback": {
+      "n": 225,
+      "mean": 0.045,
+      "max": 0.062
+     }
+    },
+    "8": {
+     "observe": {
+      "n": 2,
+      "mean": 0.958,
+      "max": 1.068
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.046,
+      "max": 0.046
+     },
+     "accept_artifacts": {
+      "n": 239,
+      "mean": 0.19,
+      "max": 0.197
+     },
+     "adopt_take": {
+      "n": 239,
+      "mean": 0.097,
+      "max": 0.101
+     },
+     "record_playback": {
+      "n": 239,
+      "mean": 0.048,
+      "max": 0.064
+     }
+    },
+    "9": {
+     "observe": {
+      "n": 2,
+      "mean": 1.113,
+      "max": 1.152
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.047,
+      "max": 0.047
+     },
+     "accept_artifacts": {
+      "n": 117,
+      "mean": 0.193,
+      "max": 0.213
+     },
+     "adopt_take": {
+      "n": 117,
+      "mean": 0.099,
+      "max": 0.103
+     },
+     "record_playback": {
+      "n": 117,
+      "mean": 0.05,
+      "max": 0.066
+     }
+    },
+    "10": {
+     "observe": {
+      "n": 2,
+      "mean": 1.273,
+      "max": 1.332
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.048,
+      "max": 0.048
+     },
+     "accept_artifacts": {
+      "n": 178,
+      "mean": 0.196,
+      "max": 0.219
+     },
+     "adopt_take": {
+      "n": 178,
+      "mean": 0.102,
+      "max": 0.113
+     },
+     "record_playback": {
+      "n": 178,
+      "mean": 0.053,
+      "max": 0.264
+     }
+    },
+    "11": {
+     "observe": {
+      "n": 2,
+      "mean": 1.468,
+      "max": 1.499
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.059,
+      "max": 0.059
+     },
+     "accept_artifacts": {
+      "n": 200,
+      "mean": 0.2,
+      "max": 0.221
+     },
+     "adopt_take": {
+      "n": 200,
+      "mean": 0.106,
+      "max": 0.113
+     },
+     "record_playback": {
+      "n": 200,
+      "mean": 0.053,
+      "max": 0.072
+     }
+    },
+    "12": {
+     "observe": {
+      "n": 2,
+      "mean": 1.728,
+      "max": 1.864
+     },
+     "work": {
+      "n": 1,
+      "mean": 0.05,
+      "max": 0.05
+     },
+     "accept_artifacts": {
+      "n": 155,
+      "mean": 0.203,
+      "max": 0.21
+     },
+     "adopt_take": {
+      "n": 155,
+      "mean": 0.11,
+      "max": 0.116
+     },
+     "record_playback": {
+      "n": 155,
+      "mean": 0.055,
+      "max": 0.075
+     }
+    }
+   },
+   "commands_over_one_second": {
+    "observe/chapter-end": 5,
+    "observe/listen": 4
+   },
+   "slowest": [
+    {
+     "type": "observe",
+     "secs": 1.86,
+     "phase": "chapter-end",
+     "chapter": 12
+    },
+    {
+     "type": "observe",
+     "secs": 1.59,
+     "phase": "listen",
+     "chapter": 12
+    },
+    {
+     "type": "observe",
+     "secs": 1.5,
+     "phase": "chapter-end",
+     "chapter": 11
+    },
+    {
+     "type": "observe",
+     "secs": 1.44,
+     "phase": "listen",
+     "chapter": 11
+    },
+    {
+     "type": "observe",
+     "secs": 1.33,
+     "phase": "chapter-end",
+     "chapter": 10
+    },
+    {
+     "type": "observe",
+     "secs": 1.21,
+     "phase": "listen",
+     "chapter": 10
+    },
+    {
+     "type": "observe",
+     "secs": 1.15,
+     "phase": "chapter-end",
+     "chapter": 9
+    },
+    {
+     "type": "observe",
+     "secs": 1.07,
+     "phase": "chapter-end",
+     "chapter": 8
+    }
+   ],
+   "observe_secs_by_chapter": {
+    "1": [
+     0.03,
+     0.05
+    ],
+    "2": [
+     0.05,
+     0.1
+    ],
+    "3": [
+     0.11,
+     0.2
+    ],
+    "4": [
+     0.18,
+     0.29
+    ],
+    "5": [
+     0.29,
+     0.48
+    ],
+    "6": [
+     0.49,
+     0.64
+    ],
+    "7": [
+     0.66,
+     0.83
+    ],
+    "8": [
+     0.85,
+     1.07
+    ],
+    "9": [
+     1.07,
+     1.15
+    ],
+    "10": [
+     1.21,
+     1.33
+    ],
+    "11": [
+     1.44,
+     1.5
+    ],
+    "12": [
+     1.59,
+     1.86
+    ]
+   }
+  },
+  "wall_secs": 1042.4,
+  "errors": [],
+  "findings": []
+ }
+}

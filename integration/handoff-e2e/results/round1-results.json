@@ -1,0 +1,1733 @@
+{
+ "scenarios": {
+  "slice": {
+   "reading_features": [
+    "reading.block_language.v1"
+   ],
+   "cast_slices_advertised": true,
+   "plan_features": [
+    "reading.block_language.v1",
+    "cast.chapter_slice.v1"
+   ],
+   "a": {
+    "ok": true,
+    "reading_schema_version": 2,
+    "blocks": 15,
+    "chapters": [
+     "chapter-1",
+     "chapter-2"
+    ],
+    "tagged_blocks": [
+     {
+      "block": "reading-raw-481-f640c3845658",
+      "language": "en",
+      "text": "The train from Paris will arrive at platform two in about ten minutes,"
+     }
+    ],
+    "tagged_ranges": [
+     {
+      "block": "reading-raw-238-9bca4c19e09e",
+      "range": {
+       "end": 195,
+       "start": 67
+      },
+      "language": "en",
+      "text": "« The weather in London was so dreadful that we could not leave the ho"
+     },
+     {
+      "block": "reading-raw-890-2c78f245c6e9",
+      "range": {
+       "end": 219,
+       "start": 119
+      },
+      "language": "en",
+      "text": "“It was the best of times, and it was the worst of times, and nobody c"
+     }
+    ],
+    "english_paragraph_tagged": true,
+    "ch1_english_quote_tagged": true,
+    "ch2_english_quote_tagged": true,
+    "three_word_quote_untagged": true
+   },
+   "b": {
+    "open_book": true,
+    "accept_reading": true,
+    "accept_reading_error": null,
+    "set_cast_processor": {
+     "accepted": true,
+     "result": {
+      "analysis_mode": "chapter_slice"
+     },
+     "error": null
+    },
+    "analysis_mode": "chapter_slice",
+    "requests_run": 7,
+    "by_operation": {
+     "cast.segment": 2,
+     "cast.mentions": 2,
+     "cast.reconcile": 1,
+     "cast.attribute": 2
+    },
+    "adopted": 7,
+    "rejected": [],
+    "pending_after": 0,
+    "ready_chapters": [
+     "chapter-1",
+     "chapter-2"
+    ]
+   },
+   "slice_checks": [
+    {
+     "chapter": "chapter-1",
+     "op": "cast.segment",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.segment",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-1",
+     "op": "cast.mentions",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.mentions",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-1",
+     "op": "cast.attribute",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.attribute",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-1",
+     "op": "cast.segment",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.segment",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-1",
+     "op": "cast.mentions",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.mentions",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-1",
+     "op": "cast.attribute",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.attribute",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    },
+    {
+     "chapter": "chapter-2",
+     "op": "cast.attribute",
+     "equal_to_independent_projection": true,
+     "bytes_equal": true
+    }
+   ],
+   "analysis_runs": [
+    {
+     "label": "b",
+     "executed": [
+      [
+       "cast.segment",
+       "chapter-1"
+      ],
+      [
+       "cast.segment",
+       "chapter-2"
+      ],
+      [
+       "cast.mentions",
+       "chapter-1"
+      ],
+      [
+       "cast.mentions",
+       "chapter-2"
+      ],
+      [
+       "cast.reconcile",
+       "book"
+      ],
+      [
+       "cast.attribute",
+       "chapter-1"
+      ],
+      [
+       "cast.attribute",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [],
+     "adopted": 7,
+     "rejected": [],
+     "rounds": [
+      [
+       [
+        "cast.segment",
+        "chapter-1"
+       ],
+       [
+        "cast.segment",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.mentions",
+        "chapter-1"
+       ],
+       [
+        "cast.mentions",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.reconcile",
+        "book"
+       ]
+      ],
+      [
+       [
+        "cast.attribute",
+        "chapter-1"
+       ],
+       [
+        "cast.attribute",
+        "chapter-2"
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "e1",
+     "executed": [
+      [
+       "cast.segment",
+       "chapter-2"
+      ],
+      [
+       "cast.mentions",
+       "chapter-2"
+      ],
+      [
+       "cast.reconcile",
+       "book"
+      ],
+      [
+       "cast.attribute",
+       "chapter-1"
+      ],
+      [
+       "cast.attribute",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [
+      [
+       "cast.segment",
+       "chapter-1"
+      ],
+      [
+       "cast.mentions",
+       "chapter-1"
+      ]
+     ],
+     "adopted": 7,
+     "rejected": [],
+     "rounds": [
+      [
+       [
+        "cast.segment",
+        "chapter-1"
+       ],
+       [
+        "cast.segment",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.mentions",
+        "chapter-1"
+       ],
+       [
+        "cast.mentions",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.reconcile",
+        "book"
+       ]
+      ],
+      [
+       [
+        "cast.attribute",
+        "chapter-1"
+       ],
+       [
+        "cast.attribute",
+        "chapter-2"
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "e2",
+     "executed": [
+      [
+       "cast.attribute",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [],
+     "adopted": 0,
+     "rejected": [
+      {
+       "op": "cast.attribute",
+       "chapter": "chapter-2",
+       "why": "cast failed",
+       "error": {
+        "code": "unsupported",
+        "message": "unsupported: cast baseline supports speaker constraints only",
+        "retryable": false
+       }
+      }
+     ],
+     "rounds": [
+      [
+       [
+        "cast.attribute",
+        "chapter-2"
+       ]
+      ]
+     ]
+    }
+   ],
+   "c": {
+    "plan_features": [
+     "reading.block_language.v1",
+     "cast.chapter_slice.v1"
+    ],
+    "accept_cast": {
+     "accepted": false,
+     "bindings": 4,
+     "error": {
+      "code": "invalid_input",
+      "message": "invalid type: null, expected struct ArtifactRef",
+      "retryable": false
+     }
+    },
+    "accept_cast_stripped": {
+     "accepted": true,
+     "error": null
+    },
+    "suggest_ok": false,
+    "suggest_error": {
+     "code": "invalid_input",
+     "message": "invalid_artifact: Invalid reference version or digest",
+     "retryable": false
+    },
+    "scripts": {
+     "chapter-1": {
+      "schema_version": 2,
+      "utterances": 12,
+      "languages": {
+       "fr": 10,
+       "en": 2
+      },
+      "language_mismatches": 0,
+      "straddling": 0
+     },
+     "chapter-2": {
+      "schema_version": 2,
+      "utterances": 14,
+      "languages": {
+       "fr": 13,
+       "en": 1
+      },
+      "language_mismatches": 0,
+      "straddling": 0
+     }
+    },
+    "accept_scripts": {
+     "accepted": true,
+     "error": null,
+     "utterances": 26
+    },
+    "binding_languages": [
+     "en",
+     "fr"
+    ]
+   },
+   "d": {
+    "prepared": 0,
+    "prepare_failed": 24,
+    "synthesized": 0,
+    "synthesize_failed": 0,
+    "timed": 0,
+    "timing_failed": 0,
+    "adopted": 0,
+    "adopt_rejected": 0,
+    "render_language_ok": 0,
+    "render_language_bad": 0,
+    "errors": {
+     "prepare": {
+      "count": 24,
+      "first": {
+       "code": "invalid_input",
+       "message": "invalid_artifact: Invalid reference version or digest",
+       "retryable": false
+      },
+      "sample_text": "La pluie tombait sur Rouen depuis le matin, et Marie attendait sur le quai de la"
+     }
+    },
+    "set_voice_capabilities": {
+     "accepted": true,
+     "result": {
+      "voice_language_policy": {
+       "advertised_languages": [
+        "en",
+        "fr"
+       ],
+       "book_languages": [
+        "en",
+        "fr"
+       ],
+       "missing_languages": [],
+       "status": "supported"
+      }
+     },
+     "error": null
+    },
+    "policy": {
+     "advertised_languages": [
+      "en",
+      "fr"
+     ],
+     "book_languages": [
+      "en",
+      "fr"
+     ],
+     "missing_languages": [],
+     "status": "supported"
+    },
+    "work_prepare_items": 24,
+    "work_item_fields": [
+     "dependency_scope",
+     "execution_profile",
+     "key_phase",
+     "logical_utterance_id",
+     "operation_id",
+     "operation_version",
+     "payload",
+     "placement_epoch",
+     "priority",
+     "script_utterance_id",
+     "semantic_key",
+     "wanted_key"
+    ],
+    "work_synthesize_items": 0,
+    "synthesis_key_check": {
+     "total": 0,
+     "conductor_vs_host": 0,
+     "conductor_vs_effective_key": 0
+    }
+   },
+   "e": {
+    "e1_same_book": {
+     "accepted": false,
+     "error": {
+      "code": "invalid_input",
+      "message": "dependency_mismatch: reading belongs to a different original source",
+      "retryable": false
+     }
+    },
+    "stale_adoption": {
+     "accepted": false,
+     "error": {
+      "code": "conflict",
+      "message": "stale_analysis: result was derived from another text of chapter chapter-2",
+      "retryable": false
+     }
+    },
+    "e1_planned_first_round": [
+     [
+      "cast.segment",
+      "chapter-1",
+      "same key as revision 1"
+     ],
+     [
+      "cast.segment",
+      "chapter-2",
+      "new key"
+     ]
+    ],
+    "e1_reused_from_cache": [
+     [
+      "cast.segment",
+      "chapter-1"
+     ],
+     [
+      "cast.mentions",
+      "chapter-1"
+     ]
+    ],
+    "e1_run_on_cast": [
+     [
+      "cast.segment",
+      "chapter-2"
+     ],
+     [
+      "cast.mentions",
+      "chapter-2"
+     ],
+     [
+      "cast.reconcile",
+      "book"
+     ],
+     [
+      "cast.attribute",
+      "chapter-1"
+     ],
+     [
+      "cast.attribute",
+      "chapter-2"
+     ]
+    ],
+    "e1_artifacts_vs_revision1": {
+     "chapter-1": {
+      "segmentation": "identical",
+      "mentions": "identical",
+      "cast_candidates": "different",
+      "attribution": "different"
+     },
+     "chapter-2": {
+      "segmentation": "different",
+      "mentions": "different",
+      "cast_candidates": "different",
+      "attribution": "different"
+     }
+    },
+    "e2_correct": {
+     "accepted": true,
+     "error": null
+    },
+    "e2_requests_after_correction": [
+     [
+      "cast.attribute",
+      "chapter-2"
+     ]
+    ],
+    "e2_attribute_constraints": true,
+    "e2_constraint_kinds": [
+     "text"
+    ],
+    "e2_run_on_cast": [
+     [
+      "cast.attribute",
+      "chapter-2",
+      false
+     ]
+    ],
+    "e2_script_refs_changed": {
+     "chapter-1": true,
+     "chapter-2": true
+    }
+   },
+   "work_dir": "/var/folders/wd/q97rfhg50gv38gvnyhcv0msh0000gn/T/wb-e2e-iahrbux2/slice"
+  },
+  "whole-v1": {
+   "reading_features": [],
+   "cast_slices_advertised": false,
+   "plan_features": [],
+   "a": {
+    "ok": true,
+    "reading_schema_version": 1,
+    "blocks": 15,
+    "chapters": [
+     "chapter-1",
+     "chapter-2"
+    ],
+    "tagged_blocks": [],
+    "tagged_ranges": [],
+    "english_paragraph_tagged": false,
+    "ch1_english_quote_tagged": false,
+    "ch2_english_quote_tagged": false,
+    "three_word_quote_untagged": true
+   },
+   "b": {
+    "open_book": true,
+    "accept_reading": true,
+    "accept_reading_error": null,
+    "set_cast_processor": {
+     "accepted": true,
+     "result": {
+      "analysis_mode": "whole_book"
+     },
+     "error": null
+    },
+    "analysis_mode": "whole_book",
+    "requests_run": 7,
+    "by_operation": {
+     "cast.segment": 2,
+     "cast.mentions": 2,
+     "cast.reconcile": 1,
+     "cast.attribute": 2
+    },
+    "adopted": 7,
+    "rejected": [],
+    "pending_after": 0,
+    "ready_chapters": [
+     "chapter-1",
+     "chapter-2"
+    ]
+   },
+   "analysis_runs": [
+    {
+     "label": "b",
+     "executed": [
+      [
+       "cast.segment",
+       "chapter-1"
+      ],
+      [
+       "cast.segment",
+       "chapter-2"
+      ],
+      [
+       "cast.mentions",
+       "chapter-1"
+      ],
+      [
+       "cast.mentions",
+       "chapter-2"
+      ],
+      [
+       "cast.reconcile",
+       "book"
+      ],
+      [
+       "cast.attribute",
+       "chapter-1"
+      ],
+      [
+       "cast.attribute",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [],
+     "adopted": 7,
+     "rejected": [],
+     "rounds": [
+      [
+       [
+        "cast.segment",
+        "chapter-1"
+       ],
+       [
+        "cast.segment",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.mentions",
+        "chapter-1"
+       ],
+       [
+        "cast.mentions",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.reconcile",
+        "book"
+       ]
+      ],
+      [
+       [
+        "cast.attribute",
+        "chapter-1"
+       ],
+       [
+        "cast.attribute",
+        "chapter-2"
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "e1",
+     "executed": [
+      [
+       "cast.segment",
+       "chapter-1"
+      ],
+      [
+       "cast.segment",
+       "chapter-2"
+      ],
+      [
+       "cast.mentions",
+       "chapter-1"
+      ],
+      [
+       "cast.mentions",
+       "chapter-2"
+      ],
+      [
+       "cast.reconcile",
+       "book"
+      ],
+      [
+       "cast.attribute",
+       "chapter-1"
+      ],
+      [
+       "cast.attribute",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [],
+     "adopted": 7,
+     "rejected": [],
+     "rounds": [
+      [
+       [
+        "cast.segment",
+        "chapter-1"
+       ],
+       [
+        "cast.segment",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.mentions",
+        "chapter-1"
+       ],
+       [
+        "cast.mentions",
+        "chapter-2"
+       ]
+      ],
+      [
+       [
+        "cast.reconcile",
+        "book"
+       ]
+      ],
+      [
+       [
+        "cast.attribute",
+        "chapter-1"
+       ],
+       [
+        "cast.attribute",
+        "chapter-2"
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "e2",
+     "executed": [],
+     "reused_from_cache": [],
+     "adopted": 0,
+     "rejected": [],
+     "rounds": []
+    }
+   ],
+   "c": {
+    "plan_features": [],
+    "accept_cast": {
+     "accepted": true,
+     "bindings": 4,
+     "error": null
+    },
+    "suggest_ok": true,
+    "scripts": {
+     "chapter-1": {
+      "schema_version": 1,
+      "utterances": 12,
+      "languages": {},
+      "language_mismatches": 0,
+      "straddling": 0
+     },
+     "chapter-2": {
+      "schema_version": 1,
+      "utterances": 14,
+      "languages": {},
+      "language_mismatches": 0,
+      "straddling": 0
+     }
+    },
+    "accept_scripts": {
+     "accepted": true,
+     "error": null,
+     "utterances": 26
+    },
+    "binding_languages": [
+     "fr"
+    ]
+   },
+   "d": {
+    "prepared": 24,
+    "prepare_failed": 0,
+    "synthesized": 24,
+    "synthesize_failed": 0,
+    "timed": 24,
+    "timing_failed": 0,
+    "adopted": 0,
+    "adopt_rejected": 24,
+    "render_language_ok": 24,
+    "render_language_bad": 0,
+    "errors": {
+     "adopt_take": {
+      "count": 24,
+      "first": {
+       "code": "invalid_input",
+       "message": "quality_rejected: take needs explicit non-diagnostic quality acceptance",
+       "retryable": false
+      },
+      "sample_text": "La pluie tombait sur Rouen depuis le matin, et Marie attendait sur le quai de la"
+     },
+     "adopt_take(asserted)": {
+      "count": 24,
+      "first": {
+       "code": "invalid_input",
+       "message": "quality_rejected: diagnostic audio is not narration",
+       "retryable": false
+      },
+      "sample_text": "La pluie tombait sur Rouen depuis le matin, et Marie attendait sur le quai de la"
+     }
+    },
+    "set_voice_capabilities": {
+     "accepted": true,
+     "result": {
+      "voice_language_policy": {
+       "advertised_languages": [
+        "en",
+        "fr"
+       ],
+       "book_languages": [
+        "fr"
+       ],
+       "missing_languages": [],
+       "status": "supported"
+      }
+     },
+     "error": null
+    },
+    "policy": {
+     "advertised_languages": [
+      "en",
+      "fr"
+     ],
+     "book_languages": [
+      "fr"
+     ],
+     "missing_languages": [],
+     "status": "supported"
+    },
+    "work_prepare_items": 24,
+    "work_item_fields": [
+     "dependency_scope",
+     "execution_profile",
+     "key_phase",
+     "logical_utterance_id",
+     "operation_id",
+     "operation_version",
+     "payload",
+     "placement_epoch",
+     "priority",
+     "script_utterance_id",
+     "semantic_key",
+     "wanted_key"
+    ],
+    "accept_render_requests": {
+     "accepted": true,
+     "error": null
+    },
+    "work_synthesize_items": 24,
+    "adopt_rejected_even_asserted": 24,
+    "synthesis_key_check": {
+     "total": 24,
+     "conductor_vs_host": 24,
+     "conductor_vs_effective_key": 24
+    }
+   },
+   "e": {
+    "e1_same_book": {
+     "accepted": false,
+     "error": {
+      "code": "invalid_input",
+      "message": "dependency_mismatch: reading belongs to a different original source",
+      "retryable": false
+     }
+    },
+    "stale_adoption": {
+     "accepted": false,
+     "error": {
+      "code": "conflict",
+      "message": "stale_analysis: result was derived from another text of chapter chapter-2",
+      "retryable": false
+     }
+    },
+    "e1_planned_first_round": [
+     [
+      "cast.segment",
+      "chapter-1",
+      "new key"
+     ],
+     [
+      "cast.segment",
+      "chapter-2",
+      "new key"
+     ]
+    ],
+    "e1_reused_from_cache": [],
+    "e1_run_on_cast": [
+     [
+      "cast.segment",
+      "chapter-1"
+     ],
+     [
+      "cast.segment",
+      "chapter-2"
+     ],
+     [
+      "cast.mentions",
+      "chapter-1"
+     ],
+     [
+      "cast.mentions",
+      "chapter-2"
+     ],
+     [
+      "cast.reconcile",
+      "book"
+     ],
+     [
+      "cast.attribute",
+      "chapter-1"
+     ],
+     [
+      "cast.attribute",
+      "chapter-2"
+     ]
+    ],
+    "e1_artifacts_vs_revision1": {
+     "chapter-1": {
+      "segmentation": "different",
+      "mentions": "different",
+      "cast_candidates": "different",
+      "attribution": "different"
+     },
+     "chapter-2": {
+      "segmentation": "different",
+      "mentions": "different",
+      "cast_candidates": "different",
+      "attribution": "different"
+     }
+    },
+    "e2_correct": {
+     "accepted": true,
+     "error": null
+    },
+    "e2_requests_after_correction": [],
+    "e2_run_on_cast": [],
+    "e2_script_refs_changed": {
+     "chapter-1": true,
+     "chapter-2": true
+    }
+   },
+   "work_dir": "/var/folders/wd/q97rfhg50gv38gvnyhcv0msh0000gn/T/wb-e2e-iahrbux2/whole-v1"
+  },
+  "whole-v2": {
+   "reading_features": [
+    "reading.block_language.v1"
+   ],
+   "cast_slices_advertised": false,
+   "plan_features": [
+    "reading.block_language.v1"
+   ],
+   "a": {
+    "ok": true,
+    "reading_schema_version": 2,
+    "blocks": 15,
+    "chapters": [
+     "chapter-1",
+     "chapter-2"
+    ],
+    "tagged_blocks": [
+     {
+      "block": "reading-raw-481-f640c3845658",
+      "language": "en",
+      "text": "The train from Paris will arrive at platform two in about ten minutes,"
+     }
+    ],
+    "tagged_ranges": [
+     {
+      "block": "reading-raw-238-9bca4c19e09e",
+      "range": {
+       "end": 195,
+       "start": 67
+      },
+      "language": "en",
+      "text": "« The weather in London was so dreadful that we could not leave the ho"
+     },
+     {
+      "block": "reading-raw-890-2c78f245c6e9",
+      "range": {
+       "end": 219,
+       "start": 119
+      },
+      "language": "en",
+      "text": "“It was the best of times, and it was the worst of times, and nobody c"
+     }
+    ],
+    "english_paragraph_tagged": true,
+    "ch1_english_quote_tagged": true,
+    "ch2_english_quote_tagged": true,
+    "three_word_quote_untagged": true
+   },
+   "_raw": {
+    "byte_length": 3430,
+    "media_type": "application/json",
+    "schema_id": "whisperbook.raw_book",
+    "schema_version": 1,
+    "sha256": "ff8c2c622c181ba84196d6021b026ba8efb85e15eb6f3d749d93e630f90d234c"
+   },
+   "b": {
+    "open_book": true,
+    "accept_reading": true,
+    "accept_reading_error": null,
+    "set_cast_processor": {
+     "accepted": true,
+     "result": {
+      "analysis_mode": "whole_book"
+     },
+     "error": null
+    },
+    "analysis_mode": "whole_book",
+    "requests_run": 2,
+    "by_operation": {
+     "cast.segment": 2
+    },
+    "adopted": 0,
+    "rejected": [
+     [
+      "cast.segment",
+      "chapter-1",
+      ""
+     ],
+     [
+      "cast.segment",
+      "chapter-2",
+      ""
+     ]
+    ],
+    "pending_after": 2,
+    "ready_chapters": []
+   },
+   "analysis_runs": [
+    {
+     "label": "b",
+     "executed": [
+      [
+       "cast.segment",
+       "chapter-1"
+      ],
+      [
+       "cast.segment",
+       "chapter-2"
+      ]
+     ],
+     "reused_from_cache": [],
+     "adopted": 0,
+     "rejected": [
+      {
+       "op": "cast.segment",
+       "chapter": "chapter-1",
+       "why": "cast failed",
+       "error": null
+      },
+      {
+       "op": "cast.segment",
+       "chapter": "chapter-2",
+       "why": "cast failed",
+       "error": null
+      }
+     ],
+     "rounds": [
+      [
+       [
+        "cast.segment",
+        "chapter-1"
+       ],
+       [
+        "cast.segment",
+        "chapter-2"
+       ]
+      ]
+     ]
+    }
+   ],
+   "c": {
+    "plan_features": [
+     "reading.block_language.v1"
+    ],
+    "blocked": "no analysis ready"
+   },
+   "d": {
+    "skipped": "no accepted Script"
+   }
+  },
+  "standin-v2": {
+   "reading_features": [
+    "reading.block_language.v1"
+   ],
+   "cast_slices_advertised": false,
+   "plan_features": [
+    "reading.block_language.v1"
+   ],
+   "a": {
+    "ok": true,
+    "reading_schema_version": 2,
+    "blocks": 15,
+    "chapters": [
+     "chapter-1",
+     "chapter-2"
+    ],
+    "tagged_blocks": [
+     {
+      "block": "reading-raw-481-f640c3845658",
+      "language": "en",
+      "text": "The train from Paris will arrive at platform two in about ten minutes,"
+     }
+    ],
+    "tagged_ranges": [
+     {
+      "block": "reading-raw-238-9bca4c19e09e",
+      "range": {
+       "end": 195,
+       "start": 67
+      },
+      "language": "en",
+      "text": "« The weather in London was so dreadful that we could not leave the ho"
+     },
+     {
+      "block": "reading-raw-890-2c78f245c6e9",
+      "range": {
+       "end": 219,
+       "start": 119
+      },
+      "language": "en",
+      "text": "“It was the best of times, and it was the worst of times, and nobody c"
+     }
+    ],
+    "english_paragraph_tagged": true,
+    "ch1_english_quote_tagged": true,
+    "ch2_english_quote_tagged": true,
+    "three_word_quote_untagged": true
+   },
+   "b": {
+    "open_book": true,
+    "accept_reading": true,
+    "standin": true
+   },
+   "c": {
+    "plan_features": [
+     "reading.block_language.v1"
+    ],
+    "accept_cast": {
+     "accepted": true,
+     "bindings": 0,
+     "error": null
+    },
+    "suggest_ok": true,
+    "scripts": {
+     "chapter-1": {
+      "schema_version": 2,
+      "utterances": 10,
+      "languages": {
+       "fr": 8,
+       "en": 2
+      },
+      "language_mismatches": 0,
+      "straddling": 0
+     },
+     "chapter-2": {
+      "schema_version": 2,
+      "utterances": 10,
+      "languages": {
+       "fr": 9,
+       "en": 1
+      },
+      "language_mismatches": 0,
+      "straddling": 0
+     }
+    },
+    "accept_scripts": {
+     "accepted": true,
+     "error": null,
+     "utterances": 20
+    },
+    "binding_languages": [
+     "en",
+     "fr"
+    ]
+   },
+   "d": {
+    "prepared": 18,
+    "prepare_failed": 0,
+    "synthesized": 18,
+    "synthesize_failed": 0,
+    "timed": 16,
+    "timing_failed": 2,
+    "adopted": 0,
+    "adopt_rejected": 16,
+    "render_language_ok": 18,
+    "render_language_bad": 0,
+    "errors": {
+     "adopt_take": {
+      "count": 16,
+      "first": {
+       "code": "invalid_input",
+       "message": "quality_rejected: take needs explicit non-diagnostic quality acceptance",
+       "retryable": false
+      },
+      "sample_text": "La pluie tombait sur Rouen depuis le matin, et Marie attendait sur le quai de la"
+     },
+     "adopt_take(asserted)": {
+      "count": 16,
+      "first": {
+       "code": "invalid_input",
+       "message": "quality_rejected: diagnostic audio is not narration",
+       "retryable": false
+      },
+      "sample_text": "La pluie tombait sur Rouen depuis le matin, et Marie attendait sur le quai de la"
+     },
+     "timing": {
+      "count": 2,
+      "first": {
+       "code": "unsupported",
+       "message": "unsupported_timing: Only explicit single-sentence utterance boundary timing is available; no forced alignment",
+       "retryable": false
+      },
+      "sample_text": "— Tu as bien dormi ? demanda Marie."
+     }
+    },
+    "set_voice_capabilities": {
+     "accepted": true,
+     "result": {
+      "voice_language_policy": {
+       "advertised_languages": [
+        "en",
+        "fr"
+       ],
+       "book_languages": [
+        "en",
+        "fr"
+       ],
+       "missing_languages": [],
+       "status": "supported"
+      }
+     },
+     "error": null
+    },
+    "policy": {
+     "advertised_languages": [
+      "en",
+      "fr"
+     ],
+     "book_languages": [
+      "en",
+      "fr"
+     ],
+     "missing_languages": [],
+     "status": "supported"
+    },
+    "work_prepare_items": 18,
+    "work_item_fields": [
+     "dependency_scope",
+     "execution_profile",
+     "key_phase",
+     "logical_utterance_id",
+     "operation_id",
+     "operation_version",
+     "payload",
+     "placement_epoch",
+     "priority",
+     "script_utterance_id",
+     "semantic_key",
+     "wanted_key"
+    ],
+    "accept_render_requests": {
+     "accepted": true,
+     "error": null
+    },
+    "work_synthesize_items": 18,
+    "adopt_rejected_even_asserted": 16,
+    "synthesis_key_check": {
+     "total": 18,
+     "conductor_vs_host": 18,
+     "conductor_vs_effective_key": 18
+    }
+   },
+   "negatives": [
+    {
+     "case": "voice.prepare-scriptv2-without-feature",
+     "expected": "unsupported",
+     "got": "unsupported",
+     "message": "unsupported_feature: Script version 2 requires reading.block_language.v1",
+     "exit": 1
+    },
+    {
+     "case": "voice.prepare-language-de",
+     "expected": "unsupported",
+     "got": "unsupported",
+     "message": "unsupported_language: Engine or voice is not advertised for utterance language de",
+     "exit": 1
+    },
+    {
+     "case": "conductor.plan-reading-v2-without-feature",
+     "expected": [
+      "unsupported",
+      "invalid_input"
+     ],
+     "got": "invalid_input",
+     "message": "invalid_artifact: expected reading_book v1",
+     "exit": 0
+    },
+    {
+     "case": "document.prepare-feature-under-1.0.0-profile",
+     "expected": "unsupported",
+     "got": "unsupported",
+     "message": "required feature unsupported",
+     "exit": 0
+    },
+    {
+     "case": "cast.segment-chapter_slice-without-feature",
+     "expected": [
+      "unsupported",
+      "invalid_input"
+     ],
+     "got": "invalid_input",
+     "message": "invalid_request: a chapter_slice payload must require cast.chapter_slice.v1",
+     "exit": 0
+    },
+    {
+     "case": "cast.segment-reading-v2-whole-book",
+     "expected": "unsupported",
+     "got": null,
+     "message": null,
+     "exit": 2
+    }
+   ],
+   "e": {
+    "e3_english_correction": {
+     "accepted": true,
+     "error": null,
+     "effective_text": "“It was the very finest of times, and it was the worst of ti",
+     "utterance_language": "en",
+     "language_from_projected_reading": "en",
+     "projection_schema_version": 2,
+     "voice_prepare_ok": true,
+     "render_language": "en",
+     "render_engine_text": "“It was the very finest of times, and it was the worst of ti"
+    }
+   },
+   "policy": {
+    "fr_only": {
+     "status": "unsupported",
+     "missing": [
+      "en"
+     ],
+     "work_items": 0
+    },
+    "piper_fr_profile": {
+     "set_profile_accepted": true,
+     "error": null,
+     "policy": "supported",
+     "book_languages": [
+      "en",
+      "fr"
+     ]
+    }
+   },
+   "work_dir": "/var/folders/wd/q97rfhg50gv38gvnyhcv0msh0000gn/T/wb-e2e-iahrbux2/standin-v2"
+  }
+ },
+ "worktrees": {
+  "contract": {
+   "branch": "handoff/chapter-slices-block-language",
+   "head": "3cf6fa9",
+   "git_status_short": ""
+  },
+  "document": {
+   "branch": "handoff/block-language",
+   "head": "9b2b7ad",
+   "git_status_short": ""
+  },
+  "cast": {
+   "branch": "handoff/chapter-slices",
+   "head": "cf04690",
+   "git_status_short": ""
+  },
+  "voice": {
+   "branch": "handoff/utterance-language",
+   "head": "d7c75c0",
+   "git_status_short": ""
+  },
+  "conductor": {
+   "branch": "handoff/slices-and-language",
+   "head": "3131f66",
+   "git_status_short": ""
+  }
+ },
+ "findings": [
+  {
+   "id": "schema-command-set_cast_processor",
+   "severity": "contract",
+   "title": "conductor command set_cast_processor is not valid under conductor-command.schema.json",
+   "scenarios": [
+    "slice",
+    "whole-v1",
+    "whole-v2",
+    "standin-v2"
+   ],
+   "errors": [
+    "<root>: {'command_id': 'cmd-003', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-021', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-068', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected"
+   ],
+   "count": 6
+  },
+  {
+   "id": "schema-receipt-set_cast_processor",
+   "severity": "contract",
+   "title": "receipt for set_cast_processor violates conductor-receipt schema",
+   "scenarios": [
+    "slice",
+    "whole-v1",
+    "whole-v2",
+    "standin-v2"
+   ],
+   "errors": [
+    "result: {'analysis_mode': 'chapter_slice'} is not valid under any of | best: result: {'analysis_mode': 'chapter_slice'} is not of type 'null'",
+    "result: {'analysis_mode': 'chapter_slice'} is not valid under any of | best: result: 'opened' is a required property",
+    "result: {'analysis_mode': 'whole_book'} is not valid under any of th | best: result: {'analysis_mode': 'whole_book'} is not of type 'null'",
+    "result: {'analysis_mode': 'whole_book'} is not valid under any of th | best: result: 'opened' is a required property"
+   ],
+   "count": 6
+  },
+  {
+   "id": "schema-observation",
+   "severity": "contract",
+   "title": "conductor observe violates conductor-observation schema",
+   "scenarios": [
+    "slice",
+    "whole-v1",
+    "standin-v2"
+   ],
+   "errors": [
+    "events/2: {'cursor': 3, 'revision': 3, 'type': 'set_cast_processor', ' | best: events/2/type: 'open_book' was expected",
+    "events/3: {'cursor': 4, 'revision': 4, 'type': 'adopt_analysis', 'payl | best: events/3/type: 'open_book' was expected",
+    "events/4: {'cursor': 5, 'revision': 5, 'type': 'adopt_analysis', 'payl | best: events/4/type: 'open_book' was expected",
+    "events/5: {'cursor': 6, 'revision': 6, 'type': 'adopt_analysis', 'payl | best: events/5/type: 'open_book' was expected",
+    "events/6: {'cursor': 7, 'revision': 7, 'type': 'adopt_analysis', 'payl | best: events/6/type: 'open_book' was expected",
+    "events/7: {'cursor': 8, 'revision': 8, 'type': 'adopt_analysis', 'payl | best: events/7/type: 'open_book' was expected",
+    "events/8: {'cursor': 9, 'revision': 9, 'type': 'adopt_analysis', 'payl | best: events/8/type: 'open_book' was expected",
+    "events/9: {'cursor': 10, 'revision': 10, 'type': 'adopt_analysis', 'pa | best: events/9/type: 'open_book' was expected",
+    "events/6: {'cursor': 7, 'revision': 7, 'type': 'set_voice_capabilities | best: events/6/type: 'open_book' was expected",
+    "events/9: {'cursor': 10, 'revision': 10, 'type': 'set_voice_capabiliti | best: events/9/type: 'open_book' was expected",
+    "events/10: {'cursor': 11, 'revision': 11, 'type': 'set_voice_capabiliti | best: events/10/type: 'open_book' was expected"
+   ],
+   "count": 172
+  },
+  {
+   "id": "schema-command-adopt_analysis",
+   "severity": "contract",
+   "title": "conductor command adopt_analysis is not valid under conductor-command.schema.json",
+   "scenarios": [
+    "slice",
+    "whole-v1"
+   ],
+   "errors": [
+    "<root>: {'command_id': 'cmd-004', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-005', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-006', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-007', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-008', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-009', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-010', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-011', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-022', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-023', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-024', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-025', 'book_id': 'book-e2e-rev2', 'expec | best: type: 'open_book' was expected"
+   ],
+   "count": 34
+  },
+  {
+   "id": "schema-receipt-adopt_analysis",
+   "severity": "contract",
+   "title": "receipt for adopt_analysis violates conductor-receipt schema",
+   "scenarios": [
+    "slice",
+    "whole-v1"
+   ],
+   "errors": [
+    "result: {'derivation_key': '8c5ac77b16aa2854a0f63dc8b726456eef816640 | best: result: {'derivation_key': '8c5ac77b16aa2854a0f63dc8b726456eef8166404293b4eb90953e93a58b91de', 'operation_id': 'cast.segment', 'output': {'byte_length': 1910, 'media_type': 'application/json'",
+    "result: {'derivation_key': '8c5ac77b16aa2854a0f63dc8b726456eef816640 | best: result: 'opened' is a required property",
+    "result: {'derivation_key': 'ef630001b70c08ee49c85c32972814eb11a1e46b | best: result: {'derivation_key': 'ef630001b70c08ee49c85c32972814eb11a1e46b522aa153706b1e6bed938ff7', 'operation_id': 'cast.segment', 'output': {'byte_length': 2181, 'media_type': 'application/json'",
+    "result: {'derivation_key': 'ef630001b70c08ee49c85c32972814eb11a1e46b | best: result: 'opened' is a required property",
+    "result: {'derivation_key': '5b9f0b429c4e47d9c0ac05f0d4095c9108d096c1 | best: result: {'derivation_key': '5b9f0b429c4e47d9c0ac05f0d4095c9108d096c13a08147099a34f5ad6a5d2ab', 'operation_id': 'cast.mentions', 'output': {'byte_length': 2466, 'media_type': 'application/json",
+    "result: {'derivation_key': '5b9f0b429c4e47d9c0ac05f0d4095c9108d096c1 | best: result: 'opened' is a required property",
+    "result: {'derivation_key': '024eb47513cc0f6f166173e78429dfda7a550b3d | best: result: {'derivation_key': '024eb47513cc0f6f166173e78429dfda7a550b3d6db246bb67ce58fbc69e23c1', 'operation_id': 'cast.mentions', 'output': {'byte_length': 2467, 'media_type': 'application/json",
+    "result: {'derivation_key': '024eb47513cc0f6f166173e78429dfda7a550b3d | best: result: 'opened' is a required property",
+    "result: {'derivation_key': '4a080065c749b7913a9cf09350232a8218ae405d | best: result: {'derivation_key': '4a080065c749b7913a9cf09350232a8218ae405d6d01a234e9b8a030979bc1e4', 'operation_id': 'cast.reconcile', 'output': {'byte_length': 5560, 'media_type': 'application/jso",
+    "result: {'derivation_key': '4a080065c749b7913a9cf09350232a8218ae405d | best: result: 'opened' is a required property",
+    "result: {'derivation_key': 'cd4739fc0934c6237e291897ffafd644fb07dbc8 | best: result: {'derivation_key': 'cd4739fc0934c6237e291897ffafd644fb07dbc86b13d951d5043de1c671a8ec', 'operation_id': 'cast.attribute', 'output': {'byte_length': 2249, 'media_type': 'application/jso",
+    "result: {'derivation_key': 'cd4739fc0934c6237e291897ffafd644fb07dbc8 | best: result: 'opened' is a required property"
+   ],
+   "count": 28
+  },
+  {
+   "id": "reconcile-order",
+   "severity": "blocker",
+   "title": "conductor rejects the cast.reconcile output: cast re-sorts mention_sets by digest, conductor compares the array in request order",
+   "scenarios": [
+    "slice",
+    "whole-v1"
+   ],
+   "requested": [
+    "f9bbe911da26",
+    "43d19f21c073"
+   ],
+   "returned": [
+    "43d19f21c073",
+    "f9bbe911da26"
+   ],
+   "error": {
+    "code": "invalid_input",
+    "message": "dependency_mismatch: result mention_sets differs from the requested input",
+    "retryable": false
+   },
+   "count": 4
+  },
+  {
+   "id": "c-accept-cast-slice",
+   "severity": "blocker",
+   "title": "accept_cast cannot bind a slice-mode cast_candidates: candidate_anchors decodes mentions.reading_book, which mentions v2 does not carry",
+   "scenarios": [
+    "slice"
+   ],
+   "error": {
+    "code": "invalid_input",
+    "message": "invalid type: null, expected struct ArtifactRef",
+    "retryable": false
+   }
+  },
+  {
+   "id": "c-suggest-slice",
+   "severity": "blocker",
+   "title": "voice.suggest rejects a slice-mode cast_candidates: its grant closure contains mentions v2 and Voice's accepted_versions only lists v2 for script/reading_book/segmentation/attribution",
+   "scenarios": [
+    "slice"
+   ],
+   "error": {
+    "code": "invalid_input",
+    "message": "invalid_artifact: Invalid reference version or digest",
+    "retryable": false
+   }
+  },
+  {
+   "id": "schema-command-set_voice_capabilities",
+   "severity": "contract",
+   "title": "conductor command set_voice_capabilities is not valid under conductor-command.schema.json",
+   "scenarios": [
+    "slice",
+    "whole-v1",
+    "standin-v2"
+   ],
+   "errors": [
+    "<root>: {'command_id': 'cmd-017', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-015', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-007', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-042', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected",
+    "<root>: {'command_id': 'cmd-043', 'book_id': 'book-e2e', 'expected_r | best: type: 'open_book' was expected"
+   ],
+   "count": 5
+  },
+  {
+   "id": "schema-receipt-set_voice_capabilities",
+   "severity": "contract",
+   "title": "receipt for set_voice_capabilities violates conductor-receipt schema",
+   "scenarios": [
+    "slice",
+    "whole-v1",
+    "standin-v2"
+   ],
+   "errors": [
+    "result: {'voice_language_policy': {'advertised_languages': ['en', 'f | best: result: {'voice_language_policy': {'advertised_languages': ['en', 'fr'], 'book_languages': ['en', 'fr'], 'missing_languages': [], 'status': 'supported'}} is not of type 'null'",
+    "result: {'voice_language_policy': {'advertised_languages': ['en', 'f | best: result: 'opened' is a required property",
+    "result: {'voice_language_policy': {'advertised_languages': ['en', 'f | best: result: {'voice_language_policy': {'advertised_languages': ['en', 'fr'], 'book_languages': ['fr'], 'missing_languages': [], 'status': 'supported'}} is not of type 'null'",
+    "result: {'voice_language_policy': {'advertised_languages': ['fr'], ' | best: result: {'voice_language_policy': {'advertised_languages': ['fr'], 'book_languages': ['en', 'fr'], 'missing_languages': ['en'], 'status': 'unsupported'}} is not of type 'null'",
+    "result: {'voice_language_policy': {'advertised_languages': ['fr'], ' | best: result: 'opened' is a required property"
+   ],
+   "count": 5
+  },
+  {
+   "id": "e-new-source-rejected",
+   "severity": "note",
+   "title": "a revised source re-run through the document pipeline cannot become a revision of the open book: accept_reading requires raw_book.source_snapshot == the opened snapshot, so the document pipeline cannot deliver a 'second revision'",
+   "scenarios": [
+    "slice",
+    "whole-v1"
+   ],
+   "error": {
+    "code": "invalid_input",
+    "message": "dependency_mismatch: reading belongs to a different original source",
+    "retryable": false
+   },
+   "count": 2
+  },
+  {
+   "id": "slice-grant-leak",
+   "severity": "contract",
+   "title": "cast.attribute grants book-level artefacts in slice mode",
+   "scenarios": [
+    "slice"
+   ],
+   "op": "cast.attribute",
+   "schema_ids": [
+    "whisperbook.source_snapshot"
+   ]
+  },
+  {
+   "id": "cast-fail-cast.attribute",
+   "severity": "blocker",
+   "title": "cast cast.attribute failed on a conductor-planned request",
+   "scenarios": [
+    "slice"
+   ],
+   "error": {
+    "code": "unsupported",
+    "message": "unsupported: cast baseline supports speaker constraints only",
+    "retryable": false
+   }
+  },
+  {
+   "id": "d-adopt-diagnostic",
+   "severity": "note",
+   "title": "adopt_take refuses every diagnostic-v1 take, even when the host asserts quality.diagnostic=false (the conductor recognises the tone from the take's provenance), so step d cannot adopt takes with the permitted profile",
+   "scenarios": [
+    "whole-v1",
+    "standin-v2"
+   ],
+   "error": {
+    "code": "invalid_input",
+    "message": "quality_rejected: take needs explicit non-diagnostic quality acceptance",
+    "retryable": false
+   },
+   "count": 2
+  },
+  {
+   "id": "exit-without-event-cast",
+   "severity": "blocker",
+   "title": "cast cast.segment: process wrote no event at all (exit 2); protocol requires a typed failed event on stdout",
+   "scenarios": [
+    "whole-v2",
+    "standin-v2"
+   ],
+   "stderr": "invalid_artifact_ref: invalid sha256 or unsupported schema version\n",
+   "exit": 2,
+   "count": 3
+  },
+  {
+   "id": "cast-fail-cast.segment",
+   "severity": "blocker",
+   "title": "cast cast.segment failed on a conductor-planned request",
+   "scenarios": [
+    "whole-v2"
+   ],
+   "error": null,
+   "count": 2
+  },
+  {
+   "id": "negative-cast.segment-reading-v2-whole-book",
+   "severity": "contract",
+   "title": "cast.segment-reading-v2-whole-book: expected error code unsupported, got None",
+   "scenarios": [
+    "standin-v2"
+   ],
+   "message": null,
+   "exit": 2
+  },
+  {
+   "id": "policy-ignores-profile-languages",
+   "severity": "contract",
+   "title": "voice_language_policy says 'supported' for an English-containing book pinned to piper-fr-v1: describe advertises languages per operation (union over engines), so the conductor cannot see that the pinned profile speaks only fr",
+   "scenarios": [
+    "standin-v2"
+   ],
+   "detail": {
+    "set_profile_accepted": true,
+    "error": null,
+    "policy": "supported",
+    "book_languages": [
+     "en",
+     "fr"
+    ]
+   }
+  }
+ ],
+ "workarounds": [
+  "[slice] b: cast.reconcile output re-written by the host with mention_sets in the requested order (a new artefact, candidates unchanged) so adoption could proceed",
+  "[slice] accepted an evidence-stripped copy of cast_candidates (same candidate_ids and labels, evidence:[]); accepted characters therefore carry no source anchors",
+  "[slice] voice_assignment authored by the host (Marie=diag-a, Pierre=diag-b, others diag-a, narrator diag-narrator) because voice.suggest failed",
+  "[slice] e1: cast.reconcile output re-written by the host with mention_sets in the requested order (a new artefact, candidates unchanged) so adoption could proceed",
+  "[whole-v1] b: cast.reconcile output re-written by the host with mention_sets in the requested order (a new artefact, candidates unchanged) so adoption could proceed",
+  "[whole-v1] e1: cast.reconcile output re-written by the host with mention_sets in the requested order (a new artefact, candidates unchanged) so adoption could proceed"
+ ]
+}
