@@ -31,10 +31,13 @@ sys.path.insert(0, str(HERE))
 from wbhost import BIN, Conductor, Findings, Host, enable_identity, jcs, key_of, ref_id, refs_in, schema_errors  # noqa: E402
 
 # The document adapter versions are read from the binary under test: its current version, and the prior one it
-# still accepts (1.1.0 and 1.0.0 on the builds before the rebase onto Document 1.1.0; 1.2.0 and 1.1.0 after it).
+# still accepts (1.1.0 and 1.0.0 on the builds before the rebase onto Document 1.1.0; 1.2.0 and 1.1.0 after it;
+# 1.3.0, 1.2.0 and 1.1.0 from Document 1.3.0). "Prior" here means the newest entry of document.prepare that does
+# not honour block language, which is what the negative scenario needs; it is not simply "the one after current".
 _DOC_DESC = json.loads(subprocess.run([str(BIN["document"]), "describe"], capture_output=True, text=True, check=True).stdout)
 DOC_VERSION = _DOC_DESC["adapter_version"]
-DOC_PRIOR_VERSION = next(p["adapter_version"] for p in _DOC_DESC["operations"][0]["profiles"] if p["adapter_version"] != DOC_VERSION)
+DOC_PRIOR_VERSION = next(p["adapter_version"] for o in _DOC_DESC["operations"] if o["operation_id"] == "document.prepare"
+                         for p in o["profiles"] if "reading.block_language.v1" not in p["features"])
 DOC_PROFILE = {"profile_id": "default", "adapter_id": "whisperbook-document", "adapter_version": DOC_VERSION, "model_assets": [], "settings": {}}
 CAST_PROFILE = {"profile_id": "default", "adapter_id": "whisperbook-cast", "adapter_version": "1.0.0", "model_assets": [], "settings": {}}
 DIAG_PROFILE = {"profile_id": "diagnostic-v1", "adapter_id": "whisperbook-voice", "adapter_version": "1.1.0", "model_assets": [], "settings": {}}
