@@ -6,6 +6,74 @@ Author: the design-review session, working under "make the right call". Status: 
 
 This report supersedes the status column of `2026-11-14-v1-gap-list.md`.
 
+## Ownership from 22:35 on 2026-11-15
+
+The other session was Codex Desktop, working in these repositories by mistake: the owner was comparing two models from the same instructions and believed it used another folder. The owner stopped it and gave this instruction: the Claude session takes ownership and applies only what was discussed with the owner in this session, unless Codex came up with a better implementation or design.
+
+What Codex committed on 15 November, and the verdict. Everything listed is already merged with the hand-off work and passes both sets of tests; nothing is removed.
+
+| Codex's work | Where | Verdict |
+| --- | --- | --- |
+| Performance work with frozen-output tests: verified-input caches, borrowed readings, no state clone per command, moved snapshot DOMs | cast (2 commits), conductor (6) | Kept. Where it overlapped a hand-off mechanism, Codex's is the one now in use (one cache of verified inputs for cast acceptance; one for voice inputs; indexed rules in cast, which made slice analysis about 30 times faster on the French chapters). |
+| PDF import in batches with progress and cancellation | document, Android | Kept. Outside what the hand-off covered. The Android part has not run on a device in this session. |
+| Script windows, bounded `head`/`page`, bounded acknowledgements, pending planning target, utterance anchor | contracts (4), conductor (3) | Kept, and extended by the accepted design: it answers the reply-size and per-command-cost problems this report listed as open. |
+| Identity "only when separately negotiated" | contracts | Replaced by what was decided here: identity is turned on per book (record 0018). |
+| The planner must verify granted nested inputs and not advertise dereferenced grants | conductor tests | Combined with the hand-off's rule (payload references only) into a rule neither wrote. To be settled by the owner of the code, with measurements. |
+
+Codex's unfinished work is kept on branches named `codex/unfinished-2026-11-15`, created without touching the checkouts: 38 files in `whisperbook-android` (the app's move to script windows, version 1.1.0 / code 10, last written 22:10) and 7 files in this repository (packaging scripts, `workspace.json`, the PDF import note, three tests). Neither was built or run here.
+
+## Night of 2026-11-15 to 2026-11-16: second night run
+
+The owner's instruction at about 23:50: keep working through the night and defer every decision that needs approval. Nothing is merged into any `main`, nothing is downloaded and nothing is pushed during this run.
+
+### What the night produced
+
+Three pieces of work, each on its own hand-off branch. "Proof" below means I ran it myself; an agent's own report is not counted.
+
+**1. The app's screens** (`handoff/android-windows` in the Android repository, head `930e3e1`, version 1.2.0 / code 11). Codex's unfinished window work, merged with the hand-off's three Android changes, with its single screen replaced by the design the owner approved on 2026-11-15 (sixth version: one typeface for tired eyes, the spoken sentence at full ink and the rest one step softer, a light day theme and a true-black night theme). The design canvas is private to the owner.
+
+- Proof: 120 unit tests, 0 failures; lint 0 errors; the debug app builds offline. I looked at every designed screen in day and night (home, reading, who is speaking, contents, people, settings) from the sample story, and they match the approved canvas apart from the typeface (system serif until Literata is installed).
+- Proof: a real import. The app, with the seven native libraries copied from the main checkout's untracked folder, ran on a throwaway emulator created and deleted for this run (not the phone, not `emulator-5556`, and nothing removed from `Pixel_10_API_37`, which was too full). A 428-word authored story with three chapters went in through "Add a story" and the system file picker; the reading screen showed the real text, Contents listed its entries, the home screen showed the book, in day and in night, with no crash in the log.
+- Screens of that run: [adding a story](assets/2026-11-16-real-import/add-a-story-day.png), [the reading screen](assets/2026-11-16-real-import/reading-day.png), [contents](assets/2026-11-16-real-import/contents-day.png), [home at night](assets/2026-11-16-real-import/home-night.png).
+- Not proved: real preparation and playback. Tapping listen stops at "this story needs its voices", and a voice pack is a download. So the pace control, hearing a person's voice, the speaker sheet on a real line and every undo have only been seen with sample state. No instrumentation test was run. Nothing ran on a phone.
+- Seen in the real run and left for a decision: the book is named after its file (`the-lamp-keeper`), not after the title in its text; a leading section holding only the title line is called "Document" and counted as chapter one; tapping a line before any audio exists opens nothing.
+- Changed after the real run: the "needs voices" message still had the earlier wording and named a screen that no longer exists by that name. Wording only.
+- Left out of the build because nothing behind it exists yet: "Prepare the whole book tonight", the "same person?" card, "most likely" in the speaker sheet, a description of each person's voice, the "finished" state on the shelf.
+
+**2. Language and slice analysis in window books, contract** (`handoff/window-language` in the contracts repository, two commits on `main` `08aae7e`: `0b9c5a9` and `8c6923f`). Written and verified, not merged.
+
+- Proof: the validator passes 3,079 checks on `8c6923f` (2,929 on `0b9c5a9`). The agent reports that the two older validators also pass on the new tree (2,407 and 2,942); I did not re-run those two.
+- `8c6923f` ("round 7") exists because the first implementation showed where the proposal was silent or wrong. It writes down the six rules listed under item 1 of the deferred list, each with vectors, and replaces the hand-written example of a window flow with the real program's output: the hand-written head claimed no cast, no accepted artefacts and no work for a flow that has all three, and its adoption command could not have been accepted (it did not grant the source text).
+- Not fixed, found on the way: the version-1 example of a window flow (`examples/script-windows`, written by Codex) has the same two defects. The validator does not check them.
+
+**3. Language and slice analysis in window books, conductor** (`handoff/window-language` in the conductor repository, from `main` `a542616`, head `90212f9`, package 1.3.0).
+
+- Proof: format and lints clean; 266 tests pass, 0 fail, 3 ignored (243 before). The vector file the tests read is a byte copy of the contract's at `8c6923f`. A contract check of the real program's output passes 51 schema validations for one window flow (plan, adopt, record the voice, read the head and its pages). On a frozen build (`r14`) the end-to-end scenarios give the same four notes as before, and both novels (12 chapters each, English and French) give 0 errors and the same results as the reference runs, timings aside: the only differences are the per-book identity switch the harness now sends (24 snapshot revisions one higher, two session fields added). Wall time is in the same range as the reference (English 206 s against 243 s, French 1,018 s against 1,042 s; other builds were running, so this is not a measurement).
+- The agent executed 42 of the 46 vectors of the first commit against the real code, and the round-7 vectors after it; the four left out ask what a processor without the features answers, which this processor can no longer be asked.
+- Still refused in a window book, as agreed: choosing a cast processor, adopting an analysis, turning identity on, merging and separating characters. That is step 3 of the design and has not started.
+
+### Deferred to the owner, in the order I would take them
+
+1. **Merge the window-language contract** (`8c6923f`) into the contract `main`, then the conductor branch (`90212f9`) into the conductor `main`. Six rules in it go beyond what was discussed and are written as proposals:
+   - recorded voice capabilities do not block the first window;
+   - a whole Script of version 2 is accepted for a chapter that has no windows (the text already said so; no vector beyond the general one);
+   - `request_work` in a window book accepts the three input tokens;
+   - the head of a window book over a version-1 reading reports the voice policy only once capabilities are recorded, over a version-2 reading always;
+   - under `supported` every chapter with a Script has a `read_as` count, zero included. The merged conductor already did this; the validator's formula said otherwise and no vector tested it;
+   - the order of refusals when a manifest fails several adoption checks at once: unsupported, versions that disagree, the state of the book (`conflict`), then content. This is the one rule that changes what the validator asserted before: it follows the released code. Read "Order of refusals" in `docs/script-windows.md` first.
+
+   My recommendation is to accept all six: each either removes an order-dependence, keeps old bytes stable, or makes the text say what the released code does.
+2. **Download the design's typeface**, Literata (two files, SIL Open Font Licence, from the Google Fonts repository; sizes not checked). Until then the app uses the system serif.
+3. **Download one voice pack onto an emulator** so that preparation and playback can be run with the new screens. This is what stands between the Android branch and a merge.
+4. **How a text file gets its title and its first chapter** (the two findings of the real import above). My recommendation: take the title from the first line when it stands alone, and do not count a title-only section as a chapter. It belongs in the document module, not in the screen.
+5. The rule neither session wrote for which inputs the planner verifies.
+6. Whether switching a book to identity should stay stricter than the identity rules themselves.
+7. The two unconfirmed points of record 0017 (the French pack installed separately; the Tom voice kept off hosted services).
+8. Merge the documentation branch of this repository (`handoff/design-review-2026-11-15`).
+9. One small function left for the owner on purpose (learning mode): which greeting the home screen shows at which hour (`ui/Greeting.kt` in the Android branch).
+
+Not asked again: nothing was merged into any `main`, downloaded or pushed during this run. The throwaway emulator is deleted; the spare emulator and Codex's are as they were found.
+
 ## Yours to decide
 
 1. **Licence position on the French voice.** The Piper runtime carries GPL eSpeak-ng and the "Tom" voice is AGPL. **Decided 2026-11-15: both voices stay and the French pack is distributed as a GPL component** (record 0017). The Android French manifest is corrected on the hand-off branch (`9f06042`).
@@ -32,6 +100,9 @@ All under `/Users/chakib/Documents/code/ai/wb-worktrees/`. Test counts are from 
 | Conductor | `handoff/slices-and-language`, with `main` `39c5492` merged in, plus identity per book | `a542616` (now `main`) | 243 pass, 3 ignored (the open gap below, and two benchmarks of the other session); lints and format clean |
 | Contracts (new) | `handoff/identity-per-book`, from `main` `f539f3d`, with `0b27978` merged in | `08aae7e` | Validator 2,357 checks (`main` alone: 2,121) |
 | Android | `handoff/take-check`, with `main` `d62fcd9` merged in | `2b90256` | 47 unit tests; device tests compile; never run on a device |
+| Android (new) | `handoff/android-windows`: Codex's snapshot `1d89258`, `handoff/take-check` merged in, the designed screens | `930e3e1` | 120 unit tests; lint 0 errors; real import on a throwaway emulator; no preparation, playback or device test run |
+| Contracts (new) | `handoff/window-language`, from `main` `08aae7e` | `8c6923f` | Validator 3,079 checks |
+| Conductor (new) | `handoff/window-language`, from `main` `a542616` | `90212f9` | 266 pass, 3 ignored; lints and format clean; contract check of real output 51 validations |
 
 Voice and Android were not changed after wave 2; the voice count was re-run at the merge. After the document rebase the end-to-end scenarios give the same four notes and the English novel gives the same results as before, timings aside (frozen builds `r7`).
 
@@ -53,6 +124,8 @@ A design proposal for combining them is in [2026-11-15-windows-with-language-ana
    - **Conductor, opt-in command and bounded reader repairs: done on the branch (`578aa13`), verified by me, not merged.** A book is switched by `enable_character_identity`; a book that is not switched uses the earlier rules, which are the same code the window books already used. The stored state, receipts, events and snapshot of a book that is not switched are compared byte for byte with a record written by the other session's `main` (`7940767`); the one remaining difference is the voice language policy, which belongs to another feature and appears whenever the reading has a language. The bounded reader now returns the real work, policy, proposals and analysis rows for books without windows. 212 tests pass, 1 ignored (196 before); 16 of the contract's 17 conformance book cases are executed against the real authority (the 17th needs a conductor without the capability). End-to-end scenarios against the new contract branch: the same four notes, no contract finding, every book switched. English novel: same results as before, apart from one more revision per snapshot (the new command) and two new result keys; the French novel likewise, 0 errors. Frozen builds `r11`.
    - **Catch-up, 21:20: both branches contain their `main` again.** Contract `08aae7e` (merged with the other session's utterance-anchor commit `0b27978`; 2,357 checks pass) **was merged into the contract `main` at 21:21 on the owner's instruction** (fast-forward from `0b27978`, not pushed, no remote; the validator passes on `main`). Conductor `50127a9` (fifth merge, with `9142708`; 236 tests pass, 2 ignored, one of them the other session's own benchmark; end-to-end scenarios and the English novel unchanged) could not at that time: that checkout held uncommitted files of the other session. Frozen builds `r12`.
    - **Conductor merged into `main` at 21:33, on the owner's standing instruction ("when clean").** The other session committed `39c5492` at 21:28 (the loaded reading is borrowed instead of read again) and its checkout was clean. A sixth merge, done by me: five small conflicts; a book that is not switched accepts a cast through a cache seeded with the loaded reading, as on `main`; a switched book keeps an unseeded one, because the register is updated between candidates. `main` fast-forwarded from `39c5492` to `a542616` (17 commits, not pushed, no remote). On `a542616`: 243 tests pass, 3 ignored (the open gap below and two benchmarks of the other session), lints and format clean; end-to-end scenarios against the merged contract `main`: the same four notes, every book switched; English and French novels unchanged apart from the opt-in revision, 0 errors. Frozen builds `r13`. Since this report was written the conductor `main` moved twice more (`45346d6`, `7940767`), so the branch is two commits behind again.
+
+   - **Step 2, language and slice-analysis inputs in windows: done on branches during the night of 2026-11-16, not merged** (contract `handoff/window-language` `8c6923f`, conductor `handoff/window-language` `90212f9`). On those branches point 1 of the list above no longer holds: window planning takes version-2 readings, segmentations and attributions under their feature tokens, a version-2 manifest is adopted, `set_voice_capabilities` is valid in a window book, and the voice language policy and `read_as` apply fragment by fragment. Point 4 is narrowed: recorded voice capabilities and a version-2 Script no longer stop a book from entering window mode; a pinned cast processor, adopted analyses, derived speakers and merged characters still do. Points 2, 3 and 5 are unchanged (step 3, not started).
 
 The Android app is moving to windows, so as things stand the hand-off's conductor features would be unreachable from the app. Options, in the order I would take them: (a) extend windows to carry them (version-2 inputs in `plan_window`, analysis and identity in `head`/`page`), designed with the other session's window contract; (b) keep them for whole-Script books only; (c) drop the hand-off's conductor branch. Until that is decided, merging the branch into `main` changes nothing for window books and adds the identity rule of point 5 to every book.
 
@@ -160,3 +233,5 @@ $PY run_books.py --books fr --runs main --work /tmp/wb-books --out results
 ```
 
 `README_books.md` in that folder says what is real and what is stood in.
+
+For the window-language branches (night of 2026-11-16), the same commands with `WB_BIN_DIR=$W/.frozen-bins/r14` (the conductor of `handoff/window-language`, the other three as in `r13`), the contract check in `$W/contracts-window-language`, and the module tests in `$W/conductor-window-language`. The Android checks are in `VERIFICATION.md` on `handoff/android-windows`.
