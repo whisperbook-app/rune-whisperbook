@@ -54,7 +54,7 @@ Three pieces of work, each on its own hand-off branch. "Proof" below means I ran
 
 ### Deferred to the owner, in the order I would take them
 
-1. **Merge the window-language contract** (`8c6923f`) into the contract `main`, then the conductor branch (`90212f9`) into the conductor `main`. Six rules in it go beyond what was discussed and are written as proposals:
+1. **Merge the window-language contract** (`8c6923f`) into the contract `main`, then the conductor branch (`90212f9`) into the conductor `main`. **Contract merged on 2026-11-16 on the owner's instruction ("Yes, merge"):** `main` of `whisperbook-contracts` fast-forwarded from `08aae7e` to `8c6923f` (two commits, no merge commit, not pushed; the repository has no remote; the checkout was clean). On merged `main` the validator passes 3,079 checks, and the end-to-end scenarios give the same four notes with the new conductor build (`r14`) and with the conductor currently on its `main` (`r13`). **The conductor branch is not merged:** the instruction answered the question about the contract only. Six rules in the contract go beyond what was discussed and were written as proposals:
    - recorded voice capabilities do not block the first window;
    - a whole Script of version 2 is accepted for a chapter that has no windows (the text already said so; no vector beyond the general one);
    - `request_work` in a window book accepts the three input tokens;
@@ -101,7 +101,7 @@ All under `/Users/chakib/Documents/code/ai/wb-worktrees/`. Test counts are from 
 | Contracts (new) | `handoff/identity-per-book`, from `main` `f539f3d`, with `0b27978` merged in | `08aae7e` | Validator 2,357 checks (`main` alone: 2,121) |
 | Android | `handoff/take-check`, with `main` `d62fcd9` merged in | `2b90256` | 47 unit tests; device tests compile; never run on a device |
 | Android (new) | `handoff/android-windows`: Codex's snapshot `1d89258`, `handoff/take-check` merged in, the designed screens | `930e3e1` | 120 unit tests; lint 0 errors; real import on a throwaway emulator; no preparation, playback or device test run |
-| Contracts (new) | `handoff/window-language`, from `main` `08aae7e` | `8c6923f` | Validator 3,079 checks |
+| Contracts (new) | `handoff/window-language`, from `main` `08aae7e`; now `main` | `8c6923f` | Validator 3,079 checks |
 | Conductor (new) | `handoff/window-language`, from `main` `a542616` | `90212f9` | 266 pass, 3 ignored; lints and format clean; contract check of real output 51 validations |
 
 Voice and Android were not changed after wave 2; the voice count was re-run at the merge. After the document rebase the end-to-end scenarios give the same four notes and the English novel gives the same results as before, timings aside (frozen builds `r7`).
