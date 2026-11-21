@@ -1,0 +1,376 @@
+# run 1: int4 2 threads, int8 2 threads, int4 4 threads
+QUIET 15:49:12 block=int4:2
+TEMP_BEFORE weights=int4 threads=2 temperature: 280 Thermal Status: 0
+int4 BEGIN threads=2 chunks=12 load_s=2.176
+int4 ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=7.2384 samples=217800
+int4 ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=5.8309 samples=227400
+int4 ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=4.1728 samples=148800
+int4 ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=10.2280 samples=186600
+int4 ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=6.9926 samples=146400
+int4 ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=2.4046 samples=90600
+int4 ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=3.7931 samples=146400
+int4 ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=1.9683 samples=72000
+int4 ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=1.7093 samples=61200
+int4 ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=5.9294 samples=120000
+int4 ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=4.6060 samples=82800
+int4 ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=10.1246 samples=171600
+int4 ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=12.6466 samples=217800
+int4 ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=13.4177 samples=227400
+int4 ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=8.4016 samples=148800
+int4 ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=10.9759 samples=186600
+int4 ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=5.8734 samples=146400
+int4 ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=2.4438 samples=90600
+int4 ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=3.9308 samples=146400
+int4 ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=3.3486 samples=72000
+int4 ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=3.2126 samples=61200
+int4 ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=5.0663 samples=120000
+int4 ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=4.6117 samples=82800
+int4 ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=9.4025 samples=171600
+int4 ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=12.9144 samples=217800
+int4 ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=10.6210 samples=227400
+int4 ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=8.9800 samples=148800
+int4 ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=7.2414 samples=186600
+int4 ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=4.8827 samples=146400
+int4 ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=5.4181 samples=90600
+int4 ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=6.2764 samples=146400
+int4 ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=4.5076 samples=72000
+int4 ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=4.3333 samples=61200
+int4 ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=7.1413 samples=120000
+int4 ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=3.1982 samples=82800
+int4 ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=4.4705 samples=171600
+int4 END peak_rss_kb=569348
+TEMP_AFTER temperature: 280 Thermal Status: 0
+QUIET 16:01:36 block=int8:2
+TEMP_BEFORE weights=int8 threads=2 temperature: 280 Thermal Status: 0
+int8 BEGIN threads=2 chunks=12 load_s=1.058
+int8 ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=11.7195 samples=219000
+int8 ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=6.2977 samples=226800
+int8 ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=6.3655 samples=149400
+int8 ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=7.8035 samples=187200
+int8 ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=4.8958 samples=147000
+int8 ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=2.2394 samples=90000
+int8 ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=4.0622 samples=145800
+int8 ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=2.3816 samples=72600
+int8 ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=1.6486 samples=60000
+int8 ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=3.1419 samples=120600
+int8 ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=2.3319 samples=83400
+int8 ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=4.6713 samples=169800
+int8 ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=5.8523 samples=219000
+int8 ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=6.4186 samples=226800
+int8 ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=4.1768 samples=149400
+int8 ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=5.5225 samples=187200
+int8 ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=4.0165 samples=147000
+int8 ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=2.5455 samples=90000
+int8 ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=4.1758 samples=145800
+int8 ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.6656 samples=72600
+int8 ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=1.8589 samples=60000
+int8 ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=3.4366 samples=120600
+int8 ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=2.6857 samples=83400
+int8 ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=4.6539 samples=169800
+int8 ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=6.6562 samples=219000
+int8 ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=6.5281 samples=226800
+int8 ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=4.2813 samples=149400
+int8 ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=5.2039 samples=187200
+int8 ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=4.2267 samples=147000
+int8 ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=3.0820 samples=90000
+int8 ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=4.5184 samples=145800
+int8 ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.2026 samples=72600
+int8 ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=1.6689 samples=60000
+int8 ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=3.6316 samples=120600
+int8 ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=2.6487 samples=83400
+int8 ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=5.1742 samples=169800
+int8 END peak_rss_kb=567204
+TEMP_AFTER temperature: 340 Thermal Status: 0
+QUIET 16:57:38 block=int4:4
+TEMP_BEFORE weights=int4 threads=4 temperature: 310 Thermal Status: 0
+int4 BEGIN threads=4 chunks=12 load_s=0.802
+int4 ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=4.0744 samples=217800
+int4 ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=4.4975 samples=227400
+int4 ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=3.0382 samples=148800
+int4 ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=3.7934 samples=186600
+int4 ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=3.0138 samples=146400
+int4 ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=1.9938 samples=90600
+int4 ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=3.0089 samples=146400
+int4 ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=1.6422 samples=72000
+int4 ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=1.4796 samples=61200
+int4 ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=2.6122 samples=120000
+int4 ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=1.9464 samples=82800
+int4 ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=3.5485 samples=171600
+int4 ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=4.4607 samples=217800
+int4 ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=4.6825 samples=227400
+int4 ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=3.1423 samples=148800
+int4 ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=3.9569 samples=186600
+int4 ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=3.0822 samples=146400
+int4 ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=2.0551 samples=90600
+int4 ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=3.1070 samples=146400
+int4 ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=1.6962 samples=72000
+int4 ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=1.4846 samples=61200
+int4 ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=2.6041 samples=120000
+int4 ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=1.9224 samples=82800
+int4 ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=3.6368 samples=171600
+int4 ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=4.5537 samples=217800
+int4 ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=4.7412 samples=227400
+int4 ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=3.2253 samples=148800
+int4 ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=3.9337 samples=186600
+int4 ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=3.1162 samples=146400
+int4 ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=2.0544 samples=90600
+int4 ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=3.0837 samples=146400
+int4 ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=1.7001 samples=72000
+int4 ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=1.5155 samples=61200
+int4 ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=2.6308 samples=120000
+int4 ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=1.9324 samples=82800
+int4 ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=3.6292 samples=171600
+int4 END peak_rss_kb=569604
+TEMP_AFTER temperature: 360 Thermal Status: 0
+DRIVE_DONE
+# run 2 (control): int8 4 threads, int4 2 threads
+QUIET 17:03:04 block=int8:4
+TEMP_BEFORE weights=int8 threads=4 temperature: 310 Thermal Status: 0
+int8 BEGIN threads=4 chunks=12 load_s=1.045
+int8 ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=3.9803 samples=219000
+int8 ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=4.3160 samples=226800
+int8 ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=2.9270 samples=149400
+int8 ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=3.6856 samples=187200
+int8 ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=2.9054 samples=147000
+int8 ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=1.8019 samples=90000
+int8 ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=3.0030 samples=145800
+int8 ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=1.5350 samples=72600
+int8 ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=1.2332 samples=60000
+int8 ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=2.3986 samples=120600
+int8 ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=1.6884 samples=83400
+int8 ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=3.3514 samples=169800
+int8 ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=4.3169 samples=219000
+int8 ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=4.4401 samples=226800
+int8 ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=2.9679 samples=149400
+int8 ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=3.6855 samples=187200
+int8 ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=2.9450 samples=147000
+int8 ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=1.8514 samples=90000
+int8 ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=2.9608 samples=145800
+int8 ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=1.5444 samples=72600
+int8 ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=1.2523 samples=60000
+int8 ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=2.4215 samples=120600
+int8 ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=1.6955 samples=83400
+int8 ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=3.4084 samples=169800
+int8 ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=4.3629 samples=219000
+int8 ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=4.4661 samples=226800
+int8 ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=3.0120 samples=149400
+int8 ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=3.6921 samples=187200
+int8 ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=2.9224 samples=147000
+int8 ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=1.8823 samples=90000
+int8 ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=2.9633 samples=145800
+int8 ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=1.5603 samples=72600
+int8 ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=1.2877 samples=60000
+int8 ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=2.4412 samples=120600
+int8 ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=1.7522 samples=83400
+int8 ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=3.4008 samples=169800
+int8 END peak_rss_kb=567672
+TEMP_AFTER temperature: 350 Thermal Status: 0
+QUIET 17:08:47 block=int4:2
+TEMP_BEFORE weights=int4 threads=2 temperature: 310 Thermal Status: 0
+int4 BEGIN threads=2 chunks=12 load_s=0.790
+int4 ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=7.2529 samples=217800
+int4 ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=7.0122 samples=227400
+int4 ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=4.9347 samples=148800
+int4 ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=4.8950 samples=186600
+int4 ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=3.8989 samples=146400
+int4 ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=2.5278 samples=90600
+int4 ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=3.8748 samples=146400
+int4 ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=2.0428 samples=72000
+int4 ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=1.7683 samples=61200
+int4 ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=3.2266 samples=120000
+int4 ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=2.3576 samples=82800
+int4 ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=4.5220 samples=171600
+int4 ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=5.7281 samples=217800
+int4 ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=5.9051 samples=227400
+int4 ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=3.9463 samples=148800
+int4 ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=4.9129 samples=186600
+int4 ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=3.9245 samples=146400
+int4 ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=2.5150 samples=90600
+int4 ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=3.9124 samples=146400
+int4 ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.0737 samples=72000
+int4 ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=1.7630 samples=61200
+int4 ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=3.2362 samples=120000
+int4 ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=2.3184 samples=82800
+int4 ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=4.5118 samples=171600
+int4 ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=5.6733 samples=217800
+int4 ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=5.8985 samples=227400
+int4 ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=3.9252 samples=148800
+int4 ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=4.9379 samples=186600
+int4 ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=3.9186 samples=146400
+int4 ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=2.5879 samples=90600
+int4 ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=3.8904 samples=146400
+int4 ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.0645 samples=72000
+int4 ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=1.7773 samples=61200
+int4 ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=3.2585 samples=120000
+int4 ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=2.3447 samples=82800
+int4 ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=4.5230 samples=171600
+int4 END peak_rss_kb=569176
+TEMP_AFTER temperature: 370 Thermal Status: 1
+DRIVE_DONE
+# run 3 (pinned to cpu2-3 with taskset c): int8, int4, int8, int4 on 2 threads
+QUIET 19:25:24 block=int8:2:int8a cpus=c
+TEMP_BEFORE weights=int8 threads=2 temperature: 310 Thermal Status: 0
+int8a BEGIN threads=2 chunks=12 load_s=1.550
+int8a ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=16.4460 samples=219000
+int8a ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=13.9020 samples=226800
+int8a ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=10.0477 samples=149400
+int8a ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=9.5418 samples=187200
+int8a ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=7.3594 samples=147000
+int8a ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=6.4226 samples=90000
+int8a ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=10.5397 samples=145800
+int8a ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=3.1563 samples=72600
+int8a ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=3.2051 samples=60000
+int8a ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=6.8599 samples=120600
+int8a ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=6.8700 samples=83400
+int8a ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=12.6522 samples=169800
+int8a ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=7.2750 samples=219000
+int8a ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=10.3306 samples=226800
+int8a ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=7.4243 samples=149400
+int8a ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=8.5491 samples=187200
+int8a ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=5.7098 samples=147000
+int8a ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=3.0947 samples=90000
+int8a ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=4.8810 samples=145800
+int8a ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.4790 samples=72600
+int8a ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=2.0688 samples=60000
+int8a ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=4.0213 samples=120600
+int8a ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=2.8308 samples=83400
+int8a ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=5.6645 samples=169800
+int8a ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=7.2341 samples=219000
+int8a ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=7.5031 samples=226800
+int8a ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=4.9478 samples=149400
+int8a ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=6.2655 samples=187200
+int8a ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=4.9018 samples=147000
+int8a ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=3.0721 samples=90000
+int8a ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=4.8833 samples=145800
+int8a ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.4698 samples=72600
+int8a ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=2.0522 samples=60000
+int8a ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=4.0689 samples=120600
+int8a ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=2.8245 samples=83400
+int8a ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=5.6423 samples=169800
+int8a END peak_rss_kb=566948
+TEMP_AFTER temperature: 340 Thermal Status: 0
+QUIET 19:37:04 block=int4:2:int4a cpus=c
+TEMP_BEFORE weights=int4 threads=2 temperature: 300 Thermal Status: 0
+int4a BEGIN threads=2 chunks=12 load_s=1.179
+int4a ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=7.6886 samples=217800
+int4a ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=8.5070 samples=227400
+int4a ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=5.3119 samples=148800
+int4a ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=6.5861 samples=186600
+int4a ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=5.2673 samples=146400
+int4a ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=3.4326 samples=90600
+int4a ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=5.2786 samples=146400
+int4a ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=2.8097 samples=72000
+int4a ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=2.4373 samples=61200
+int4a ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=4.3966 samples=120000
+int4a ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=3.1893 samples=82800
+int4a ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=6.0682 samples=171600
+int4a ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=7.5580 samples=217800
+int4a ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=7.8359 samples=227400
+int4a ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=5.2909 samples=148800
+int4a ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=6.5850 samples=186600
+int4a ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=5.2529 samples=146400
+int4a ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=3.4374 samples=90600
+int4a ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=5.2722 samples=146400
+int4a ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.7933 samples=72000
+int4a ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=2.4684 samples=61200
+int4a ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=4.4018 samples=120000
+int4a ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=3.1882 samples=82800
+int4a ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=6.0677 samples=171600
+int4a ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=7.5311 samples=217800
+int4a ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=7.8497 samples=227400
+int4a ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=5.2896 samples=148800
+int4a ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=6.5491 samples=186600
+int4a ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=5.2688 samples=146400
+int4a ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=3.4534 samples=90600
+int4a ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=5.2421 samples=146400
+int4a ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.7963 samples=72000
+int4a ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=2.4558 samples=61200
+int4a ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=4.3687 samples=120000
+int4a ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=3.1684 samples=82800
+int4a ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=6.0464 samples=171600
+int4a END peak_rss_kb=567856
+TEMP_AFTER temperature: 330 Thermal Status: 0
+QUIET 20:16:15 block=int8:2:int8b cpus=c
+TEMP_BEFORE weights=int8 threads=2 temperature: 300 Thermal Status: 0
+int8b BEGIN threads=2 chunks=12 load_s=1.502
+int8b ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=7.2907 samples=219000
+int8b ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=7.8916 samples=226800
+int8b ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=4.9916 samples=149400
+int8b ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=6.2305 samples=187200
+int8b ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=4.9111 samples=147000
+int8b ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=3.0556 samples=90000
+int8b ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=4.8738 samples=145800
+int8b ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=2.4689 samples=72600
+int8b ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=2.0490 samples=60000
+int8b ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=4.0651 samples=120600
+int8b ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=2.8424 samples=83400
+int8b ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=5.6435 samples=169800
+int8b ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=7.2191 samples=219000
+int8b ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=7.4250 samples=226800
+int8b ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=4.9533 samples=149400
+int8b ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=6.1728 samples=187200
+int8b ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=4.9043 samples=147000
+int8b ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=3.0184 samples=90000
+int8b ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=4.8902 samples=145800
+int8b ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.4604 samples=72600
+int8b ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=2.0563 samples=60000
+int8b ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=4.0358 samples=120600
+int8b ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=2.8249 samples=83400
+int8b ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=5.6252 samples=169800
+int8b ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=7.1960 samples=219000
+int8b ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=7.4025 samples=226800
+int8b ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=4.9147 samples=149400
+int8b ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=6.1748 samples=187200
+int8b ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=4.8943 samples=147000
+int8b ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=3.0284 samples=90000
+int8b ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=4.8682 samples=145800
+int8b ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.4809 samples=72600
+int8b ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=2.0528 samples=60000
+int8b ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=4.0482 samples=120600
+int8b ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=2.8060 samples=83400
+int8b ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=5.6200 samples=169800
+int8b END peak_rss_kb=565232
+TEMP_AFTER temperature: 330 Thermal Status: 0
+QUIET 20:25:06 block=int4:2:int4b cpus=c
+Failed to write while dumping service thermalservice: Broken pipe
+TEMP_BEFORE weights=int4 threads=2 temperature: 290 Thermal Status: 0
+int4b BEGIN threads=2 chunks=12 load_s=1.094
+int4b ROW rep=0 sentence=1 chunk=0 tokens=142 gen_s=7.6087 samples=217800
+int4b ROW rep=0 sentence=2 chunk=1 tokens=145 gen_s=7.8742 samples=227400
+int4b ROW rep=0 sentence=3 chunk=2 tokens=88 gen_s=5.3579 samples=148800
+int4b ROW rep=0 sentence=4 chunk=3 tokens=130 gen_s=7.0069 samples=186600
+int4b ROW rep=0 sentence=5 chunk=4 tokens=95 gen_s=5.3684 samples=146400
+int4b ROW rep=0 sentence=6 chunk=5 tokens=51 gen_s=3.4370 samples=90600
+int4b ROW rep=0 sentence=7 chunk=6 tokens=92 gen_s=5.2614 samples=146400
+int4b ROW rep=0 sentence=8 chunk=7 tokens=36 gen_s=2.8435 samples=72000
+int4b ROW rep=0 sentence=9 chunk=8 tokens=23 gen_s=2.4448 samples=61200
+int4b ROW rep=0 sentence=10 chunk=9 tokens=73 gen_s=4.3660 samples=120000
+int4b ROW rep=0 sentence=11 chunk=10 tokens=45 gen_s=3.1822 samples=82800
+int4b ROW rep=0 sentence=12 chunk=11 tokens=109 gen_s=6.0463 samples=171600
+int4b ROW rep=1 sentence=1 chunk=0 tokens=142 gen_s=7.5775 samples=217800
+int4b ROW rep=1 sentence=2 chunk=1 tokens=145 gen_s=7.8336 samples=227400
+int4b ROW rep=1 sentence=3 chunk=2 tokens=88 gen_s=5.2841 samples=148800
+int4b ROW rep=1 sentence=4 chunk=3 tokens=130 gen_s=6.5746 samples=186600
+int4b ROW rep=1 sentence=5 chunk=4 tokens=95 gen_s=5.2504 samples=146400
+int4b ROW rep=1 sentence=6 chunk=5 tokens=51 gen_s=3.4259 samples=90600
+int4b ROW rep=1 sentence=7 chunk=6 tokens=92 gen_s=5.2163 samples=146400
+int4b ROW rep=1 sentence=8 chunk=7 tokens=36 gen_s=2.7921 samples=72000
+int4b ROW rep=1 sentence=9 chunk=8 tokens=23 gen_s=2.4366 samples=61200
+int4b ROW rep=1 sentence=10 chunk=9 tokens=73 gen_s=4.3655 samples=120000
+int4b ROW rep=1 sentence=11 chunk=10 tokens=45 gen_s=3.1500 samples=82800
+int4b ROW rep=1 sentence=12 chunk=11 tokens=109 gen_s=6.0456 samples=171600
+int4b ROW rep=2 sentence=1 chunk=0 tokens=142 gen_s=7.5863 samples=217800
+int4b ROW rep=2 sentence=2 chunk=1 tokens=145 gen_s=7.8051 samples=227400
+int4b ROW rep=2 sentence=3 chunk=2 tokens=88 gen_s=5.2801 samples=148800
+int4b ROW rep=2 sentence=4 chunk=3 tokens=130 gen_s=6.5528 samples=186600
+int4b ROW rep=2 sentence=5 chunk=4 tokens=95 gen_s=5.2382 samples=146400
+int4b ROW rep=2 sentence=6 chunk=5 tokens=51 gen_s=3.4193 samples=90600
+int4b ROW rep=2 sentence=7 chunk=6 tokens=92 gen_s=5.2154 samples=146400
+int4b ROW rep=2 sentence=8 chunk=7 tokens=36 gen_s=2.7868 samples=72000
+int4b ROW rep=2 sentence=9 chunk=8 tokens=23 gen_s=2.4280 samples=61200
+int4b ROW rep=2 sentence=10 chunk=9 tokens=73 gen_s=4.4004 samples=120000
+int4b ROW rep=2 sentence=11 chunk=10 tokens=45 gen_s=3.1597 samples=82800
+int4b ROW rep=2 sentence=12 chunk=11 tokens=109 gen_s=5.9839 samples=171600
+int4b END peak_rss_kb=567264
+TEMP_AFTER temperature: 310 Thermal Status: 0
+DRIVE_DONE

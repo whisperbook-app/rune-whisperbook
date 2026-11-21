@@ -116,6 +116,33 @@ Neither engine qualifies for French under decision record 0014. On this evidence
 - **Supertonic 3 stays the French default**, because it runs on the phone today with a wide speed margin and rarely loses text. Its short-line defect needs the merging rule.
 - **Pocket TTS April is the better voice for dialogue-heavy French**, once three things exist: a runner for the phone (or use on an offload worker, where its speed is no concern), a per-take check that can detect lost text (a transcription comparison), and a retry.
 
+## Kitten TTS 2 (November 2026)
+
+KittenML's two models ran through the same 300-sentence check:
+
+- **Kitten TTS 2 Mini:** 82M parameters, Apache-2.0, ONNX int8, 82.7 MB.
+- **Kitten TTS 2:** a 1.7B speech language model that needs a 1 GB decoder.
+
+Details: [results/kitten2.md](results/kitten2.md).
+
+| French, 300 sentences | Supertonic 3 | Kitten Mini | Kitten 1.7B |
+| --- | --- | --- | --- |
+| Takes that dropped or added text | 2 | 0 | 0 |
+| Recogniser word error, mean | 12.2% | 7.7% | 5.7% |
+| Short lines (under 40 characters) badly garbled | 29% | 14% | 5% |
+| On the phone | 3.5x faster than real time | 1.3x (2 threads), 1.6–2.0x (4 threads), measured | Not viable: it runs slower than real time even on the Mac CPU |
+
+1. **The Mini is the strongest French candidate measured for the phone.**
+   - **Accuracy:** it dropped no text in 300 sentences, garbled half as many short lines as Supertonic 3, and kept every number.
+   - **Listening:** the owner's verdict on 2026-11-21 was that it sounds good (voice Camille).
+   - **Decision record 0014:** on the Mac it passes all four parts.
+2. **On the phone its margin is thin.**
+   - **Speed and memory:** it is faster than real time, with a peak of 567 MB of memory against Supertonic 3's 325 MB.
+   - **Not built yet:** a French front end outside Python (eSpeak-ng to the Mini's phoneme vocabulary, then ONNX Runtime).
+3. **The int4 export (47.5 MB) is no faster.** It keeps the accuracy and uses the same memory, but on the same cores it is about 8% slower; int8 stays the choice.
+4. **The 1.7B is the most accurate, but offload-only.** It needs about 2 GB of files, and its licence caps revenue.
+5. **In English the Mini adds nothing over Supertonic 3.** The accuracy is equal, it is half the speed, and its front end would need porting.
+
 ## Limits of this benchmark
 
 - **Voice quality was not measured by the benchmark.** Only length and loudness were. The project owner listened to the Supertonic 3 voice samples on 2026-11-14 and judged that they sound correct; the other engines have had no listening verdict. The audio is saved under `samples/` for listening: `samples/voices/supertonic3/` has every built-in voice in both languages, `samples/mac/` and `samples/phone/` have the test sentences per engine.
@@ -141,7 +168,12 @@ Neither engine qualifies for French under decision record 0014. On this evidence
 | `french_control.py` | Mac: compares Supertonic 3 with the macOS French voice through the same recogniser |
 | `probes.py` | Mac: short French lines read differently, and digits against written-out numbers |
 | `pocket_april.py` | Mac, separate environment `.venv-pocket`: synthesizes with the April 2026 Pocket TTS export through its own runner |
-| `score_wavs.py` | Mac: transcribes and scores the takes written by `pocket_april.py` |
+| `score_wavs.py` | Mac: transcribes and scores the takes written by `pocket_april.py` and `kitten2.py` |
+| `kitten2.py` | Mac, separate environment `.venv-kitten` (kittenml 0.9.8): synthesizes with the Kitten TTS 2 Mini or 1.7B |
+| `phone/kitten_mini_export.py` | Mac: prepares the Mini's French model inputs for the phone, and a Mac reference |
+| `phone/kitten_mini_bench.c` | Phone: runs the Mini through the app's ONNX Runtime library and times each sentence |
+| `phone/kitten_mini_drive.sh` | Mac: queues phone runs until the phone is idle and cool, optionally pinned to chosen cores |
+| `phone/kitten_mini_analyse.py` | Mac: turns the phone output into speed figures and WAVs for scoring |
 
 ```bash
 .venv/bin/python bench.py && .venv/bin/python summarize.py
@@ -158,6 +190,9 @@ Downloads (kept under `.cache/`, ignored by git):
 | Supertonic 3 int8 | Copied from the earlier project's assets on this Mac |
 | `sherpa-onnx-whisper-turbo.tar.bz2` (speech recogniser) | GitHub, k2-fsa/sherpa-onnx `asr-models` |
 | `pg1342.txt`, `pg17989.txt` (book texts) | gutenberg.org |
+| `KittenML/kitten-tts-2-mini` at `8e89ae2`, int8 and int4 graphs (under `.cache/hf`) | Hugging Face |
+| `KittenML/kitten-tts-2` at `c93cb7c`, with the decoder `ResembleAI/chatterbox-turbo` at `749d1c1` | Hugging Face |
+| `kittenml` 0.9.8 and its dependencies (in `.venv-kitten`) | PyPI, through uv |
 | Pocket TTS `french_24l` model files and `pocket_tts_onnx.py` runner (about 394 MB) | Hugging Face, KevinAHM/pocket-tts-onnx |
 | `onnxruntime`, `sentencepiece`, `scipy`, `huggingface_hub`, `safetensors` | PyPI |
 
