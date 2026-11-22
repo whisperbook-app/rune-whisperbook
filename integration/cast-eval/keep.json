@@ -1,0 +1,99 @@
+{
+ "_note": "Candidates kept per chapter: the real people among the rules' proposals, chosen by hand (Claude) from the chapter's candidate list. An oracle cleaning, for measuring the attribution step alone.",
+ "en": {
+  "chapter-1": [
+   "Bennet",
+   "Mr",
+   "Mrs",
+   "Bingley",
+   "Jane",
+   "Lizzy",
+   "Lydia",
+   "Long",
+   "Morris",
+   "Sir William",
+   "Lady Lucas"
+  ],
+  "chapter-6": [
+   "Bingley",
+   "Charlotte",
+   "Colonel Forster",
+   "Darcy",
+   "Eliza",
+   "Elizabeth",
+   "Hurst",
+   "Jane",
+   "Lady Lucas",
+   "Mary",
+   "Miss Bingley",
+   "Miss Eliza",
+   "Miss Elizabeth Bennet",
+   "Miss Lucas",
+   "Mr",
+   "Mrs",
+   "Sir William",
+   "Sir William Lucas"
+  ],
+  "chapter-9": [
+   "Bennet",
+   "Bingley",
+   "Captain Carter",
+   "Charlotte",
+   "Charlotte Lucas",
+   "Colonel Forster",
+   "Darcy",
+   "Elizabeth",
+   "Jane",
+   "Jones",
+   "Lady Lucas",
+   "Lizzy",
+   "Lydia",
+   "Miss Bennet",
+   "Miss Bingley",
+   "Mr",
+   "Mrs",
+   "Sir William"
+  ],
+  "chapter-2": [
+   "Bennet",
+   "Bingley",
+   "Elizabeth",
+   "Kitty",
+   "Lizzy",
+   "Long",
+   "Lydia",
+   "Mary",
+   "Mr",
+   "Mrs"
+  ]
+ },
+ "frd": {
+  "chapter-1": [
+   "Bertrand",
+   "Danglars",
+   "Dantès",
+   "Edmond",
+   "Edmond Dantès",
+   "Leclère",
+   "M",
+   "Mercédès",
+   "Morrel",
+   "Policar Morrel",
+   "Empereur"
+  ],
+  "chapter-4": [
+   "Caderousse",
+   "Danglars",
+   "Dantès",
+   "Edmond",
+   "Edmond Dantès",
+   "Fernand",
+   "Mercédès",
+   "Mlle Mercédès",
+   "Murat",
+   "Père Pamphile",
+   "Pillon"
+  ]
+ },
+ "_note_dev": "en chapter-2 is unlabelled: used only to check the scene-pass request format."
+}

@@ -1,0 +1,174 @@
+{
+ "en": {
+  "rules": {
+   "spans": 153,
+   "right": 30,
+   "wrong": 0,
+   "vague": 1,
+   "silent": 122,
+   "rules_left_open": 122,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": 0.0,
+   "refused_lines": 0
+  },
+  "v3 as shipped": {
+   "spans": 153,
+   "right": 0,
+   "wrong": 0,
+   "vague": 0,
+   "silent": 153,
+   "rules_left_open": 122,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": 0.93,
+   "refused_lines": 174
+  },
+  "v3, cleaned candidates": {
+   "spans": 153,
+   "right": 6,
+   "wrong": 0,
+   "vague": 1,
+   "silent": 146,
+   "rules_left_open": 122,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": 4.4,
+   "refused_lines": 88
+  },
+  "scene pass, cleaned candidates": {
+   "spans": 153,
+   "right": 73,
+   "wrong": 6,
+   "vague": 74,
+   "silent": 0,
+   "rules_left_open": 122,
+   "open_right": 44,
+   "open_wrong": 5,
+   "seconds_per_line": 1.64,
+   "refused_lines": 0
+  },
+  "scene pass, titled names": {
+   "spans": 153,
+   "right": 102,
+   "wrong": 51,
+   "vague": 0,
+   "silent": 0,
+   "rules_left_open": 122,
+   "open_right": 71,
+   "open_wrong": 51,
+   "seconds_per_line": 1.71,
+   "refused_lines": 0
+  },
+  "rules first, then v3, cleaned candidates": {
+   "spans": 153,
+   "right": 30,
+   "wrong": 0,
+   "vague": 1,
+   "silent": 122,
+   "rules_left_open": 122,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": 3.51,
+   "refused_lines": 88
+  },
+  "rules first, then scene pass, cleaned candidates": {
+   "spans": 153,
+   "right": 74,
+   "wrong": 5,
+   "vague": 74,
+   "silent": 0,
+   "rules_left_open": 122,
+   "open_right": 44,
+   "open_wrong": 5,
+   "seconds_per_line": 1.31,
+   "refused_lines": 0
+  },
+  "rules first, then scene pass, titled names": {
+   "spans": 153,
+   "right": 101,
+   "wrong": 51,
+   "vague": 1,
+   "silent": 0,
+   "rules_left_open": 122,
+   "open_right": 71,
+   "open_wrong": 51,
+   "seconds_per_line": 1.37,
+   "refused_lines": 0
+  }
+ },
+ "frd": {
+  "rules": {
+   "spans": 150,
+   "right": 30,
+   "wrong": 0,
+   "vague": 0,
+   "silent": 120,
+   "rules_left_open": 120,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": 0.0,
+   "refused_lines": 0
+  },
+  "v3 as shipped": {
+   "spans": 150,
+   "right": 0,
+   "wrong": 0,
+   "vague": 0,
+   "silent": 150,
+   "rules_left_open": 120,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": null,
+   "refused_lines": 304
+  },
+  "v3, cleaned candidates": {
+   "spans": 150,
+   "right": 0,
+   "wrong": 0,
+   "vague": 0,
+   "silent": 150,
+   "rules_left_open": 120,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": null,
+   "refused_lines": 304
+  },
+  "scene pass, cleaned candidates": {
+   "spans": 150,
+   "right": 119,
+   "wrong": 31,
+   "vague": 0,
+   "silent": 0,
+   "rules_left_open": 120,
+   "open_right": 89,
+   "open_wrong": 31,
+   "seconds_per_line": 2.3,
+   "refused_lines": 0
+  },
+  "rules first, then v3, cleaned candidates": {
+   "spans": 150,
+   "right": 30,
+   "wrong": 0,
+   "vague": 0,
+   "silent": 120,
+   "rules_left_open": 120,
+   "open_right": 0,
+   "open_wrong": 0,
+   "seconds_per_line": null,
+   "refused_lines": 304
+  },
+  "rules first, then scene pass, cleaned candidates": {
+   "spans": 150,
+   "right": 119,
+   "wrong": 31,
+   "vague": 0,
+   "silent": 0,
+   "rules_left_open": 120,
+   "open_right": 89,
+   "open_wrong": 31,
+   "seconds_per_line": 1.84,
+   "refused_lines": 0
+  }
+ }
+}
