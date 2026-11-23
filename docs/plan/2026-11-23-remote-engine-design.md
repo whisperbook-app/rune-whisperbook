@@ -97,12 +97,12 @@ Within A, the server must keep models loaded. Two ways:
 - **A remote profile is built from the catalog.** For a remote stage, the import builds the execution profile from the app's model catalog (`app/src/main/assets/models/`, which pins every file's SHA-256 and length), not from installed files. Before the import, the app reads the server's capabilities. If the server does not hold that profile's exact model assets, the import refuses with a typed error and says why. Nothing is swapped silently.
 - **Whether the phone still needs the pack's files.**
   - **Cast: no.** Cast's outputs name no model file.
-  - **Voice: open, the owner's decision.** **Measured** (read 2026-11-23): Voice refuses a library entry whose model assets differ from the profile's (`whisperbook-voice/src/lib.rs:1218`), so every render request, take and timing names the pack's files. The phone's Conductor reads the bytes of every non-JSON file a take or a timing names before accepting it (`whisperbook-conductor/src/artifact_verification.rs:121`), and the app's `GrantDiscovery` resolves every reference to a checked local file.
+  - **Voice: no, under option (a) below (decided, owner, 2026-11-23, "Yes, option (a)").** **Measured** (read 2026-11-23): Voice refuses a library entry whose model assets differ from the profile's (`whisperbook-voice/src/lib.rs:1218`), so every render request, take and timing names the pack's files. The phone's Conductor reads the bytes of every non-JSON file a take or a timing names before accepting it (`whisperbook-conductor/src/artifact_verification.rs:121`), and the app's `GrantDiscovery` resolves every reference to a checked local file.
   - The options:
     - (a) the Conductor and the app accept a model reference they hold no bytes for, when it is a model asset of the book's pinned profile, whose digest and length the app's catalog pins;
     - (b) Voice accepts render requests that name no model files;
     - (c) the phone downloads the voice pack (about 145 MB for English) only so the checks pass.
-  - **Proposed: (a).** Part 3's server-only voices will be too large for a phone, so the phone must learn to trust a pinned digest it cannot read in any case. (b) weakens what a take's identity pins (ADR 0007). (c) works for part 1 alone, with no code change. Under (a) the Conductor joins the repositories that change. Its rule only applies to references it has no bytes for, so the owner's phone, which has them, keeps its behaviour (check 1).
+  - **Decided: (a).** Part 3's server-only voices will be too large for a phone, so the phone must learn to trust a pinned digest it cannot read in any case. (b) weakens what a take's identity pins (ADR 0007). (c) works for part 1 alone, with no code change. Under (a) the Conductor joins the repositories that change. Its rule only applies to references it has no bytes for, so the owner's phone, which has them, keeps its behaviour (check 1).
 - **Grants.** A remote request lists its model assets in `input_artifacts`, as today. The phone never uploads them; the server satisfies them from its own models (section 2).
 - **Choosing the server.**
   - The companion panel (Settings) gets "Run character and voice models on SERVER" for new imports, next to today's "Use for the next import".
@@ -183,7 +183,7 @@ Within A, the server must keep models loaded. Two ways:
 - **`whisperbook-companion`:** library workers, server-held models, client books, invite. Building it needs the crate download above.
 - **`whisperbook-android`:** the `Stages` interface, routes, remote profiles, the waiting state, the deletion call.
 - **Cast and Voice:** no change. Their macOS libraries are built from the commits the app's `develop` pins.
-- **`whisperbook-conductor`:** under option (a) of section 1, it accepts a model asset of the pinned profile that it holds no bytes for.
+- **`whisperbook-conductor`:** under option (a) of section 1, it accepts a model asset of the pinned profile that it holds no bytes for. The app's `GrantDiscovery` gets the same rule.
 - **`whisperbook-contracts`:** no change expected. Companion's HTTP shapes are Companion's own.
 
 The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
@@ -201,7 +201,6 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
 
 ## Still open for the owner
 
-1. Whether the phone may accept a pinned model file it holds no bytes for (section 1, option (a)).
-2. The crate download for Companion: 39 crates, 24.2 MB, from crates.io, at the versions its `Cargo.lock` pins.
-3. How other phones reach the server (section 4), before the first phone that is not the owner's.
-4. ADR 0017's Tom clause, before French Voice goes to the server.
+1. The crate download for Companion: 39 crates, 24.2 MB, from crates.io, at the versions its `Cargo.lock` pins.
+2. How other phones reach the server (section 4), before the first phone that is not the owner's.
+3. ADR 0017's Tom clause, before French Voice goes to the server.
