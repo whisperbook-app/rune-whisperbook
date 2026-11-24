@@ -5,13 +5,18 @@ It pairs through a one-time invite, pinning the certificate fingerprint the invi
 secret is sent, creates its own book, uploads the requests' inputs (never a model file: the server
 holds those) and submits:
 
-- Voice: a captured `voice.prepare` re-pinned to the server's Voice adapter version, then the
-  `voice.synthesize` of its render request twice (check 5: the second job under a fifth of the first);
-  and the same `voice.prepare` at the app's pinned adapter version, to record whether the server
-  accepts the request shape the app sends.
+- Voice: a captured `voice.prepare` pinned to the app's Voice adapter version (1.1.0 unless
+  --voice-adapter-version says otherwise), then the `voice.synthesize` of its render request three times.
 - Cast: a captured `en-speaker-ranker-v1` `cast.reconcile` and every chapter's `cast.attribute`,
-  the first chapter twice (warm Cast), each output digest compared with the phone's own run when its
-  log is given; and, optionally, a captured Qwen `cast.attribute` pinned to the v3 profile, twice.
+  the first chapter twice, each output digest compared with the phone's own run when its log is given;
+  and, optionally, a captured Qwen `cast.attribute` pinned to the v3 profile, twice.
+
+Check 5 (controller ruling 26): a module's second job loads no model, so its time is within 20% of the
+processor's own in-process warm time for the same request. That baseline is measured here when the
+module's library and host store are given: the same request runs repeatedly in one fresh process that
+loads the library, on one store hard-linked from the capture and the host store (no model file is
+copied), after waiting 2.1 s so no file is within two seconds of its last change. Job times run from
+the accepted submit to the first poll that sees the job end (polled every 20 ms).
 
 Check 3 (the same voice as the phone) needs a phone take of the same render request; without one it
 is reported as not done. The client token is kept in --state (mode 0600), never printed.
@@ -24,24 +29,36 @@ The 2026-11-24 run (paths relative to the workspace root, server state in ~/whis
       --voice-capture rune-whisperbook/artifacts/neural-pipeline/en \\
       --cast-capture whisperbook-speaker-model/work/phase3/phone-harness-en12 \\
       --cast-phone-log whisperbook-speaker-model/work/phase3/phone-harness-en12/phone/log.txt \\
-      --qwen-capture rune-whisperbook/artifacts/neural-pipeline/en --out ~/whisperbook-server/host-check.json
+      --qwen-capture rune-whisperbook/artifacts/neural-pipeline/en \\
+      --voice-library ~/whisperbook-server/bin/libwhisperbook_voice.dylib --voice-store ~/whisperbook-server/voice-store \\
+      --cast-library ~/whisperbook-server/bin/libwhisperbook_cast.dylib --cast-store ~/whisperbook-server/cast-store \\
+      --ort-dylib ~/whisperbook-server/runtime/libonnxruntime.1.32.0.dylib \\
+      --baseline-dir ~/whisperbook-server --out ~/whisperbook-server/host-check.json
 """
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import http.client
 import json
 import os
 import re
+import shutil
 import ssl
+import statistics
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 from pathlib import Path
 
 TERMINAL = {"completed", "failed", "cancelled"}
 APP_VOICE_ADAPTER_VERSION = "1.1.0"  # VoiceRouting.defaultAdapterVersion("voice") in the app
+QWEN_V3 = "neural-qwen3-4b-instruct-q4-v3"
+WARM_MARGIN = 1.2  # ruling 26: within 20% of the in-process warm time
+BASELINE_MARK = "remote-engine-check-baseline "
 
 
 class Refused(Exception):
@@ -157,15 +174,119 @@ class Book:
             envelope = self.server.json("GET", f"/v1/executions/{urllib.parse.quote(execution_id)}")
         seconds = time.monotonic() - started
         snapshot = envelope["snapshot"]
-        outputs = (snapshot.get("result") or {}).get("output_refs") or []
+        result = snapshot.get("result") or {}
+        provenance = result.get("implementation_provenance") or {}
         return {"execution_id": execution_id, "state": snapshot["state"], "seconds": round(seconds, 3),
-                "error": snapshot.get("error"), "outputs": outputs}
+                "error": snapshot.get("error"), "outputs": result.get("output_refs") or [],
+                "ran_adapter_version": provenance.get("adapter_version"),
+                "profile_adapter_version": (provenance.get("execution_profile") or {}).get("adapter_version")}
 
     def download(self, reference: dict) -> bytes:
         data = self.server.call("GET", f"/v1/artifacts/{reference['sha256']}?book_id={self.book_id}")
         if hashlib.sha256(data).hexdigest() != reference["sha256"]:
             raise SystemExit(f"downloaded {reference['sha256']} does not match its digest")
         return data
+
+
+class Baseline:
+    """The processor's own in-process time for one request: a fresh process loads the library and
+    calls it `repeat` times on one store."""
+
+    def __init__(self, root: Path, library: Path, prefix: str, env: dict | None = None):
+        self.root, self.library, self.prefix, self.env = root, library, prefix, env
+
+    def measure(self, request: dict, sources: list[Path], extra: dict[str, bytes],
+                profiles: Path | None, repeat: int) -> dict:
+        store = Path(tempfile.mkdtemp(prefix="baseline-", dir=self.root))
+        try:
+            (store / "objects").mkdir()
+            for reference in request["input_artifacts"]:
+                sha, target = reference["sha256"], store / "objects" / reference["sha256"]
+                if target.exists():
+                    continue
+                if sha in extra:
+                    target.write_bytes(extra[sha])
+                    continue
+                source = next((d / sha for d in sources if (d / sha).is_file()), None)
+                if source is None:
+                    raise SystemExit(f"baseline: no local copy of {sha}")
+                os.link(source, target)  # never a copy: model files are large and read-only
+            if profiles is not None and profiles.is_dir():
+                (store / "profiles").mkdir()
+                for entry in profiles.iterdir():
+                    if entry.is_file():
+                        os.link(entry, store / "profiles" / entry.name)
+            time.sleep(2.1)  # past the processors' two-second "recently changed" rule
+            plan = {"library": str(self.library), "prefix": self.prefix, "store": str(store),
+                    "request": request, "repeat": repeat}
+            env = dict(os.environ, **(self.env or {}))
+            child = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--baseline-child"],
+                                   input=json.dumps(plan), capture_output=True, text=True, env=env, timeout=3600)
+            line = next((ln for ln in reversed(child.stdout.splitlines()) if ln.startswith(BASELINE_MARK)), None)
+            if line is None:
+                return {"error": f"exit {child.returncode}; stderr tail {child.stderr[-800:]!r}"}
+            found = json.loads(line[len(BASELINE_MARK):])
+            if "seconds" in found and len(found["seconds"]) > 1:
+                found["cold_s"] = found["seconds"][0]
+                found["warm_s"] = round(statistics.median(found["seconds"][1:]), 3)
+            return found
+        finally:
+            shutil.rmtree(store, ignore_errors=True)
+
+
+def baseline_child() -> None:
+    plan = json.load(sys.stdin)
+    library = ctypes.CDLL(plan["library"])
+    call = getattr(library, plan["prefix"] + "_call")
+    call.restype, call.argtypes = ctypes.c_void_p, [ctypes.c_char_p, ctypes.c_char_p]
+    free = getattr(library, plan["prefix"] + "_free")
+    free.argtypes = [ctypes.c_void_p]
+    seconds, outputs, error = [], [], None
+    for n in range(plan["repeat"]):
+        invocation = {"execution_id": f"baseline-{n}", "attempt_id": f"baseline-{n}-attempt-1",
+                      "request": plan["request"]}
+        started = time.monotonic()
+        pointer = call(plan["store"].encode(), json.dumps(invocation).encode())
+        elapsed = time.monotonic() - started
+        if not pointer:
+            error = "the library returned null"
+            break
+        text = ctypes.string_at(pointer).decode()
+        free(pointer)
+        last = json.loads(text.strip().splitlines()[-1])
+        if last.get("type") != "completed":
+            error = last.get("error") or last
+            break
+        seconds.append(round(elapsed, 3))
+        outputs.append(sorted(r["sha256"] for r in last["result"]["output_refs"]))
+    # Voice's take carries a fresh take_id per call, so its output sets differ while the audio is equal.
+    found = {"seconds": seconds, "distinct_output_sets": len({json.dumps(o) for o in outputs}),
+             "output_sha256": outputs[0] if outputs else None}
+    if error is not None:
+        found["error"] = error
+    sys.stdout.write(BASELINE_MARK + json.dumps(found) + "\n")
+    sys.stdout.flush()
+    os._exit(0)  # skip native destructors at exit, as Cast's replay tools do
+
+
+def warm_check(remote: list[dict], baseline: dict | None) -> dict:
+    """Ruling 26: the second remote job within 20% of the in-process warm time."""
+    report = {"remote_s": [r["seconds"] for r in remote]}
+    if len(remote) < 2 or any(r["state"] != "completed" for r in remote[:2]):
+        report["result"] = "not done: a remote job did not complete"
+        return report
+    if not baseline or "warm_s" not in baseline:
+        report["result"] = "not done: no in-process baseline"
+        if baseline:
+            report["baseline_error"] = baseline.get("error")
+        return report
+    limit = baseline["warm_s"] * WARM_MARGIN
+    report.update({"remote_cold_s": remote[0]["seconds"], "remote_second_s": remote[1]["seconds"],
+                   "baseline_cold_s": baseline["cold_s"], "baseline_warm_s": baseline["warm_s"],
+                   "baseline_s": baseline["seconds"], "limit_s": round(limit, 3),
+                   "second_over_baseline_warm": round(remote[1]["seconds"] / baseline["warm_s"], 3),
+                   "result": "pass" if remote[1]["seconds"] <= limit else "fail"})
+    return report
 
 
 def module(capabilities: dict, adapter_id: str) -> dict:
@@ -179,7 +300,8 @@ def output(result: dict, schema_id: str) -> dict | None:
     return next((ref for ref in result["outputs"] if ref["schema_id"] == schema_id), None)
 
 
-def voice_checks(book: Book, capture: Path, adapter_version: str, run_id: str, phone_take: Path | None) -> dict:
+def voice_checks(book: Book, capture: Path, adapter_version: str, run_id: str, phone_take: Path | None,
+                 baseline: Baseline | None, host_store: Path | None) -> dict:
     objects = capture / "store" / "objects"
     prepare = json.loads((capture / "015-voice.prepare-request.json").read_text())["request"]
     expected_audio = None
@@ -193,24 +315,19 @@ def voice_checks(book: Book, capture: Path, adapter_version: str, run_id: str, p
         book.upload(reference, objects)
     report: dict = {"capture": str(capture), "adapter_version": adapter_version}
 
-    # The app's own pin first: does the server accept the request shape the app sends?
-    app_request = json.loads(json.dumps(prepare))
-    app_request["execution_profile"]["adapter_version"] = APP_VOICE_ADAPTER_VERSION
-    try:
-        app = book.run(f"{run_id}-voice-prepare-app-pin", app_request)
-        report["app_pinned_prepare"] = {"adapter_version": APP_VOICE_ADAPTER_VERSION, "state": app["state"],
-                                        "error": app["error"]}
-    except Refused as refused:
-        report["app_pinned_prepare"] = {"adapter_version": APP_VOICE_ADAPTER_VERSION,
-                                        "refused": refused.status, "error": refused.error}
-
     request = json.loads(json.dumps(prepare))
     request["execution_profile"]["adapter_version"] = adapter_version
-    prepared = book.run(f"{run_id}-voice-prepare", request)
-    report["prepare"] = {k: prepared[k] for k in ("state", "seconds", "error")}
+    try:
+        prepared = book.run(f"{run_id}-voice-prepare", request)
+    except Refused as refused:
+        report["prepare"] = {"refused": refused.status, "error": refused.error}
+        report["check5"] = {"result": "not done: voice.prepare was refused"}
+        return report
+    report["prepare"] = {k: prepared[k] for k in ("state", "seconds", "error", "ran_adapter_version",
+                                                  "profile_adapter_version")}
     render = output(prepared, "whisperbook.render_request")
     if prepared["state"] != "completed" or render is None:
-        report["check5"] = {"result": "not done", "why": "voice.prepare did not complete"}
+        report["check5"] = {"result": "not done: voice.prepare did not complete"}
         return report
     synthesize = json.loads(json.dumps(request))
     synthesize["operation_id"] = "voice.synthesize"
@@ -218,29 +335,38 @@ def voice_checks(book: Book, capture: Path, adapter_version: str, run_id: str, p
     held = {r["sha256"] for r in synthesize["input_artifacts"]}
     synthesize["input_artifacts"] += [r for r in prepared["outputs"] if r["sha256"] not in held]
     runs = []
-    for n in (1, 2):
-        result = book.run(f"{run_id}-voice-synthesize-{n}", synthesize)
+    for n in (1, 2, 3):
+        try:
+            result = book.run(f"{run_id}-voice-synthesize-{n}", synthesize)
+        except Refused as refused:
+            runs.append({"state": "refused", "seconds": None, "error": refused.error})
+            break
         audio = output(result, "whisperbook.audio_bytes")
         if audio:
             book.download(audio)
         runs.append({"state": result["state"], "seconds": result["seconds"], "error": result["error"],
+                     "ran_adapter_version": result["ran_adapter_version"],
+                     "profile_adapter_version": result["profile_adapter_version"],
                      "audio_sha256": audio and audio["sha256"], "audio_bytes": audio and audio["byte_length"]})
     report["synthesize"] = runs
     report["engine_text"] = json.loads(book.download(render))["engine_text"]
     report["audio_matches_capture"] = {"capture_audio_sha256": expected_audio,
-                                       "equal": expected_audio is not None and runs[0]["audio_sha256"] == expected_audio}
-    if all(r["state"] == "completed" for r in runs):
-        ratio = runs[1]["seconds"] / runs[0]["seconds"]
-        report["check5"] = {"first_s": runs[0]["seconds"], "second_s": runs[1]["seconds"],
-                            "ratio": round(ratio, 3), "result": "pass" if ratio < 0.2 else "fail"}
-    else:
-        report["check5"] = {"result": "not done", "why": "a voice.synthesize job did not complete"}
+                                       "equal": expected_audio is not None and runs[0].get("audio_sha256") == expected_audio}
+    measured = None
+    if baseline is not None and host_store is not None:
+        extra = {r["sha256"]: book.download(r) for r in prepared["outputs"]}
+        measured = baseline.measure(synthesize, [objects, host_store / "objects"], extra,
+                                    host_store / "profiles", repeat=5)
+        report["baseline"] = measured
+        report["baseline_audio_equal"] = (measured.get("output_sha256") is not None and runs[0].get("audio_sha256")
+                                          in measured["output_sha256"])
+    report["check5"] = warm_check(runs, measured)
     if phone_take is None:
         report["check3"] = {"result": "not done", "why": "no phone take of this render request on this Mac"}
     else:
         phone = hashlib.sha256(phone_take.read_bytes()).hexdigest()
-        report["check3"] = {"phone_audio_sha256": phone, "server_audio_sha256": runs[0]["audio_sha256"],
-                            "result": "same bytes" if phone == runs[0]["audio_sha256"]
+        report["check3"] = {"phone_audio_sha256": phone, "server_audio_sha256": runs[0].get("audio_sha256"),
+                            "result": "same bytes" if phone == runs[0].get("audio_sha256")
                             else "differs: run the transcription check"}
     return report
 
@@ -257,7 +383,8 @@ def phone_digests(log: Path | None) -> dict[str, str]:
     return digests
 
 
-def cast_checks(book: Book, capture: Path, run_id: str, phone_log: Path | None) -> dict:
+def cast_checks(book: Book, capture: Path, run_id: str, phone_log: Path | None,
+                baseline: Baseline | None, host_store: Path | None) -> dict:
     objects = capture / "objects"
     expected = phone_digests(phone_log)
     reconcile = sorted(capture.glob("*-r.json"))
@@ -281,20 +408,19 @@ def cast_checks(book: Book, capture: Path, run_id: str, phone_log: Path | None) 
                      "profile": request["execution_profile"]["profile_id"], "state": result["state"],
                      "seconds": result["seconds"], "error": result["error"], "output_sha256": produced,
                      "phone_output_sha256": phone, "equal_to_phone": None if phone is None else produced == phone})
-    cold, warm = jobs[1], jobs[2]
     report = {"capture": str(capture), "jobs": jobs,
               "outputs_equal_to_phone": {"equal": same, "compared": compared}}
-    if cold["state"] == warm["state"] == "completed":
-        ratio = warm["seconds"] / cold["seconds"]
-        report["warm"] = {"first_s": cold["seconds"], "second_s": warm["seconds"], "ratio": round(ratio, 3),
-                          "result": "pass" if ratio < 0.2 else "fail"}
+    measured = None
+    if baseline is not None and host_store is not None:
+        first = json.loads(attribute[0].read_text())["request"]
+        measured = baseline.measure(first, [objects, host_store / "objects"], {}, None, repeat=4)
+        report["baseline"] = {"invocation": attribute[0].name, **measured}
+    report["check5"] = warm_check([jobs[1], jobs[2]], measured)
     return report
 
 
-QWEN_V3 = "neural-qwen3-4b-instruct-q4-v3"
-
-
-def qwen_checks(book: Book, capture: Path, run_id: str) -> dict:
+def qwen_checks(book: Book, capture: Path, run_id: str, baseline: Baseline | None,
+                host_store: Path | None) -> dict:
     """A captured neural `cast.attribute` (same GGUF), pinned to the v3 profile, run twice."""
     request = json.loads((capture / "013-cast.attribute-request.json").read_text())["request"]
     assets = request["execution_profile"]["model_assets"]
@@ -307,16 +433,20 @@ def qwen_checks(book: Book, capture: Path, run_id: str) -> dict:
         result = book.run(f"{run_id}-qwen-attribute-{n}", request)
         runs.append({"state": result["state"], "seconds": result["seconds"], "error": result["error"],
                      "output_sha256": result["outputs"][0]["sha256"] if result["outputs"] else None})
-    report = {"capture": str(capture / "013-cast.attribute-request.json"), "profile": QWEN_V3, "runs": runs}
-    if all(r["state"] == "completed" for r in runs):
-        ratio = runs[1]["seconds"] / runs[0]["seconds"]
-        report["warm"] = {"first_s": runs[0]["seconds"], "second_s": runs[1]["seconds"], "ratio": round(ratio, 3),
-                          "result": "pass" if ratio < 0.2 else "fail",
-                          "same_output": runs[0]["output_sha256"] == runs[1]["output_sha256"]}
+    report = {"capture": str(capture / "013-cast.attribute-request.json"), "profile": QWEN_V3, "runs": runs,
+              "same_output": runs[0]["output_sha256"] == runs[1]["output_sha256"]}
+    measured = None
+    if baseline is not None and host_store is not None:
+        measured = baseline.measure(request, [capture / "store" / "objects", host_store / "objects"], {},
+                                    None, repeat=2)
+        report["baseline"] = measured
+    report["check5"] = warm_check(runs, measured)
     return report
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--baseline-child"]:
+        baseline_child()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--server", default="https://127.0.0.1:9443")
     parser.add_argument("--invite", type=Path, required=True,
@@ -324,12 +454,21 @@ def main() -> int:
     parser.add_argument("--state", type=Path, required=True, help="where the paired client token is kept (0600)")
     parser.add_argument("--voice-capture", type=Path,
                         help="a neural pipeline run: 015-voice.prepare-request.json and store/objects")
+    parser.add_argument("--voice-adapter-version", default=APP_VOICE_ADAPTER_VERSION,
+                        help="the Voice adapter_version the requests pin (default: the app's, 1.1.0)")
     parser.add_argument("--cast-capture", type=Path,
                         help="a ranker replay: NNN-r.json, NNN-aK.json and objects/")
     parser.add_argument("--cast-phone-log", type=Path, help="the phone's ranker_replay log for the same invocations")
     parser.add_argument("--qwen-capture", type=Path,
                         help="a neural pipeline run whose 013-cast.attribute-request.json used the Qwen GGUF")
     parser.add_argument("--phone-take", type=Path, help="the phone's audio bytes for the same render request (check 3)")
+    parser.add_argument("--voice-library", type=Path, help="Voice's C library, for the in-process baseline")
+    parser.add_argument("--voice-store", type=Path, help="the Voice module's host store (objects/, profiles/)")
+    parser.add_argument("--cast-library", type=Path, help="Cast's C library, for the in-process baseline")
+    parser.add_argument("--cast-store", type=Path, help="the Cast module's host store (objects/)")
+    parser.add_argument("--ort-dylib", type=Path, help="ORT_DYLIB_PATH for the Cast baseline process")
+    parser.add_argument("--baseline-dir", type=Path,
+                        help="where baseline stores are made and removed; same filesystem as the stores")
     parser.add_argument("--out", type=Path, help="write the report JSON here")
     args = parser.parse_args()
 
@@ -349,15 +488,23 @@ def main() -> int:
               "modules": {m["adapter_id"]: {"adapter_version": m["adapter_version"], "kind": m["kind"],
                                             "resident_model_assets": len(m.get("resident_model_assets", []))}
                           for m in capabilities["modules"]}}
+    voice_baseline = cast_baseline = None
+    if args.baseline_dir and args.voice_library:
+        voice_baseline = Baseline(args.baseline_dir, args.voice_library, "wb_voice")
+    if args.baseline_dir and args.cast_library:
+        env = {"ORT_DYLIB_PATH": str(args.ort_dylib)} if args.ort_dylib else None
+        cast_baseline = Baseline(args.baseline_dir, args.cast_library, "wb_cast", env)
     if args.voice_capture:
-        voice = module(capabilities, "whisperbook-voice")
-        report["voice"] = voice_checks(book, args.voice_capture, voice["adapter_version"], run_id, args.phone_take)
+        module(capabilities, "whisperbook-voice")
+        report["voice"] = voice_checks(book, args.voice_capture, args.voice_adapter_version, run_id,
+                                       args.phone_take, voice_baseline, args.voice_store)
     if args.cast_capture:
         module(capabilities, "whisperbook-cast")
-        report["cast"] = cast_checks(book, args.cast_capture, run_id, args.cast_phone_log)
+        report["cast"] = cast_checks(book, args.cast_capture, run_id, args.cast_phone_log,
+                                     cast_baseline, args.cast_store)
     if args.qwen_capture:
         module(capabilities, "whisperbook-cast")
-        report["qwen"] = qwen_checks(book, args.qwen_capture, run_id)
+        report["qwen"] = qwen_checks(book, args.qwen_capture, run_id, cast_baseline, args.cast_store)
     text = json.dumps(report, indent=1)
     if args.out:
         args.out.write_text(text + "\n")
