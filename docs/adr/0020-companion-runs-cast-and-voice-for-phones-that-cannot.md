@@ -17,9 +17,9 @@ Companion 0.1.0 could not do it:
 
 ## Decision
 
-- **A library worker** (Companion 0.2.0). A `library` module names the processor's C library and its symbol prefix (`wb_cast`, `wb_voice`). A long-lived `worker` process loads it once and serves one request at a time through `wb_<module>_call` and `wb_<module>_free`, the ABI the phone uses. The processor's own process statics keep its models loaded. Since 0.2.2, each worker keeps one store path, emptied between jobs, because Voice keys its warm engine by its store path. A worker that dies fails its attempt as retryable `unavailable`; a job over its time limit kills its worker.
+- **A library worker** (Companion 0.2.0). A `library` module names the processor's C library and its symbol prefix (`wb_cast`, `wb_voice`). A long-lived `worker` process loads it once and serves one request at a time through `wb_<module>_call` and `wb_<module>_free`, the ABI the phone uses. The processor's own process statics keep its models loaded. Voice keys its warm engine by its store path, so since 0.2.2 each worker keeps one store path. Since 0.2.3, that store also keeps the module's resident model links and `profiles/` between jobs, so the files' change time stays put. Only the job's other files and `engine-work/` are removed between jobs; a dead worker's store is emptied completely. A worker that dies fails its attempt as retryable `unavailable`; a job over its time limit kills its worker.
 - **Versions are matched as the processor lists them** (Companion 0.2.2). A request's `adapter_version` is accepted when it is the module's own, or when the processor's `describe` lists the request's profile at that version. The request reaches the processor unchanged; nothing falls back. The app pins Voice 1.1.0, and Voice 1.1.5 lists `supertonic3-v1` at 1.1.0.
-- **Server-held models.** The owner provisions each library module's host store. Its `resident_assets` are the model files whose exact references (SHA-256, length, schema, media type) equal the app's catalog. They are hard-linked into each attempt, never uploaded by a phone, copied or granted. The store must be on the filesystem of `data_dir`, and the files must not be writable. Startup refuses anything else.
+- **Server-held models.** The owner provisions each library module's host store. Its `resident_assets` are the model files whose exact references (SHA-256, length, schema, media type) equal the app's catalog. They are hard-linked into the worker's store, never uploaded by a phone, copied or granted. The store must be on the filesystem of `data_dir`, and the files must not be writable. Startup refuses anything else.
 - **Each phone creates its own books.** With `client_books`, a paired phone creates and deletes its own book scopes (`POST`/`DELETE /v1/books`). The ledger keys them by client, so no phone sees another's books, artifacts or jobs. `whisperbook-companion invite --client NAME` creates a one-time pairing for one phone, without a restart.
 - **Option (a)** (decided, owner, 2026-11-23, "Yes, option (a)"). The Conductor (1.4.8, `conductor.unheld_model_assets.v1`) and the app accept a model reference they hold no bytes for, when it is a model asset of the book's pinned profile, whose digest and length the app's catalog pins. A take still pins the exact model files it depends on, as record [0007](0007-independent-repositories-and-contracts.md) asks.
 - **Tom stays off the server in part 1** (Claude's call, in the approved design). Record [0017](0017-the-french-voice-pack-keeps-both-voices-and-is-a-gpl-component.md) proposes that "Tom is not used by a hosted offload service unless that service's source is published". The owner has not confirmed that clause, and `piper-fr-v1` holds both Siwis and Tom, so French Voice stays on the phone. The first server holds no Piper runtime profile and cannot run `piper-fr-v1`.
@@ -55,35 +55,37 @@ The project is non-commercial, so record [0002](0002-permissive-licences-restric
 
 ## Measured on the first host (2026-11-24)
 
-Companion 0.2.2, Cast 1.6.0, Voice 1.1.5, on the owner's Mac (Apple M5), through `scripts/remote_engine_check.py`. The warm check is the controller's ruling 26: a module's second job is within 20% of the processor's own warm time for the same request, called in one process on one store. The figures are from two runs on a freshly started server.
+Companion 0.2.3, Cast 1.6.0, Voice 1.1.5, on the owner's Mac (Apple M5), through `scripts/remote_engine_check.py`, on a freshly started server. The warm check is the controller's ruling 26: a module's second job is within 20% of the processor's own warm time for the same request, called in one process on one store.
 
-- **Cast's ranker matches the phone.** All 13 recorded harness-book requests (one `cast.reconcile`, 12 chapters of `cast.attribute`) gave the phone's own output bytes. The ranker stays loaded. For the first chapter:
-  - through the server: 1.79–1.80 s cold, then 0.46 s;
-  - in one process: 0.41 s warm.
-  - It passes.
-- **Qwen v3 runs and stays loaded.** One authored chapter, with the same output each time:
-  - through the server: 21.6–21.7 s, then 20.3–20.6 s;
-  - in one process: 20.7–20.8 s warm.
-  - It passes.
+- **Cast's ranker matches the phone and passes.** All 13 recorded harness-book requests (one `cast.reconcile`, 12 chapters of `cast.attribute`) gave the phone's own output bytes. The ranker stays loaded. For the first chapter:
+  - through the server: 1.80 s cold, then 0.466 s;
+  - in one process: 0.414 s warm.
+- **Qwen v3 stays loaded and passes.** One authored chapter, with the same output each time:
+  - through the server: 21.6 s, then 20.9 s;
+  - in one process: 20.7 s warm.
 - **The app's Voice requests are accepted.** Requests at 1.1.0 run on Voice 1.1.5 and give the same audio bytes as before.
-- **Voice is still not warm between jobs.** The same sentence takes 0.82–0.84 s on later jobs, against 0.285 s warm in one process, so it fails.
-  - Its engine is no longer loaded again: the store path stays the same.
-  - But Companion removes and re-links the model files for every job. Each link changes the file's change time, so Voice checks the 145 MB of model files again on every job.
-  - In one process, re-linking the files before each call gave 0.79–0.80 s, and 0.54–0.55 s when the call waited 2.1 s after the links.
-  - The cause is inferred from those timings and Voice's two-second rule. It was not traced inside Voice.
-- 0.2.1, before this change: Voice took 1.00 s per job, and the app's Voice requests were refused as `unsupported_profile`.
+- **Voice is warm from the third job on, but fails on the second.** The in-process warm time is 0.286 s, so the limit is 0.343 s.
+  - Back to back on a new worker, jobs took 1.004 s, then 0.801 s (the second, which fails), then 0.573 s.
+  - Later jobs on the same worker took 0.320–0.348 s, 1.12–1.22 times the in-process time. One of six was just over the limit.
+  - The worker's store links the model files during its first job. Voice re-checks in full, and does not record, a file whose last change is under two seconds old, so the second job checks them twice. The third checks them once and records the check.
+  - When the store's links were over two seconds old before the first `voice.synthesize`, the second took 0.321 s and passed.
+  - This cause is inferred from timings and Voice's two-second rule. It was not traced inside Voice.
+- **Earlier versions:**
+  - 0.2.1: Voice took 1.00 s per job, and the app's Voice requests were refused as `unsupported_profile`.
+  - 0.2.2: Voice took 0.82–0.84 s per job, because the model files were linked again for every job.
 
 ## Not settled
 
 - How other phones reach the server (the same Wi-Fi, a VPN, a public address), and the certificate that goes with it.
 - ADR 0017's Tom clause, before French Voice goes to a server.
 - The pairing screen for Supertonic's use restrictions, before the first phone that is not the owner's.
-- A warm Voice between jobs. Two fixes would remove the per-job check: Companion keeps a worker's resident model links between jobs, or Voice no longer re-checks a file whose only change is a new link to it.
+- Voice's second job on a new worker. Linking each worker's model files when Companion starts, before any job, would settle them first.
 - Whether the server's Supertonic audio equals the phone's bytes. No phone take of the same request has been compared yet.
 
 ## Consequences
 
 - A phone never uploads model weights, and the server never copies them per job.
 - A worker process is shared across clients and books, the same trust as the phone's `:preparation` process. Configured libraries are trusted local programs; Companion is not an operating-system sandbox.
+- Every resident model file of a module is linked into every job's store, not only the ones its request names. A processor can read all of its module's model files in any job; it is trusted with them, as with the rest of its store.
 - Resident model files are hard links. Making them read-only changes every link to the same file, including the owner's other stores that hold it.
 - A book pins its profiles. A phone that cannot reach the server and cannot run the pinned profile waits; no stage ever runs another profile.
