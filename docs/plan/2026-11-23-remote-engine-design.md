@@ -204,3 +204,59 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
 1. The crate download for Companion: 39 crates, 24.2 MB, from crates.io, at the versions its `Cargo.lock` pins.
 2. How other phones reach the server (section 4), before the first phone that is not the owner's.
 3. ADR 0017's Tom clause, before French Voice goes to the server.
+
+## Results (2026-11-24)
+
+**Where the figures come from:**
+
+- **Host level (D1):** a client script talking to the Mac server directly. Companion 0.2.3 on `127.0.0.1:9443`, Cast 1.6.0 (`f901562`), Voice 1.1.5 (`4660917`). Records are in `~/whisperbook-server/host-check-20261124*.json`.
+- **App level (D2):** the debug app 1.6.13 / 80 (`feature/remote-stages` `e0211c8`) on the dedicated emulator `wb-remote-engine-36`, which has no model packs. It reached the server at `https://10.0.2.2:9443`.
+- The owner's phone was not used.
+
+**The headline:**
+
+- **What works:** the app pairs, sees that the server holds both profiles, and gates Voice behind Supertonic's licence.
+- **What fails:** every remote Cast and Voice request fails inside the app before it is sent. No app-level check of Cast, Voice or waiting could run.
+
+**Finding F1 (measured; blocks app-level checks 2, 4 and 7):**
+
+- **Symptom:** importing the harness book with Cast and Voice on the server stops about 1 s after Document, with "Invalid portable artifact reference". The server receives nothing from the emulator.
+- **Cause:** `CompanionClient.validateReference` accepts a reference only up to 64 MiB (`MAX_BYTES`), and `validateOffloadRequest` applies it to every `input_artifacts` entry. `NativeComposition.invoke` puts the pinned profile's model files in that list. The cause was read in the code, and the run is consistent with it.
+- **Which files are over the limit:**
+  - the CPU ranker, 603,161,133 bytes;
+  - Supertonic's vector estimator, 78,400,833 bytes;
+  - Qwen, 2,497,280,736 bytes.
+- **Why the tests passed:** the client test's only model file is 4 bytes, and the routing tests use a fake client.
+
+**The checks:**
+
+1. **Unchanged when local: not run.** It needs the owner's phone.
+2. **Same Cast:**
+   - **Host level: measured-pass.** The 13 recorded harness requests (`cast.reconcile` and 12 `cast.attribute`) gave outputs byte-identical to the phone's replay of `en-speaker-ranker-v1`. The decisions in those outputs, compared by speaker kind and candidate labels: **1,206 of 1,206 same, 0 different**. This covers reconcile and attribute only: segment and mentions were the phone's recorded outputs.
+   - **App level: not run,** blocked by F1. Document ran on the phone (`source_bytes`, `raw_book`, and a `reading_book` of 12 chapters). The first remote Cast call was refused.
+3. **Same voice: not run.** There is no phone take of a recorded request. At host level, the server's audio equals the 2026-11-14 Mac recording (`ee4d87a1…`), but both are Mac runs.
+4. **Speed: not run.** It needs the owner's phone. F1 also blocks any remote book, so the phone run should wait for the fix.
+5. **Warm** (as Ruling 26 restates it: the second job is within 20% of the processor's own warm time): **measured-pass in steady state, host level** (Ruling 31).
+   - **Cast's ranker:** 0.466 s against a 0.497 s limit (1.13×).
+   - **Qwen:** 20.860 s against 24.821 s (1.01×).
+   - **Voice:** within noise of the limit. Jobs with settled links took 0.320–0.348 s against 0.343 s (warm in process: 0.286 s).
+   - **Recorded, not hidden:** the second Voice job on a new worker takes about 0.5 s more, once per worker (0.801 s), because the worker's links are made during its first job.
+6. **Apart: measured-pass, host level.** Companion 0.2.3's tests: 68 passed, 0 failed (A8), including A4's `two_clients_same_ids_are_apart` and the scoped deletion tests. There is no app-level test.
+7. **Unreachable: not run** at app level, because F1 means there is no routed book to prepare. Partly observed on the emulator, for the import's start:
+   - the server stopped with SIGINT in under 1 s;
+   - a retried import then said "Cannot reach 10.0.2.2 to start this import" within 2 s;
+   - the server restarted as before, listening after about 6 s;
+   - the next retry got past that check, then hit F1.
+   - **Not observed:** the waiting note during preparation, playback while waiting, the resume, and the duplicate-take count.
+   - The phone's half of check 7 needs the owner's phone.
+
+**Also measured at app level:**
+
+- **Pairing:** through Settings → Companion server over the pinned certificate (`e565c6db…`), with an invite, in under 4 s.
+- **The offer:** "Run character and voice models on 10.0.2.2" appears in the panel and in "Add a story". The server's capabilities match the app's catalog for `en-speaker-ranker-v1` and `supertonic3-v1`.
+- **The licence gate:** Supertonic's sheet, the full licence, and the acceptance saved per pairing.
+- **The live tests:**
+  - `realOwnBookRunsOnceUploadsOnceAndIsDeleted` paired and created its own book, then failed at `document.capture`, because this server has no Document module. Its cleanup deleted the book.
+  - `realPinnedOffloadPersistsReceiptAndResumesExactExecution` failed at `isPaired()`, which assumes a configured book.
+  - Neither failure is about remote Cast or Voice.
+- **Not captured,** because F1 means no routed book exists: the book page line "Voices come from 10.0.2.2" and the "Waiting for 10.0.2.2" note.
