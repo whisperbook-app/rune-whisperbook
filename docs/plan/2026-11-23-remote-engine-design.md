@@ -214,7 +214,7 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
   - Runs 1 and 2 used 1.6.13 / 80 (`e0211c8`) and 1.6.15 / 82 (`51e4959`) against Companion 0.2.3.
   - Run 3 used 1.6.17 / 84 (`b1d93a0`) against Companion 0.2.4 (`02e7286`).
   - **Run 4**, the Voice and check 7 figures below, used **1.6.18 / 85** (`feature/remote-stages` `23f68fe`) against Companion 0.2.4, installed over run 3's data.
-- The owner's phone was not used.
+- **Phone level (2026-11-24, owner's go-ahead):** the owner's A024 on app **1.6.20 / 87** (`feature/remote-stages` `dd60bd1`, code as 1.6.19 `77afc8d`), against Companion **0.2.5** on `127.0.0.1:9443`, reached through `adb reverse` over wireless debugging (Wi-Fi through the adb tunnel, not a direct LAN connection). Checks 1, 4 and 7's phone half; see "Phone run" at the end.
 
 **The headline (1.6.18 / 0.2.4, emulator):**
 
@@ -241,7 +241,13 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
 
 **The checks:**
 
-1. **Unchanged when local: not run (needs the owner's phone).**
+1. **Unchanged when local: audio measured-pass, rate measured-fail, cause open** (phone, 1.5.43 against 1.6.20, on "Chronicles of Amber" `1e5e8c29`, the measured book `ab1213a8` having been deleted):
+   - **Audio:** 283 of 283 utterances both builds recorded are byte-identical.
+   - **Rate:** three turns, A, B, A again. A (1.5.43) 1.50 from 26.2 °C; **B (1.6.20) 1.06 from 34.0 °C; A again (1.5.43) 1.30 from 34.0 °C**: B is 18.5 % slower than the A turn that started at its temperature, against a 5 % limit.
+   - **Where B's time went:** each native call took as long in both builds. B waited five times for the phone to cool (160.1 s); neither A turn waited, with skin traces within about 1 °C of B's. Derived, not measured: without those waits B makes 1.28 against 1.30.
+   - **Code:** for a book on the phone the cooling rule is the same in both builds (1.6.20 moved it into `HeatPace.before`, which returns at once for a server stage and otherwise waits or rests exactly as 1.5.43 did). The Conductor `head` polling is not higher in 1.6.20 (1,961 calls in B against 2,490 and 2,243 in the A turns).
+   - **Open:** a second B turn from 34 °C decides between a real regression and one run near the threshold.
+   - Peak memory of the preparation process: 1.66, 1.64, 1.66 GB.
 2. **Same Cast:**
    - **Host level: measured-pass.** The 13 recorded harness requests (`cast.reconcile` and 12 `cast.attribute`) gave outputs byte-identical to the phone's replay of `en-speaker-ranker-v1`. Decisions compared by speaker kind and candidate labels: **1,206 of 1,206 same, 0 different**. This covers reconcile and attribute only.
    - **App level (1.6.17, run 3): measured-pass.**
@@ -251,7 +257,12 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
      - The attribution bytes differ from the replay's, as expected: the app's candidates are version 2 (with genders), the replay's version 1. Their label sets are equal (473 candidates).
      - **How the run was made:** in run 3 Voice still failed (F6), so each chapter was asked for through Contents. The 1,206 come from an uninterrupted import; an earlier import of the same file gave the same candidates and attributions byte for byte.
 3. **Same voice: not run (needs a phone take).** At host level, the server's audio equals the 2026-11-14 Mac recording (`ee4d87a1…`), but both are Mac runs.
-4. **Speed: not run (needs the owner's phone).** For orientation only, the emulator over the Mac's loopback prepared 3.6 s of audio per second of preparation (34 passages, 240.1 s of audio in 66.4 s, screen on). That is not Wi-Fi and not the phone.
+4. **Speed: measured-pass on the phone** (every model stage on the server, the phone standing in for a weak one; take file times on the phone):
+   - **Screen on: 2.19** s of audio per second of preparation (167 takes, 920.8 s of audio in 421.2 s, from "Prepare narration") against 1.5. Later windows: 2.45 and 2.32–2.63.
+   - **Screen off: 1.77** (145 takes, 754.5 s of audio in 427.1 s, the phone dozing; the owner's one 6.6 s unlock left out) against 1.0.
+   - Battery 27–33 °C, thermal status 0. Caveats: the path is the adb tunnel, polled every 15 s during the screen-off window; 7 minutes allows only light Doze.
+   - For comparison, the same phone voicing on its own ran at 2.99 (33 passages, check 7).
+   - The emulator over the Mac's loopback, for orientation only: 3.6 (34 passages, 240.1 s in 66.4 s).
 5. **Warm** (as Ruling 26 restates it: the second job is within 20% of the processor's own warm time): **measured-pass in steady state, host level** (Ruling 31).
    - **Cast's ranker:** 0.466 s against a 0.497 s limit (1.13×).
    - **Qwen:** 20.860 s against 24.821 s (1.01×).
@@ -270,7 +281,11 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
    - **During the chapter step: measured-pass.**
      - **A job in flight:** the server was stopped while a chapter's `cast.attribute` ran. The reader, book page and library said "Waiting for 10.0.2.2". After the restart, attempt 2 of the same execution completed within 24 s.
      - **No job running:** waiting within 2 s; resumed within 8 s of the restart, the chapter's Cast run once.
-   - **On the phone:** that half of check 7 needs the owner's phone.
+   - **On the phone (1.6.20 / 0.2.5): measured-fail at the switch; local continuation after a tap, resume and no duplicates pass.**
+     - The server was stopped (SIGINT, 13:53:44.2) while `voice.synthesize` ran for a passage the server had prepared. The phone ran that passage's `voice.synthesize` **locally** on the server's render request; the phone's Voice refused it: "invalid_render: Render does not match frozen script, voice library and current intended normalization". Preparation stopped with "Try preparing again" (finding F-P1).
+     - After "Try preparing again", with the server still down, the phone voiced on its own with `supertonic3-v1`: 33 passages, 197.4 s of audio in 66 s.
+     - After the restart (13:55:23) the first remote synthesis came 24 s later. The interrupted server execution ended `worker_lost` and was never retried or adopted.
+     - **Whole book (1,206 passages):** 1,194 takes (1,161 from the server, 33 from the phone), one per passage, none twice. The other 12 passages, one per chapter count, have no take (not checked whether these are the headings).
 
 **Also measured at app level:**
 
@@ -297,3 +312,15 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
   - the waiting pill covers the reader's last visible line;
   - the book page shows the waiting text twice (inline and as a notice);
   - "On this device" sits next to "Voices come from 10.0.2.2" while the server keeps a copy of the text.
+
+### Phone run (2026-11-24)
+
+- **Setup:** pairing through Settings → Companion server as `a024-owner` (invite token typed over adb, never shown); the owner accepted Supertonic's licence (13:43:47) and turned on "Run character and voice models on 127.0.0.1"; `book_en_12.txt` imported from Downloads. Cast ran on the server for the import (12 `cast.segment`, 12 `cast.mentions`, 1 `cast.reconcile`, 1 `cast.attribute`, then the rest chapter by chapter). The book page read "English · Voices on 127.0.0.1".
+- **Deletion:** the owner deleted the book on the phone. The phone forgot it at 14:53:57.9; the server's copy (book row and 5,870 grants) was gone 3.7 s later. No deletion was left owed.
+- **After the run:** the test file and the adb tunnel were removed from the phone; the phone keeps app 1.6.20 and its pairing with 127.0.0.1 (the licence acceptance stays with that pairing).
+- **Findings, open:**
+  - **F-P1 (Important): a passage the server prepared cannot be voiced on the phone.** When the server stops between `voice.prepare` and `voice.synthesize`, the phone runs the synthesis locally on the server's render request and its Voice refuses it (`invalid_render`); preparation stops until the listener taps "Try preparing again". Likely cause, not proven: every Voice request names adapter 1.1.0, the phone's Voice; the server runs Voice 1.1.5 for all of them (its `describe` lists 1.1.0, so it accepts the request), and 1.1.5's render does not pass 1.1.0's check. Proposed fix: when a passage's Voice moves from the server to the phone, redo it on the phone from `voice.prepare`, never handing one engine's intermediate output to another's next stage.
+  - **F-P2 (Minor): the panel's "Supertonic 3 licence" link reads as the acceptance.** The owner opened it, read it, closed it and took the licence as accepted; nothing was saved and the switch stayed off. The acceptance only appears after turning the switch on. Proposed: "Read the Supertonic 3 licence", with "You accept it when you turn this on" under it.
+- **Observed, not investigated:** while the companion panel was open, the app read the Conductor's head about every 0.55 s (about 35 ms each).
+- **Not run:** check 3 (needs the same passage voiced by the phone and the server); a second 1.6.20 turn from 34 °C for check 1.
+- **Records:** the run's samples, take times, logs and screenshots are in `whisperbook-speaker-model/work/merge-queue/remote-engine-check4-2026-11-24/`; check 1's in `…/remote-engine-check1-2026-11-24/`.
