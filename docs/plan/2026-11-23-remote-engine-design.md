@@ -210,53 +210,80 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
 **Where the figures come from:**
 
 - **Host level (D1):** a client script talking to the Mac server directly. Companion 0.2.3 on `127.0.0.1:9443`, Cast 1.6.0 (`f901562`), Voice 1.1.5 (`4660917`). Records are in `~/whisperbook-server/host-check-20261124*.json`.
-- **App level (D2):** the debug app 1.6.13 / 80 (`feature/remote-stages` `e0211c8`) on the dedicated emulator `wb-remote-engine-36`, which has no model packs. It reached the server at `https://10.0.2.2:9443`.
+- **App level (D2):** the debug app on the dedicated emulator `wb-remote-engine-36`, which has no model packs. It reached the server at `https://10.0.2.2:9443`.
+  - The first run used 1.6.13 / 80 (`e0211c8`).
+  - The rerun used **1.6.15 / 82** (`feature/remote-stages` `51e4959`), with F1 fixed.
 - The owner's phone was not used.
 
-**The headline:**
+**The headline (1.6.15):**
 
-- **What works:** the app pairs, sees that the server holds both profiles, and gates Voice behind Supertonic's licence.
-- **What fails:** every remote Cast and Voice request fails inside the app before it is sent. No app-level check of Cast, Voice or waiting could run.
+- **What works:**
+  - the app pairs and offers the server;
+  - Supertonic's licence gate;
+  - remote `cast.segment` and `cast.mentions` for all 12 chapters, byte-identical to the phone replay's;
+  - "Waiting for 10.0.2.2" while the server is down during an import, then a resume with no duplicate job.
+- **What fails:** the server refuses the app's `cast.reconcile` (F4). So no remote book gets past the import: no decisions to compare, no Voice, and no preparation to interrupt.
 
-**Finding F1 (measured; blocks app-level checks 2, 4 and 7):**
+**Findings:**
 
-- **Symptom:** importing the harness book with Cast and Voice on the server stops about 1 s after Document, with "Invalid portable artifact reference". The server receives nothing from the emulator.
-- **Cause:** `CompanionClient.validateReference` accepts a reference only up to 64 MiB (`MAX_BYTES`), and `validateOffloadRequest` applies it to every `input_artifacts` entry. `NativeComposition.invoke` puts the pinned profile's model files in that list. The cause was read in the code, and the run is consistent with it.
-- **Which files are over the limit:**
-  - the CPU ranker, 603,161,133 bytes;
-  - Supertonic's vector estimator, 78,400,833 bytes;
-  - Qwen, 2,497,280,736 bytes.
-- **Why the tests passed:** the client test's only model file is 4 bytes, and the routing tests use a fake client.
+- **F1, fixed in 1.6.14–1.6.15.**
+  - **What it was:** the app refused every remote request whose profile has a model file over 64 MiB, before sending it ("Invalid portable artifact reference").
+  - **Measured on 1.6.15:** the ranker's 603 MB model file now passes, and Cast jobs run on the server.
+- **F4 (measured; blocks app-level checks 2, 4 and 7 past the import).**
+  - **The run:** the app's `cast.reconcile` reached the server and failed there with `integrity_failure` "Invalid full artifact reference".
+  - **The cause** (read in the code, consistent with the run):
+    - For English books the app asks for `cast.candidate_gender.v1` (seen in the failed job's request).
+    - With that feature, Cast 1.6.0 returns `whisperbook.cast_candidates` version 2 (`cast-gender` `src/gender.rs:672`).
+    - Companion 0.2.3 accepts only version 1 references (`ArtifactRef::validate`, `companion-remote-stages` `src/lib.rs`), so it fails the job when it publishes the result.
+  - **Why D1 passed:** the recorded phase-3 reconcile asked for no feature and returned version 1.
+- **F5 (measured).**
+  - **The run:** stopping the server while a request was in flight ended an import with "unexpected end of stream on com.android.okhttp.Address@…" instead of waiting.
+  - **The cause:** `RemoteErrors.map` treats only a connection, timeout, host, socket or TLS failure (or HTTP 502–504) as "cannot reach". OkHttp's end-of-stream error is a plain `IOException`.
+  - **Inferred, not observed:** preparation uses the same mapping.
 
 **The checks:**
 
 1. **Unchanged when local: not run.** It needs the owner's phone.
 2. **Same Cast:**
-   - **Host level: measured-pass.** The 13 recorded harness requests (`cast.reconcile` and 12 `cast.attribute`) gave outputs byte-identical to the phone's replay of `en-speaker-ranker-v1`. The decisions in those outputs, compared by speaker kind and candidate labels: **1,206 of 1,206 same, 0 different**. This covers reconcile and attribute only: segment and mentions were the phone's recorded outputs.
-   - **App level: not run,** blocked by F1. Document ran on the phone (`source_bytes`, `raw_book`, and a `reading_book` of 12 chapters). The first remote Cast call was refused.
+   - **Host level: measured-pass.** The 13 recorded harness requests (`cast.reconcile` and 12 `cast.attribute`) gave outputs byte-identical to the phone's replay of `en-speaker-ranker-v1`. The decisions in those outputs, compared by speaker kind and candidate labels: **1,206 of 1,206 same, 0 different**. This covers reconcile and attribute only.
+   - **App level (1.6.15): measured up to reconcile, then blocked by F4.**
+     - Document ran on the phone: its `reading_book` is byte-identical to the replay's.
+     - The server's `cast.segment` (12 of 12) and `cast.mentions` (12 of 12) outputs are byte-identical to the phone replay's.
+     - `cast.reconcile` was refused. So **0 of 1,206 decisions were compared**.
 3. **Same voice: not run.** There is no phone take of a recorded request. At host level, the server's audio equals the 2026-11-14 Mac recording (`ee4d87a1…`), but both are Mac runs.
-4. **Speed: not run.** It needs the owner's phone. F1 also blocks any remote book, so the phone run should wait for the fix.
+4. **Speed: not run.** It needs the owner's phone. F4 also stops any remote English book at its import, so the phone run should wait for the fix.
 5. **Warm** (as Ruling 26 restates it: the second job is within 20% of the processor's own warm time): **measured-pass in steady state, host level** (Ruling 31).
    - **Cast's ranker:** 0.466 s against a 0.497 s limit (1.13×).
    - **Qwen:** 20.860 s against 24.821 s (1.01×).
    - **Voice:** within noise of the limit. Jobs with settled links took 0.320–0.348 s against 0.343 s (warm in process: 0.286 s).
    - **Recorded, not hidden:** the second Voice job on a new worker takes about 0.5 s more, once per worker (0.801 s), because the worker's links are made during its first job.
 6. **Apart: measured-pass, host level.** Companion 0.2.3's tests: 68 passed, 0 failed (A8), including A4's `two_clients_same_ids_are_apart` and the scoped deletion tests. There is no app-level test.
-7. **Unreachable: not run** at app level, because F1 means there is no routed book to prepare. Partly observed on the emulator, for the import's start:
-   - the server stopped with SIGINT in under 1 s;
-   - a retried import then said "Cannot reach 10.0.2.2 to start this import" within 2 s;
-   - the server restarted as before, listening after about 6 s;
-   - the next retry got past that check, then hit F1.
-   - **Not observed:** the waiting note during preparation, playback while waiting, the resume, and the duplicate-take count.
-   - The phone's half of check 7 needs the owner's phone.
+7. **Unreachable:**
+   - **During an import, app level (1.6.15): measured-pass for waiting and no duplicate jobs.**
+     - The server was stopped with SIGINT after the first 7 remote Cast jobs.
+     - "Waiting for 10.0.2.2" appeared within 2.1 s, under "Getting ready".
+     - The server was restarted as before and listened again after 6.7 s. The import resumed 34–38 s later: the retry backoff.
+     - The server ran 25 jobs for that book: 12 segment, 12 mentions and 1 reconcile, each once, on its first attempt. Then F4 stopped it.
+   - **One stop mid-request failed the import instead of waiting** (F5).
+   - **During preparation: not run** (F4). So these were not observed: playback while waiting, and exactly one take per passage.
+   - **On the phone:** that half of check 7 needs the owner's phone.
 
 **Also measured at app level:**
 
-- **Pairing:** through Settings → Companion server over the pinned certificate (`e565c6db…`), with an invite, in under 4 s.
+- **Pairing:** through Settings → Companion server over the pinned certificate (`e565c6db…`), with an invite, in under 4 s. Done twice (1.6.13 and 1.6.15).
 - **The offer:** "Run character and voice models on 10.0.2.2" appears in the panel and in "Add a story". The server's capabilities match the app's catalog for `en-speaker-ranker-v1` and `supertonic3-v1`.
-- **The licence gate:** Supertonic's sheet, the full licence, and the acceptance saved per pairing.
+- **The licence gate:** Supertonic's sheet and the acceptance saved per pairing. On 1.6.15:
+  - the full licence is reflowed;
+  - the sheet's list fades at the bottom;
+  - "Read the full licence" is an underlined link.
 - **The live tests:**
-  - `realOwnBookRunsOnceUploadsOnceAndIsDeleted` paired and created its own book, then failed at `document.capture`, because this server has no Document module. Its cleanup deleted the book.
-  - `realPinnedOffloadPersistsReceiptAndResumesExactExecution` failed at `isPaired()`, which assumes a configured book.
-  - Neither failure is about remote Cast or Voice.
-- **Not captured,** because F1 means no routed book exists: the book page line "Voices come from 10.0.2.2" and the "Waiting for 10.0.2.2" note.
+  - **On 1.6.13:** both failed. They used `document.*`, and one assumed a configured book.
+  - **On 1.6.15:** both still fail, at their first `cast.reconcile`. The server answers that adapter version 0.1.0 of profile `default` is neither the installed `whisperbook-cast` 1.0.0 nor listed by its `describe`. The test helper pins 0.1.0.
+  - **What passed before that point:**
+    - pairing;
+    - the encrypted connection file holds neither the endpoint nor the token in clear;
+    - the protocol version is 1.0.0;
+    - a wrong certificate pin is refused with an SSL error;
+    - own books are offered, and a book is created;
+    - both books were deleted by the tests' cleanup.
+- **Not captured,** because F4 means no routed book exists: the book page line "Voices come from 10.0.2.2", and the waiting note during preparation.
