@@ -212,76 +212,88 @@ The working rules of `whisperbook-speaker-model/HANDOFF.md` apply:
 - **Host level (D1):** a client script talking to the Mac server directly. Companion 0.2.3 on `127.0.0.1:9443`, Cast 1.6.0 (`f901562`), Voice 1.1.5 (`4660917`). Records are in `~/whisperbook-server/host-check-20261124*.json`.
 - **App level (D2):** the debug app on the dedicated emulator `wb-remote-engine-36`, which has no model packs. It reached the server at `https://10.0.2.2:9443`.
   - Runs 1 and 2 used 1.6.13 / 80 (`e0211c8`) and 1.6.15 / 82 (`51e4959`) against Companion 0.2.3.
-  - **Run 3**, the figures below unless said otherwise, used **1.6.17 / 84** (`feature/remote-stages` `b1d93a0`) against **Companion 0.2.4** (`02e7286`).
+  - Run 3 used 1.6.17 / 84 (`b1d93a0`) against Companion 0.2.4 (`02e7286`).
+  - **Run 4**, the Voice and check 7 figures below, used **1.6.18 / 85** (`feature/remote-stages` `23f68fe`) against Companion 0.2.4, installed over run 3's data.
 - The owner's phone was not used.
 
-**The headline (1.6.17 / 0.2.4):**
+**The headline (1.6.18 / 0.2.4, emulator):**
 
-- **What works:**
-  - pairing, the offer and Supertonic's licence gate, through the UI;
-  - every remote Cast stage of the harness book, including the gendered `cast_candidates` version 2 (F4 fixed);
-  - **check 2 at app level: 1,206 of 1,206 decisions equal Cast's phone replay**;
-  - waiting for the server and resuming with no duplicate job, during an import (run 2) and during preparation (run 3);
-  - deleting the book deletes the server's copy in under 0.35 s.
-- **What fails:**
-  - **F6:** the phone refuses every `voice.prepare` result, so no remote take exists: no Voice, no playback.
-  - **F7:** while preparation's chapter step waits for the server, the screens say "Understanding the next selected chapter…", not "Waiting for 10.0.2.2".
-  - **F8:** a job running when the server stops is never retried after the restart; that chapter stays unprepared, and "Try again" does not help.
+- **Remote English books work end to end:**
+  - pairing, the offer and Supertonic's licence gate;
+  - every Cast stage on the server, with **1,206 of 1,206 decisions equal to Cast's phone replay**;
+  - Voice on the server, with takes the reader plays.
+- **Waiting is safe:**
+  - when the server stops, the screens say "Waiting for 10.0.2.2" and ready audio keeps playing;
+  - after the restart the work resumes, and a job cut off mid-run is retried as attempt 2 of the same execution;
+  - every passage has exactly one take.
+- **Deleting a book deletes the server's copy** in under 0.35 s.
+- **Still open:** checks 1, 3 and 4 need the owner's phone.
 
-**Findings:**
+**Findings** (all fixed as measured):
 
-- **Fixed:**
-  - **F1** (fixed in 1.6.14–1.6.15): the app capped every request reference at 64 MiB, the server-held model files included, before sending it.
-  - **F4** (fixed in Companion 0.2.4 and 1.6.16): Companion accepted only version 1 references, so it failed the app's `cast.reconcile`, whose `cast.candidate_gender.v1` output is `whisperbook.cast_candidates` version 2. Measured in run 3: the reconcile completes and its version 2 output is used; Voice's `voice_library` version 2 passes as well.
-  - **F5** (fixed in 1.6.16–1.6.17): a dropped connection ("unexpected end of stream") failed the import instead of waiting. In run 3 a stop while a job was running and the app was polling it led to waiting. Whether an HTTP request was literally in flight at that instant is unknown.
-- **F6 (measured; blocks Voice and checks 3, 4 and part of 7).**
-  - **The run:** `voice.suggest` and `voice.prepare` complete on the server; 2.4 s after "Prepare narration" the phone fails with "Invalid portable artifact reference". No `voice.synthesize` is sent. It repeats for every chapter and on every retry.
-  - **The cause** (read in the code, consistent with the run): `voice.prepare`'s `whisperbook.render_request` output lists the profile's model files, among them the 78,400,833-byte vector estimator. `CompanionClient.materialize` checks references nested in downloaded JSON with no resident set (`CompanionClient.kt:611`), so the 64 MiB cap refuses the server-held model file. C8 had deferred this case as unrealistic.
-- **F7 (measured, UI).** In preparation's chapter step the import writes "Waiting for 10.0.2.2" to its own status and notification only; `preparation.json`, which the library, book page and reader show, keeps "Understanding the next selected chapter… Ready recordings remain playable." With notifications declined, nothing on screen says the server is away. The Voice phase does show "Waiting for 10.0.2.2".
-- **F8 (measured; blocks the interrupted chapter).**
-  - **The run:** the server was stopped (SIGINT) while chapter 11's `cast.attribute` ran. After the restart Companion marks the attempt `worker_lost`: "explicit retry required", `retryable: true` (it advertises `explicit_worker_lost_retry`).
-  - **The app** observes the same execution, maps the failure to a processor failure and shows the server's message. It has a `control(…, "retry")` call that nothing uses, and "Try again" re-observes the same execution. The chapter stays stuck until the book is deleted.
-- **F2c (test-only):** the pinned live test reads its receipt without the book (`CompanionClientTest.kt:307`, `:314`), so it fails after its first remote `cast.reconcile` completed.
+- **F1** (fixed in 1.6.14–1.6.15): the app capped every request reference at 64 MiB, the server-held model files included, before sending it.
+- **F4** (fixed in Companion 0.2.4 and 1.6.16): Companion accepted only version 1 references, so it failed the app's `cast.reconcile`, whose `cast.candidate_gender.v1` output is `whisperbook.cast_candidates` version 2.
+- **F5** (fixed in 1.6.16–1.6.17): a dropped connection ("unexpected end of stream") failed an import instead of waiting.
+- **F6** (fixed in 1.6.18): the phone refused every `voice.prepare` result. Its `render_request` lists the Supertonic model files, and the 64 MiB cap was applied to that 78 MB file nested in a downloaded output.
+- **F7** (fixed in 1.6.18): preparation's chapter step said "Understanding the next selected chapter…" while it waited for the server.
+- **F8** (fixed in 1.6.18): a job running when the server stopped came back `worker_lost` ("explicit retry required"). The app never sent the retry, so that chapter stayed stuck.
+- **F2c** (test-only, fixed in 1.6.18): the pinned live test read its receipt without the book.
 
 **The checks:**
 
 1. **Unchanged when local: not run (needs the owner's phone).**
 2. **Same Cast:**
    - **Host level: measured-pass.** The 13 recorded harness requests (`cast.reconcile` and 12 `cast.attribute`) gave outputs byte-identical to the phone's replay of `en-speaker-ranker-v1`. Decisions compared by speaker kind and candidate labels: **1,206 of 1,206 same, 0 different**. This covers reconcile and attribute only.
-   - **App level (1.6.17): measured-pass.**
-     - The harness book imported with route `{cast, voice}`: Document on the phone (its `reading_book` is the replay's), then on the server 12 `cast.segment`, 12 `cast.mentions`, 1 `cast.reconcile` and 12 `cast.attribute`, each completed on its first attempt.
+   - **App level (1.6.17, run 3): measured-pass.**
+     - The harness book imported with route `{cast, voice}`: Document on the phone (its `reading_book` is the replay's), then on the server 12 `cast.segment`, 12 `cast.mentions`, 1 `cast.reconcile` and 12 `cast.attribute`.
      - Segmentations and mentions are byte-identical to the replay's (12 of 12 each).
      - **Decisions: 1,206 of 1,206 same, 0 different, none missing on either side** (489 unknown, 473 narrator, 244 candidate), by span id as speaker kind and candidate labels, the phase 3 method.
      - The attribution bytes differ from the replay's, as expected: the app's candidates are version 2 (with genders), the replay's version 1. Their label sets are equal (473 candidates).
-     - **How the run was made:** Voice fails (F6), so preparation never starts the next chapter's Cast by itself; each chapter was asked for through Contents. The first import lost chapter 11 to F8 (1,084 of 1,084 same); the 1,206 come from a second import of the same file, uninterrupted. Both imports' candidates and shared attributions are byte-identical.
-3. **Same voice: not run.** It needs a phone take of a recorded request. At host level, the server's audio equals the 2026-11-14 Mac recording (`ee4d87a1…`), but both are Mac runs. F6 also stops any remote take at app level.
-4. **Speed: not run (needs the owner's phone).** F6 stops every remote English book before its first take, so the phone run should wait for the fix.
+     - **How the run was made:** in run 3 Voice still failed (F6), so each chapter was asked for through Contents. The 1,206 come from an uninterrupted import; an earlier import of the same file gave the same candidates and attributions byte for byte.
+3. **Same voice: not run (needs a phone take).** At host level, the server's audio equals the 2026-11-14 Mac recording (`ee4d87a1…`), but both are Mac runs.
+4. **Speed: not run (needs the owner's phone).** For orientation only, the emulator over the Mac's loopback prepared 3.6 s of audio per second of preparation (34 passages, 240.1 s of audio in 66.4 s, screen on). That is not Wi-Fi and not the phone.
 5. **Warm** (as Ruling 26 restates it: the second job is within 20% of the processor's own warm time): **measured-pass in steady state, host level** (Ruling 31).
    - **Cast's ranker:** 0.466 s against a 0.497 s limit (1.13×).
    - **Qwen:** 20.860 s against 24.821 s (1.01×).
    - **Voice:** within noise of the limit. Jobs with settled links took 0.320–0.348 s against 0.343 s (warm in process: 0.286 s).
    - **Recorded, not hidden:** the second Voice job on a new worker takes about 0.5 s more, once per worker (0.801 s), because the worker's links are made during its first job.
 6. **Apart: measured-pass, host level.** Companion's tests: 68 passed on 0.2.3 (A8) and 71 on 0.2.4 (A9), including A4's `two_clients_same_ids_are_apart` and the scoped deletion tests. There is no app-level test.
-7. **Unreachable** (app level; each stop a SIGINT, each restart exactly as D1 does, listening again after 6–7 s):
-   - **During an import (1.6.15): measured-pass** for waiting and no duplicate job: "Waiting for 10.0.2.2" within 2.1 s, a resume 34–38 s after the restart (the retry backoff), 25 jobs each once.
-   - **During preparation (1.6.17), three stops:**
-     - **No job running, Voice phase: pass.** "Waiting for 10.0.2.2" within 2 s in the reader and on the book page; resumed 32–36 s after the restart; no new job.
-     - **No job running, chapter step: pass for resume, fail for the note (F7).** The step waited and resumed 35–40 s after the restart; the chapter ran once.
-     - **A job running: fail (F8).** The step waited (no "end of stream" failure, so F5 holds), then failed 66 s after the restart on the `worker_lost` job.
-     - **No duplicate jobs:** each book's 58 executions have distinct requests; every chapter's Cast ran once.
-   - **Not observed (F6, no audio exists):** prepared audio playing while the server is away, and exactly one take per passage.
+7. **Unreachable** (app level, 1.6.18 unless said otherwise; each stop a SIGINT, each restart exactly as D1 does, listening again after 6 s):
+   - **During an import (1.6.15, run 2): measured-pass.** "Waiting for 10.0.2.2" within 2.1 s; a resume 34–38 s after the restart; 25 jobs, each once.
+   - **During Voice preparation: measured-pass.**
+     - **A job in flight:** the server was stopped while `voice.synthesize` ran.
+       - "Waiting for 10.0.2.2" showed within 1.6 s in the reader and on the book page.
+       - **Ready audio kept playing** through the outage.
+       - After the restart the same execution was retried as **attempt 2** and completed 32–37 s later.
+     - **No job running:** waiting within 2 s, playback went on, and preparation resumed within 9 s of the restart.
+     - **Exactly one take per passage:** 202 passages with takes, 0 with more than one. All 202 takes are server outputs; 203 `voice.synthesize` (one of them the attempt 2); no `render_request` sent twice.
+   - **During the chapter step: measured-pass.**
+     - **A job in flight:** the server was stopped while a chapter's `cast.attribute` ran. The reader, book page and library said "Waiting for 10.0.2.2". After the restart, attempt 2 of the same execution completed within 24 s.
+     - **No job running:** waiting within 2 s; resumed within 8 s of the restart, the chapter's Cast run once.
    - **On the phone:** that half of check 7 needs the owner's phone.
 
 **Also measured at app level:**
 
-- **Pairing:** through Settings → Companion server over the pinned certificate (`e565c6db…`), with an invite, in under 4 s. Done in all three runs.
+- **Pairing:** through Settings → Companion server over the pinned certificate (`e565c6db…`), with an invite, in under 4 s. Done in runs 1–3; run 4 kept run 3's pairing.
 - **The offer:** "Run character and voice models on 10.0.2.2" appears in the panel and in "Add a story". The server's capabilities match the app's catalog for `en-speaker-ranker-v1` and `supertonic3-v1`.
 - **The licence gate:** Supertonic's sheet and the acceptance saved per pairing. Since 1.6.15 the full licence is reflowed, the sheet's list fades at the bottom, and "Read the full licence" is an underlined link.
 - **The book page** says "Voices come from 10.0.2.2" for a routed book.
-- **Deletion:** "Delete for good" removed the book from the phone at once (a tombstone remains; its bytes wait for the sweep's 15-minute grace) and the server's copy in under 0.35 s: its book row, 58 executions, 93 grants and 183 events. Re-importing the same file afterwards ran every stage again with no stale state.
+- **Voice:**
+  - The first remote take was ready within 3.8 s of starting chapter 1.
+  - "Play" gave audio within 3 s: a 44.1 kHz mono speech track.
+  - The reader followed the voice through the first passages.
+- **Deletion (1.6.17):** "Delete for good" removed the book from the phone at once (a tombstone remains; its bytes wait for the sweep's 15-minute grace). The server's copy went in under 0.35 s: its book row, 58 executions, 93 grants and 183 events. Re-importing the same file afterwards ran every stage again with no stale state.
 - **The owed deletion of a routed import** was settled when the book was saved: no pending deletion was left.
-- **The live tests (1.6.17):**
-  - `realOwnBookRunsOnceUploadsOnceAndIsDeleted`: **pass.** Own book created, `cast.reconcile` at the server's listed adapter version, the input uploaded once over three calls, the book deleted.
-  - `realPinnedOffloadPersistsReceiptAndResumesExactExecution`: **fail** at its receipt read (F2c). Before it: pairing; the encrypted connection file holds neither the endpoint nor the token in clear; protocol 1.0.0; a wrong pin refused with an SSL error; a book created; its first remote `cast.reconcile` completed. Its book was deleted.
-  - Both tests end with `disconnect()`, which also removes the app's own pairing.
-- **Not captured:** the reading view with remote audio playing (F6).
+- **The live tests (1.6.18): both pass.**
+  - `realOwnBookRunsOnceUploadsOnceAndIsDeleted`: own book created, `cast.reconcile` at the server's listed adapter version, the input uploaded once over three calls, the book deleted.
+  - `realPinnedOffloadPersistsReceiptAndResumesExactExecution`:
+    - pairing;
+    - the encrypted connection file holds neither the endpoint nor the token in clear;
+    - protocol 1.0.0;
+    - a wrong pin refused with an SSL error;
+    - the receipt persisted, and a new client resumes the exact execution.
+  - Both tests end with `disconnect()`, which also removes the app's own pairing; the runs put it back from a copy.
+- **Minor UI notes:**
+  - the waiting pill covers the reader's last visible line;
+  - the book page shows the waiting text twice (inline and as a notice);
+  - "On this device" sits next to "Voices come from 10.0.2.2" while the server keeps a copy of the text.
