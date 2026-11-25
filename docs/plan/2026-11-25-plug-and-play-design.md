@@ -115,6 +115,12 @@ The work fails, even if it runs, if any of these happens:
 
 Remote engine part 1, which this work builds on, was merged into `develop` and `main` of its four repositories on 2026-11-25 (owner). Step 1 is done: `whisperbook-contracts` `feature/plug-and-play` `2d3dcc5` adds the pack options and the telemetry record schema (`docs/pack-options.md`, `docs/telemetry.md`).
 
+Step 2 is done on `whisperbook-companion` `feature/plug-and-play` (**measured**: 77 unit and 25 library-worker tests, clippy, format and the HTTPS smoke test pass; not yet run against a phone or a real collector):
+
+- `986b9d5` (0.3.0), section 5: `DELETE /v1/executions/ID` for a collected job; finished jobs expire after 24 h; uploads no job uses yet are kept 10 min; a released input is refused as 403 `forbidden`, which the app already treats as lost and uploads again.
+- `0731190` (0.3.1), section 3: every worker of a library module loads one file, so a pool can only mix versions when that file is replaced while the server runs. A module whose files changed since startup now refuses its jobs until the server restarts.
+- `96fc6e0` (0.4.0), section 7: content-free logs and metrics as OTLP/HTTP JSON. **Changed from Q16:** the exporter is Companion's own, about 300 lines over `hyper`, not Rust's `tracing` plus the OpenTelemetry SDK. The SDK would add a large dependency tree for four logs and four gauges; the wire format is the same. Not yet tried against a real `grafana/otel-lgtm`.
+
 ## Left to the builder
 
 - Whether the phone sends telemetry to the collector directly or through Companion.
