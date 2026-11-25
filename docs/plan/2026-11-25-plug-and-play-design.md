@@ -95,7 +95,7 @@ The work fails, even if it runs, if any of these happens:
 
 ## What exists today
 
-**Measured** (read 2026-11-25 on `whisperbook-android` `feature/remote-stages` 1.6.26 and `whisperbook-companion` `feature/remote-stages` 0.2.5):
+**Measured** (read 2026-11-25 on `whisperbook-android` `feature/remote-stages` 1.6.26 and `whisperbook-companion` `feature/remote-stages` 0.2.5; checked again the same day after remote engine part 1 was merged, on Android `develop` `c0c847f` and Companion `main` `49609f9`, with the same result):
 
 - **Per-stage routing pinned at import exists.** `NativeComposition.invoke` routes each call through `StageRouting` to local or remote `Stages`; the route is written once at import (rulings, task C1).
 - **An unreachable server falls back to the phone today.** `StageRouting.where` returns `LOCAL` when the server is unreachable and the phone can run the pinned profile, and `WAIT` otherwise (`StageRouting.kt`). A passage the server began is prepared again on the phone (F-P1's fix). Q7 replaces that fallback with a pause and an explicit restart.
@@ -113,7 +113,7 @@ The work fails, even if it runs, if any of these happens:
 4. Processors: `describe()` answers that carry what the schema needs, where they do not already.
 5. An observability compose file (the one `grafana/otel-lgtm` container) beside the Companion server, outside any repository that holds tokens.
 
-The remote engine part 1 branches are still unmerged (owner, 2026-11-24). This work builds on them; whether they merge first is the owner's call.
+Remote engine part 1, which this work builds on, was merged into `develop` and `main` of its four repositories on 2026-11-25 (owner). Step 1 is done: `whisperbook-contracts` `feature/plug-and-play` `2d3dcc5` adds the pack options and the telemetry record schema (`docs/pack-options.md`, `docs/telemetry.md`).
 
 ## Left to the builder
 
@@ -123,6 +123,5 @@ The remote engine part 1 branches are still unmerged (owner, 2026-11-24). This w
 
 ## Still open for the owner
 
-- Merge order between remote engine part 1 and this work.
 - The licence screen a phone that is not the owner's must accept before pairing (ADR 0020), which also covers telemetry consent if both appear at pairing.
 - How other phones reach the server (open since ADR 0020).
