@@ -120,6 +120,18 @@ Step 2 is done on `whisperbook-companion` `feature/plug-and-play` (**measured**:
 - `986b9d5` (0.3.0), section 5: `DELETE /v1/executions/ID` for a collected job; finished jobs expire after 24 h; uploads no job uses yet are kept 10 min; a released input is refused as 403 `forbidden`, which the app already treats as lost and uploads again.
 - `0731190` (0.3.1), section 3: every worker of a library module loads one file, so a pool can only mix versions when that file is replaced while the server runs. A module whose files changed since startup now refuses its jobs until the server restarts.
 - `96fc6e0` (0.4.0), section 7: content-free logs and metrics as OTLP/HTTP JSON. **Changed from Q16:** the exporter is Companion's own, about 300 lines over `hyper`, not Rust's `tracing` plus the OpenTelemetry SDK. The SDK would add a large dependency tree for four logs and four gauges; the wire format is the same. Not yet tried against a real `grafana/otel-lgtm`.
+- `6c9159c` (0.5.0), section 7, left to the builder and decided here: the phone sends **through Companion**, since Android blocks plain HTTP to a collector. `POST /v1/telemetry` parses each record strictly against the contract and forwards it.
+
+**Decided (owner, 2026-11-25, "Rebuild and replay"):** a restart rebuilds the book from its own source under the same id and replays the listener's decisions. The alternative, keeping the audio when only the host changes, was rejected: the Conductor cannot drop a book's takes, and the server's Voice 1.1.5 and the phone's 1.1.0 normalise text differently (check 3).
+
+Step 3 is done on `whisperbook-android` `feature/plug-and-play`, pushed (**measured** on `emulator-5580`; nothing yet on the owner's phone):
+
+- `da08aa8` (1.6.30): formatting only.
+- `eec78a6` (1.6.31), section 5: a collected job is released on the server; a job the server forgot is submitted again. Checked live against a throwaway Companion 0.4.0.
+- `e74f226` (1.6.32), section 2: the three silent fallbacks to the phone are gone (server away, pairing refused, another server paired).
+- `ee16be2` (1.6.33), section 2: restart. A routed story offers "Prepare it on this phone instead"; decisions go to `restarts/<id>.json` first; corrections, chapter selection and the narrator's voice are replayed at once, people's voices and the position after planning. `StoryRestartAcceptanceTest` passes local to local. **Not covered:** people's voices other than the narrator's, windowed books, a restart off a real server, and moving a local story to a server (no screen for it yet).
+- `e64a33a` (1.6.34), section 7: phone telemetry, off by default, sent through the paired server. Checked live to a stand-in collector.
+- **Not done:** settings screens drawn from `describe()` (section 4) wait for Cast and Voice to advertise packs. No new screen (the restart link and dialog, the telemetry switch) has been looked at on a device screen.
 
 ## Left to the builder
 
