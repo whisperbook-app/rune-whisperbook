@@ -2,6 +2,8 @@
 
 Written 2026-11-25. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
 
+Approved by the owner on 2026-11-25.
+
 ## Why
 
 **Decided (owner):** a Benchmark feature in the Android app proposes the best settings for the phone it runs on, and gives the listener a button to ask for an NPU model for their phone. The owner receives that request.
@@ -87,7 +89,10 @@ Benchmark
 
 **Decided (owner):** an email draft. **Proposed** details:
 
-- The section shows when `!npuDevice(SOC_MODEL)`, for any SoC maker. The body names the maker, so the owner can see demand for non-Qualcomm phones too, even though those would need a different runtime.
+- The section shows when `!npuDevice(SOC_MODEL)`, for any SoC maker. **Decided (owner):** its wording depends on the maker.
+  - Qualcomm (`SOC_MANUFACTURER == "QTI"`) not in `NPU_SOCS`: "Request an NPU model". The owner would build context binaries for its HTP.
+  - Any other maker: "Request a faster model for this phone". The body says the phone has neither NPU nor GPU support today. The likely route is a cross-vendor GPU pack on LiteRT (`.tflite`) or MNN (`.mnn`), each needing its own converted file; neither reads ONNX directly. This is unmeasured; a separate spike in whisperbook-speaker-model checks it.
+- The body also carries the GPU renderer name when the screen can read it cheaply (e.g. from a `GLES20.glGetString(GL_RENDERER)` on an offscreen context), so the owner knows Mali vs Xclipse vs Adreno. **Proposed;** the builder may drop it if it costs more than a few lines.
 - The button builds an `Intent.ACTION_SENDTO` with `mailto:`, the owner's address, and subject `NPU model request: <SOC_MODEL> (<SOC_MANUFACTURER>)`. The body is plain text:
   - `Build.MANUFACTURER`, `Build.MODEL`, `SOC_MANUFACTURER`, `SOC_MODEL`, `Build.VERSION.SDK_INT`, `Build.SUPPORTED_ABIS`
   - app version name and code
