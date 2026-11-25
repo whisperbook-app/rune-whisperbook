@@ -4,6 +4,8 @@ Written 2026-11-25. Paths are relative to `/Users/chakib/Documents/code/ai/`. Ea
 
 Approved by the owner on 2026-11-25.
 
+**Built** 2026-11-25 on whisperbook-android `feature/benchmark` (1.7.0–1.7.4, `f2b7551`..`7f8e4fd`, from develop 1.6.36), checked on emulator-5580 (CPU pack only); see that branch's `VERIFICATION.md`. Not merged. GPU and NPU runs on a phone are not done.
+
 ## Why
 
 **Decided (owner):** a Benchmark feature in the Android app proposes the best settings for the phone it runs on, and gives the listener a button to ask for an NPU model for their phone. The owner receives that request.
