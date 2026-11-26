@@ -116,3 +116,16 @@ Benchmark
 - Sample size and which chapters.
 - Whether isolation uses deletion or a separate store (section 2).
 - Exact copy, checked against `strings.xml`'s existing tone.
+
+## Left after the build (2026-11-26)
+
+Merged into whisperbook-android `develop` at 1.7.8 (`8e266b1`). Still open:
+
+- `npu.request.email` is unset in `local.properties`; release builds refuse to build without it.
+- The email draft has not been seen in a signed-in mail app.
+- Minor: a failed pack's row shows "Failed" without its reason (the record holds it, e.g. "Stopped unexpectedly").
+- Minor: the busy message says "preparation" for an import too.
+- Minor: a sample left by a crash is found by its name, not by its import attempt.
+- Minor: the CPU pack always runs first, on cold caches, which flatters the packs after it.
+- Minor: "Run benchmark" is offered with no pack installed, and "About a minute" understates older phones (about three minutes on a OnePlus 6T).
+- Measured: on the OnePlus 6T (SDM845, Adreno 630) the GPU pack is about 5.8 times slower than the CPU, warm.
