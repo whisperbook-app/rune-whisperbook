@@ -2,7 +2,7 @@
 
 Written 2026-11-27. Extends [the benchmark design](2026-11-25-benchmark-design.md), which stays in force. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**.
 
-**Not approved yet.**
+Approved by the owner on 2026-11-27 ("Approved"), with the proposals as written: the voice thresholds 0.5 and 1.0, and the GPU probe shipped as a DLC in the APK.
 
 ## Why
 
