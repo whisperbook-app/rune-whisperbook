@@ -168,7 +168,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**; full suite and lint.
 - [ ] **Step 5: Commit** `feat: quick estimate runner: probes in the worker, system voice timed, nothing changed; 1.8.2`, push.
 
-### Task 6: The screen and the request (1.8.3)
+### Task 6: The screen and the request (1.8.3) — done 2026-11-28, `feature/quick-estimate` `0bb0a55`
+
+**As built:** as planned, plus `EstimateSession` (the process-wide run, as `BenchmarkSession`; the two refuse each other) and a "while estimating" line instead of a cancel button, since a run takes seconds. An NPU with no model reads "No model for this phone yet" even when not installed. Previews: `benchmark-estimate`, `benchmark-estimate-gpu-loses`, `benchmark-mixed`, `benchmark-estimating`. Looked at on the emulator in light and night, and one real run through Settings. 455 JVM tests; device tests as before.
 
 **Files:**
 - Modify: `ui/BenchmarkScreen.kt`, `BenchmarkSession.kt`, `NpuRequest.kt`, `res/values/strings.xml`, `debug/…/PreviewActivity.kt` (previews `benchmark-estimate`, `benchmark-estimate-gpu-loses`, `benchmark-mixed`)
