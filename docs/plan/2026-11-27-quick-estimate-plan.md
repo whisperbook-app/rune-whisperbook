@@ -69,7 +69,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**; run the converter; record the DLC size. **Stop and tell the owner if it exceeds 12 MB** (the approved design said about 10 MB).
 - [ ] **Step 5: On the Mac**, time the CPU probe with `onnxruntime` at 4 threads, 20 runs after 3 warm-ups, next to the full CPU ranker on the same 1,024-token input; write both into the journal entry. Commit `probe: one-layer CPU and GPU probes for the app's quick estimate`, push.
 
-### Task 2: `wb_cast_probe` (`whisperbook-cast` 1.7.0)
+### Task 2: `wb_cast_probe` (`whisperbook-cast` 1.7.0) — done 2026-11-28, `feature/probe` `3f684d4`
+
+**As built (differs from the plan below):** the request carries no `bucket`, `hidden` or `vocab`, since both probes are pinned by hash and those are fixed by the pin; a missing graph is `artifact_io` (Cast's I/O code), a wrong one `integrity_failure`; unknown fields are refused; the FFI tests live in `src/probe.rs`, as `wb_cast_warm`'s do in `src`; the two timing tests are `#[ignore = "needs ORT_DYLIB_PATH"]`, the repository's convention for external assets; the release is recorded in Cast's README, which has no journal on `develop`. `examples/probe.rs` ends with `_exit`: ONNX Runtime's static teardown aborts on Android, as `ranker_replay` already notes. Measured, median of 10 runs: 17.8 ms on the Mac, 36.6–37.6 ms on `emulator-5580`. The Android library (`gpu,htp`) builds and exports `wb_cast_probe`; the GPU probe has not run on an Adreno.
 
 **Files:**
 - Create: `src/probe.rs`
