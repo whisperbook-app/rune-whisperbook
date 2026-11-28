@@ -184,9 +184,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**; look at the three previews on `emulator-5580`, light and night, and a real run there (screenshots in `VERIFICATION.md`).
 - [ ] **Step 5: Commit** `feat: Benchmark screen: quick estimate, voice rows, suggestions; 1.8.3`, push.
 
-### Task 7: Voice in the full benchmark (1.8.4) — done 2026-11-28, `feature/quick-estimate` `d354ba1`, except the neural voices on a device
+### Task 7: Voice in the full benchmark (1.8.4) — done 2026-11-28, `feature/quick-estimate` `d354ba1`
 
-**As built:** as planned; the tally is `synthesis_ms` and `audio_ms` in `preparation.json`; the JSON tests are device tests (`BenchmarkVoiceAcceptanceTest`). On the emulator the phone's own voice made 51.7 s of audio in 0.72 s. **Open:** the neural voice case needs the voice packs on the emulator. The English files are on this Mac (old whisper-book project, hashes match); the French ones would be a download. Both need the owner's go-ahead.
+**As built:** as planned; the tally is `synthesis_ms` and `audio_ms` in `preparation.json`; the JSON tests are device tests (`BenchmarkVoiceAcceptanceTest`). On the emulator the phone's own voice made 51.7 s of audio in 0.72 s. **English neural voice, checked (1.8.5, owner's "Yes, use them"):** the old project's files installed on `emulator-5580`; Supertonic 3 made 62.9 s of audio in 8.04 s (0.128). **Open:** the French voices (a 134 MB download, not asked for yet).
 
 **Files:**
 - Modify: `BenchmarkRunner.kt` — after the ranker packs, for each installed voice pack among `voice`, `voice-fr`: import `assets/benchmark/voice-sample-<lang>.txt` with that pack selected and Cast set to rules (as `NeuralIntegrationTest` does), run `PreparationService` to `ready` (timeout 5 min), read the synthesis time and the takes' audio seconds, delete the book with `LibraryDeletion.delete`. The system voice is always run the same way with both packs off. The marker records each voice sample's book id as it appears, as part 1 does for ranker samples.
@@ -201,7 +201,7 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS** (the neural voice cases need the voice packs on the emulator; ask the owner before importing them, per the standing rule on packs).
 - [ ] **Step 5: Commit** `feat: the full benchmark times voice generation with each installed voice and the system voice; 1.8.4`, push.
 
-### Task 8: Calibration on the owner's phones (1.8.5) — owner's go-ahead required
+### Task 8: Calibration on the owner's phones (1.8.6; 1.8.5 went to Task 7's record) — owner's go-ahead required
 
 **Needs:** the A024 and the 6T, unlocked, charging, no story preparing; on each, the CPU ranker pack, the GPU pack where it fits, and both voice packs installed (the 6T has the CPU pack; the GPU pack goes in by `ModelPacks.import` as on 2026-11-26; the voice packs need the owner's approval to download or import).
 
