@@ -88,7 +88,7 @@ The spans of a block tile it, with no text between them (2,584 adjacent pairs ou
 
 **Proposed:**
 
-- A passage's utterance id is `key({chapter, spans: [span ids in order], block, range})`, for one span or several.
+- A passage of one span keeps today's utterance id, `key({chapter, span, block, range})`. A merged passage's id is `key({chapter, spans: [span ids in order], block, range})`. (Amended while planning: the ids of unmerged lines, and the Conductor's test fixtures that use them, stay as they are.)
 - `pause_after_ms` stays 250 at the end of a passage. There is none inside it: the take carries Supertonic's own pauses between sentences. Where a span is cut at a language change, its parts keep today's rule (no pause inside the span, 250 at its end).
 - The Script's shape does not change: an utterance still has one block, one range and one text. The schema needs no change.
 
