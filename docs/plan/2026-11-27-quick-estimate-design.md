@@ -142,6 +142,28 @@ The recommendation is the same rule as the estimate's, on measured numbers.
 
 Both phones are the calibration phones, so passing on them shows only that the method is consistent, not that it predicts a third phone. **Unknown:** its error on an unseen phone. The range shown on screen comes from the spread between the two reference phones and is wide on purpose. A third phone, or the emulator as a deliberately odd case, would test it. The full benchmark stays the source of truth.
 
+### Built: calibrated on the A024 only (2026-11-28, Android 1.8.6)
+
+**Decided:** the owner chose the A024 alone ("use only the a024"); the 6T was not used. So each path has one ratio, and the range on screen is that ratio ±15 %, not the spread between two phones.
+
+**Measured** (three rounds on 1.8.5, app stopped and phone idle 10 min before each, on battery; record in `whisperbook-android` `VERIFICATION.md` 1.8.6):
+
+| Path | Probe (median ms) | Full benchmark | Ratio |
+| --- | --- | --- | --- |
+| CPU ranker | 122.8 | 8.85 s | 0.072095 |
+| GPU ranker | 16.4 | 9.14–9.65 s | 0.55681 |
+| NPU ranker | none | 4.3–5.6 s | measured 4.3 s |
+| Supertonic 3 (English voice) | 122.8 (CPU probe) | real-time factor 0.303 | 0.002472 |
+
+Acceptance as written passes on the A024: the worst error is 6.7 % with each round estimated from the other two rounds' ratio (NPU: −23 % against its slowest round, 5.6 s), and the estimate alone suggests the same ranker pack (NPU) and voice (neural) as the measurements. Being checked on the phone that calibrated it, this is run-to-run variation, not prediction.
+
+## Left after the build
+
+1. **A second phone.** Nothing yet shows how the A024's ratios carry to another SoC; the GPU estimate rests most on its ratio (the GPU probe is 7.5 times faster than the CPU probe on the A024 while the full GPU run is slower). The 6T, when the owner wants, is the planned check.
+2. **The French voices:** no ratio until the pack (134 MB download) is on a calibration phone; the row reads "Not calibrated yet".
+3. **The quick estimate's system voice** uses English and French sentences, the full benchmark's English only; on the A024 both are far below 0.5 (0.014–0.060 against 0.038–0.040), so the advice agrees, but the figures are not the same measurement.
+4. **Merging:** the probe branches (`whisperbook-speaker-model`, `whisperbook-cast` 1.7.0) and Android `feature/quick-estimate` 1.8.0–1.8.6 wait for the owner. The A024's 1.7.9 came from the unmerged `feature/gpu-pack-download`; its GPU catalog entry differs from `main`'s, which is why the GPU pack had to be imported again for 1.8.x.
+
 ## Work, by repository
 
 | Repository | What | Version |

@@ -201,7 +201,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS** (the neural voice cases need the voice packs on the emulator; ask the owner before importing them, per the standing rule on packs).
 - [ ] **Step 5: Commit** `feat: the full benchmark times voice generation with each installed voice and the system voice; 1.8.4`, push.
 
-### Task 8: Calibration on the owner's phones (1.8.6; 1.8.5 went to Task 7's record) — owner's go-ahead required
+### Task 8: Calibration on the owner's phones (1.8.6; 1.8.5 went to Task 7's record) — done 2026-11-28 on the A024 only, `feature/quick-estimate` `2f30fac`
+
+**As built (differs from the plan below):** the owner chose the A024 alone ("use only the a024"), so one ratio per path and no check on a second phone. "Cold" was the app force-stopped and the phone idle 10 minutes, not a reboot, which would turn wireless debugging off; the phone ran on battery. The table is version 2, not 1, so an estimate saved with the placeholder reads as stale. `npu_measured` became 4.3 s, the median of these rounds. No `voice-fr` ratio (pack not on the phone). The GPU pack had to be imported again, its marker having been written by the unmerged `feature/gpu-pack-download` build. Ratios: CPU 0.072095, GPU 0.55681, Supertonic 3 0.002472. Acceptance passes on the A024: worst error 6.7 % leaving one round out (NPU −23 % against its slowest round), same suggestions from estimate and measurement. 455 JVM tests; `EstimateJsonTest` 3 of 3 and `QuickEstimateAcceptanceTest` 7 of 7 on the emulator. Record: Android `VERIFICATION.md` 1.8.6; the design's "Built" and "Left after the build".
 
 **Needs:** the A024 and the 6T, unlocked, charging, no story preparing; on each, the CPU ranker pack, the GPU pack where it fits, and both voice packs installed (the 6T has the CPU pack; the GPU pack goes in by `ModelPacks.import` as on 2026-11-26; the voice packs need the owner's approval to download or import).
 
