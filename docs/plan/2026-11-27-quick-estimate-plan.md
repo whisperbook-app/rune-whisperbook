@@ -118,7 +118,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**, and the full JVM suite and lint.
 - [ ] **Step 5: Commit** `feat: run Cast's one-layer probe in the import worker; 1.8.0`, push.
 
-### Task 4: Estimate rules and the calibration table (1.8.1)
+### Task 4: Estimate rules and the calibration table (1.8.1) — done 2026-11-28, `feature/quick-estimate` `def4055`
+
+**As built (differs from the plan below):** `suggestRanker(rows, downloads)` takes the download sizes; `merge(estimates, full, voices)` takes measured voices as `Measured` rows, since `VoiceResult` comes in Task 7; `stale` takes the saved `EstimateResult`; `Source` gains `NotOnThisPhone`; the JSON tests (`calibration_parses`, `estimate_round_trips`, and the bundled placeholder) are the device test `EstimateJsonTest`, since the JVM tests have no `org.json` and adding it is a download. **The CPU probe runs at Cast's 4 threads for voices too:** the voice ratio carries the thread difference, as long as it holds across phones; Task 8 shows whether it does, and if not, Cast's probe gains a thread count. JVM 440 tests, 0 failures; `EstimateJsonTest` 3 of 3 on the emulator.
 
 **Files:**
 - Create: `Estimate.kt`, `app/src/main/assets/benchmark/calibration.json`
