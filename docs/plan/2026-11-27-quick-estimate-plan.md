@@ -95,7 +95,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**, then the whole `cargo test`; build the Android library with `gpu,htp`; on `emulator-5580` run the CPU probe through a tiny `examples/probe.rs` pushed with `adb` and record the times in `docs/journal.md`.
 - [ ] **Step 5: Commit** `feat[probe]: wb_cast_probe times a one-layer probe through the ranker's CPU session or GPU bridge (1.7.0)`, push.
 
-### Task 3: The JNI entry and the worker (`whisperbook-android` 1.8.0)
+### Task 3: The JNI entry and the worker (`whisperbook-android` 1.8.0) — done 2026-11-28, `feature/quick-estimate` `46c1b94`
+
+**As built (differs from the plan below):** a separate `ProbeService` declared in the `:import` process, not a probe mode in `ImportService`, so the import's own code and records are untouched; `probeOnWorker` sits in `ImportService.kt` to share `importRequests`, so imports and probes never share the process. The marker is `files/benchmark/estimate-running.json`, apart from part 1's `running.json` (Task 5 reads it). The probe files are not in git (the repository ignores `*.onnx` and native libraries): `assets/benchmark/probe.json` pins them and `scripts/install-probes.sh` copies them in. No stub-library test for a Cast without the symbol; the JNI fallback is the same shape as `warm`'s. On the emulator: 5 of 5, the CPU probe 37.8 ms, and the GPU probe refused by QNN without a crash. The APK is 67.7 MB (57.3 MB at 1.7.9): the DLC.
 
 **Files:**
 - Modify: `app/src/main/cpp/bridge.cpp` — `Java_com_whisperbook_modular_NativeBridge_probe(env, obj, jstring request)`: `dlsym("wb_cast_probe")`; absent → `{"ok":false,"error":{"code":"unsupported",…}}`, as `warm` does
