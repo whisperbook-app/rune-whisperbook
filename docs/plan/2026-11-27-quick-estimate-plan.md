@@ -42,7 +42,7 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 
 ## Refinements of the design, made here
 
-- **The probe is the real export, cut.** It is `compress/htp_encoder.py`'s static encoder truncated to its first layer (a global-attention layer: Ettin attends globally every third layer from layer 0), with the embedding table cut to 1,024 rows. Same operators and shapes as the pack, so no hand-written graph. Input and output match the GPU bridge (`input_ids` int32 and `key_bias` f32 of 1,024; `hidden` 1,024 × 768), so `Bridge::execute` runs it unchanged.
+- **The probe is the real export, cut.** It is `compress/htp_encoder.py`'s static encoder truncated to its first layer (a global-attention layer: Ettin attends globally every third layer from layer 0), with the embedding table cut to 256 rows (changed in Task 1 from 1,024: a lookup costs the same and the DLC is 1.2 MB smaller). The GPU probe also drops the final norm and its graph is named `encoder_T1024`, as the GPU pack's graphs are; the CPU probe keeps the norm, as the CPU pack does. Same operators and shapes as the pack, so no hand-written graph. Input and output match the GPU bridge (`input_ids` int32 and `key_bias` f32 of 1,024; `hidden` 1,024 × 768), so `Bridge::execute` runs it unchanged.
 - **The CPU probe's weights are graph inputs.** The Python export moves every initializer to an input; Cast fills them from a fixed-seed generator. The file stays a few KB. ONNX Runtime cannot pre-pack weights that are inputs, so the probe is slower per layer than the pack: the calibration ratio absorbs that, since it is the same on every phone.
 - **Range:** with ratios r₁ (A024) and r₂ (6T) for a path, the estimate is probe × mean(r), and the range is probe × [0.85 × min(r), 1.15 × max(r)]. Recomputed when a phone is added to the table.
 - **Voice estimates use the CPU probe at the voice engine's thread count**, read from Voice's sherpa-onnx configuration (the builder looks it up in `whisperbook-voice`), since Cast uses 4.
@@ -50,15 +50,15 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 
 ---
 
-### Task 1: The probes (`whisperbook-speaker-model`)
+### Task 1: The probes (`whisperbook-speaker-model`) — done 2026-11-28, `feature/probe` `0a8fcbc`, `cd04e79`
 
 **Files:**
 - Create: `compress/probe.py` — `export_cpu_probe(out: Path, layers: int = 1, vocab: int = 1024, bucket: int = 1024)` and `export_gpu_probe_onnx(out: Path, …)` (same graph, weights kept, for the converter)
-- Create: `bench/gpu/convert_probe.sh` — `qairt-converter` on the probe ONNX, fp16 weights (`--float_bitwidth 16` or the 2.52 equivalent; the builder checks the 2.52 flag name in the SDK's help), writes `work/gpu/dlc/probe_T1024.dlc` and its `.graph` name
+- Create: `bench/gpu/convert_probe.sh` — `qairt-converter` on the probe ONNX, fp16 weights (`--float_bitwidth 16` or the 2.52 equivalent; the builder checks the 2.52 flag name in the SDK's help), writes `work/gpu/probe/encoder_T1024.dlc` and checks its graph name
 - Create: `tests/test_probe.py`
 - Modify: `docs/journal.md` (one entry: sizes, Mac timings, verdict)
 
-**Produces:** `work/probe/probe-cpu.onnx` (weightless), `work/gpu/dlc/probe_T1024.dlc`, `work/probe/probe.json`: `{ "version": 1, "layers": 1, "bucket": 1024, "hidden": 768, "vocab": 1024, "seed": 20261127, "cpu_sha256": …, "gpu_sha256": …, "gpu_graph": … }`.
+**Produces:** `work/probe/probe-cpu.onnx` (weightless), `work/gpu/probe/encoder_T1024.dlc`, `work/probe/probe.json`: `{ "version": 1, "layers": 1, "bucket": 1024, "hidden": 768, "vocab": 256, "seed": 20261127, "cpu_sha256": …, "gpu_sha256": …, "gpu_graph": … }`.
 
 - [ ] **Step 1: Write the failing tests:**
   - `cpu_probe_has_no_weights`: every initializer is a graph input; the file is under 200 KB.
@@ -78,7 +78,7 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 
 **Interfaces:**
 - `#[no_mangle] pub unsafe extern "C" fn wb_cast_probe(request_json: *const c_char) -> *mut c_char`, released with `wb_cast_free`.
-- Request: `{"path":"cpu"|"gpu","graph":"<abs path>","bucket":1024,"hidden":768,"vocab":1024,"seed":20261127,"warmups":2,"runs":5, "gpu":{"qnn_gpu":"<abs>","qnn_system":"<abs>","kernel_dir":"<abs>","precision":"fp16"}}` (`gpu` only for `"gpu"`).
+- Request: `{"path":"cpu"|"gpu","graph":"<abs path>","bucket":1024,"hidden":768,"vocab":256,"seed":20261127,"warmups":2,"runs":5, "gpu":{"qnn_gpu":"<abs>","qnn_system":"<abs>","kernel_dir":"<abs>","precision":"fp16"}}` (`gpu` only for `"gpu"`).
 - Answer: `{"ok":true,"path":"cpu","first_ms":…,"median_ms":…,"runs_ms":[…],"load_ms":…}` or `{"ok":false,"error":{"code":…,"message":…}}`. Codes: `invalid_request`, `unsupported` (GPU feature not compiled, library pin mismatch), `model_error`.
 - The CPU path builds its session with `ranker::cpu_session_builder()` (same device policy, optimisation level, `THREADS`), fills each weight input from an in-crate SplitMix64 stream seeded with `seed`, turned normal (σ = 0.02) by Box–Muller (no new dependency: `rand` is not in Cast's lockfile and builds are offline), and fills `input_ids` with ids in `[0, vocab)`.
 - The GPU path opens `ranker_adreno::Bridge` with the same pins the GPU pack checks (QAIRT 2.52's `libQnnGpu.so` and `libQnnSystem.so`), `load`s the DLC at fp16 (`load_ms` is the kernel build), and `execute`s. No pack files are needed.
