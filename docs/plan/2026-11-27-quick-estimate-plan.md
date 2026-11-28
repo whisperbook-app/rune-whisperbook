@@ -144,7 +144,9 @@ Main checkouts are never written. Nothing is merged without the owner's go-ahead
 - [ ] **Step 4: Run, expect PASS**, full JVM suite and lint.
 - [ ] **Step 5: Commit** `feat: quick estimate rules: probe times to estimates, ranges and suggestions; 1.8.1`, push.
 
-### Task 5: The quick estimate runner (1.8.2)
+### Task 5: The quick estimate runner (1.8.2) — done 2026-11-28, `feature/quick-estimate` `1a53d00`
+
+**As built (differs from the plan below):** no speech seam (the device tests use the phone's engine), and the probe call is the one seam, so a test can crash the worker; the system voice is one row over the languages the engine speaks offline, a first take per language uncounted, its seconds in the note; `EstimateResult` keeps each probe's median ms (`probe_ms`), which Task 8's calibration and Task 6's request need while the table is a placeholder; `QuickEstimate.recover` is separate from `BenchmarkRunner.recover` and only clears files, since nothing in the library changed. On the emulator: CPU probe 37.1 ms; system voice 0.30 s for 41.9 s of audio (real-time factor 0.008).
 
 **Files:**
 - Create: `QuickEstimate.kt` — `internal class QuickEstimate(host: NativeComposition, packs: ModelPacks, tts: suspend (String, File) -> Unit = …)` with `suspend fun run(onProgress: (String) -> Unit): EstimateResult` and `fun last(): EstimateResult?` (`files/benchmark/estimate.json`, with app version, calibration version, time)
