@@ -42,3 +42,15 @@ Task 7: complete (whisperbook-android 2a914f2..6a82f37 1.8.9; device: 19/20 pass
 - Final: minor (deferred): Voice 1.3.0 PRIOR_VERSIONS keeps 1.1.0-1.1.2, not 1.1.3-1.1.5; no book pinned those (the app pinned 1.1.0), and old data is erased.
 - Final: minor (deferred): test gaps — a punctuation-only piece between two different speakers; a contract vector near the 400-byte cap with multi-byte text; a max_script_bytes window split under passages; an app JVM test pinning the v2 key to the contract vector's.
 - Final: fixed restart never checked over passages (Important 3) — StoryRestartAcceptanceTest now merges two sentences per paragraph and asserts the lines are passages; passed on a throwaway emulator (a first run used a stale test APK after a compile error and was discarded); whisperbook-android 8e08831 1.8.10; AVD deleted.
+
+## Landed (2026-11-29, owner: "Merge locally")
+
+All five are fast-forwards (no merge commits; each base was an ancestor of its branch and had not moved on origin):
+
+- whisperbook-contracts `main` 43976b7 → 8ab1674: validate.py PASS, 3528 checks.
+- whisperbook-conductor `main` a4ee2b5 → 0387441 (1.5.0): cargo test 345 passed, 0 failed, 4 ignored.
+- whisperbook-voice `release/1.1` 4660917 → 8b5f6c0 (1.3.0): cargo test 78 passed, 0 failed, 7 ignored.
+- whisperbook-cast `main` 6e858a8 → 097330f (1.8.0, speech tags): cargo test 151 passed, 0 failed, 4 ignored.
+- whisperbook-android `develop` f58c711 → 8e08831 (1.8.10): 457 unit tests, 0 failures.
+
+The base branches are local only; origin still has the old tips, and every commit is already on origin through its feature branch. Feature branches and worktrees are kept. The `android-develop` worktree now bundles cast 5d0488d1, conductor 896504e1 (built from a348908, which differs from 0387441 by one comment line) and voice f6e31d04; the three it had before are in `wb-worktrees/.frozen-bins/android-develop-before-passages/`. Voice `feature/passages` (1.3.0-superseded) stays unmerged.
