@@ -54,3 +54,5 @@ All five are fast-forwards (no merge commits; each base was an ancestor of its b
 - whisperbook-android `develop` f58c711 → 8e08831 (1.8.10): 457 unit tests, 0 failures.
 
 The five bases were pushed to origin the same day on the owner's word ("Yes, push them"), each a fast-forward from the old tip. Feature branches and worktrees are kept. The `android-develop` worktree now bundles cast 5d0488d1, conductor 896504e1 (built from a348908, which differs from 0387441 by one comment line) and voice f6e31d04; the three it had before are in `wb-worktrees/.frozen-bins/android-develop-before-passages/`. Voice `feature/passages` (1.3.0-superseded) stays unmerged.
+
+Phone (owner: "Yes, install it"): 1.8.10 (versionCode 124, `wb-worktrees/apk/whisperbook-1.8.10-debug.apk`, libraries cast 5d0488d1 / conductor 896504e1 / voice f6e31d04) installed with `install -r` over 1.8.6 on 2026-11-29 10:27; the voice and character packs, `selection.json` and `setup.json` were kept. The one book, *The Chronicles of Amber* (abd12ba7), was still there; the owner was using the phone, so deleting and re-importing it in the app is left to the owner.
