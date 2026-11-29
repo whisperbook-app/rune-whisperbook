@@ -94,9 +94,17 @@ The spans of a block tile it, with no text between them (2,584 adjacent pairs ou
 
 ### The planner replaces the sentence plan
 
-**Proposed:**
+**Amended while building (2026-11-29, awaiting the owner's ratification):**
 
-- `conductor.plan` and `conductor.plan_window` always plan passages. The sentence plan is removed, with no feature to ask for it.
+- Passages are planned under a required feature, `conductor.passages.v1`, on `conductor.plan` and `conductor.plan_window`. The app asks for it on every planning request (`PlanSemantics`), so every book is in passages.
+  - Without the token, the Conductor plans one utterance per span as before.
+  - Why: the contract's script-windows vectors (`whisperbook-contracts` `conformance/script-windows.json`, 10,698 lines, copied into the Conductor's tests) pin that sequence on a six-sentence narrator chapter, which passages collapse to two. 17 Conductor tests read them. Re-authoring that corpus is much larger than a flag.
+  - Cost: a dead sentence path stays in the Conductor, and a host that leaves out the token on `conductor.plan` silently gets sentences.
+- The contract documents the feature (`docs/script-windows.md#passages`). Its oracle learned the rule, and two vectors group the existing chapters (6 -> 2, 8 -> 7). The Rust Conductor and the Python oracle both match them (`whisperbook-contracts` `feature/passages` `8ab1674`).
+
+**Proposed (as approved):**
+
+- ~~`conductor.plan` and `conductor.plan_window` always plan passages. The sentence plan is removed, with no feature to ask for it.~~
 - The plan key's semantics become `whisperbook.conductor.plan_window.v2`, so a cursor or window left from the sentence plan fails loudly instead of binding the new one. Windows still concatenate to exactly `conductor.plan`'s sequence, tested as today.
 - The app's `WindowInputRegistration.kt` and the Conductor's fragment adoption (`authority_windows.rs`) compute the plan key with `v2`.
 - A story restart rebuilds the book with the passage plan, as any import. Its corrections were made on passages, so they replay onto the same passages.
@@ -170,6 +178,7 @@ The spans of a block tile it, with no text between them (2,584 adjacent pairs ou
 
 - Conductor: from `main` (1.4.8), release 1.5.0.
 - Voice: from the newest line. `release/1.1` (1.1.5) and `main` (1.1.0) have diverged; the plan finds which one the app bundles and brings the other's changes in.
+  - **Amended while building (awaiting ratification):** the app bundles 1.1.5 (`4660917`, `feature/gendered-voices-rebased`, the voices by gender). Voice 1.3.0 is that line plus the passage work (`feature/passages-1.1.5` `8b5f6c0`). `main`'s changes, block-language reading and the unmerged 1.2.0 fixes, are not brought in; the app uses none of them, and merging the two diverged lines is its own job. A first build on `main`'s line (`feature/passages`) lacked the gendered voices; it now reports `1.3.0-superseded` and must not be deployed.
 - Android: from `develop` (1.8.7).
 - Cast: `fix/speech-tags` (1.8.0), already pushed.
 
