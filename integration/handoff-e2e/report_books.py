@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print the tables of a run_books.py result set (results/books-<book>-<run>.json).  Read-only.
 
-  PYTHONDONTWRITEBYTECODE=1 /Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python report_books.py [book-run ...]
+  PYTHONDONTWRITEBYTECODE=1 <workspace>/whisperbook-contracts/.venv/bin/python report_books.py [book-run ...]
 """
 import json
 import sys

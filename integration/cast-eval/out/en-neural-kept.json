@@ -16,7 +16,7 @@
   "profile_id": "neural-qwen3-4b-instruct-q4-v3",
   "settings": {}
  },
- "cast_binary": "/Users/chakib/Documents/code/ai/wb-worktrees/.frozen-bins/r17/whisperbook-cast",
+ "cast_binary": "<workspace>/wb-worktrees/.frozen-bins/r17/whisperbook-cast",
  "chapters": [
   {
    "chapter_id": "chapter-1",

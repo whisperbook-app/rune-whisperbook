@@ -22,7 +22,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "handoff-e2e"))
-os.environ.setdefault("WB_BIN_DIR", "/Users/chakib/Documents/code/ai/wb-worktrees/.frozen-bins/r17")
+# WB_WORKSPACE: the folder holding the sibling checkouts (default: this repository's parent, as in workspace.json).
+WORKSPACE = Path(os.environ.get("WB_WORKSPACE", HERE.parents[2]))
+os.environ.setdefault("WB_BIN_DIR", str(WORKSPACE / "wb-worktrees/.frozen-bins/r17"))
 
 import wbhost  # noqa: E402
 from wbhost import Findings, Host  # noqa: E402
@@ -33,7 +35,9 @@ BOOKS = {
     "frd": (HERE.parent / "handoff-e2e/books/book_frd_12.txt", "fr"),
 }
 MODEL_SHA = "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e"
-MODEL_FILE = Path(f"/Users/chakib/Documents/Codex/2026-11-14/neural-packs/objects/{MODEL_SHA}")
+# WB_NEURAL_PACKS: the local neural-pack store holding the pinned Qwen GGUF under objects/<sha256>.
+NEURAL_PACKS = Path(os.environ.get("WB_NEURAL_PACKS", Path.home() / "Documents/Codex/2026-11-14/neural-packs"))
+MODEL_FILE = NEURAL_PACKS / "objects" / MODEL_SHA
 
 
 def profile_entry(binary, operation, profile_id):

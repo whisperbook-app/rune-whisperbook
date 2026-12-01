@@ -175,6 +175,8 @@ Details: [results/kitten2.md](results/kitten2.md).
 | `phone/kitten_mini_drive.sh` | Mac: queues phone runs until the phone is idle and cool, optionally pinned to chosen cores |
 | `phone/kitten_mini_analyse.py` | Mac: turns the phone output into speed figures and WAVs for scoring |
 
+Sources of the texts: `texts.json` and the 300-sentence runs use two public-domain novels, Jane Austen, *Pride and Prejudice* (Project Gutenberg #1342), and Alexandre Dumas, *Le Comte de Monte-Cristo*, tome I (Project Gutenberg #17989). `texts-nonfiction.json` and `texts-dialogue.json` are original sentences written for this benchmark.
+
 ```bash
 .venv/bin/python bench.py && .venv/bin/python summarize.py
 ```

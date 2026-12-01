@@ -4,12 +4,20 @@ Measures how the conductor's character-identity layer behaves when a simulated l
 chapters of *Pride and Prejudice* (English, `pg1342`) and *Le Comte de Monte-Cristo, tome I* (French, `pg17989`),
 driving the real command-line processors as a host would. It measures and reports; it never edits a processor.
 
+## Sources
+
+Both books are public domain: Jane Austen, *Pride and Prejudice* (Project Gutenberg #1342), and Alexandre Dumas,
+*Le Comte de Monte-Cristo*, tome I (Project Gutenberg #17989), reshaped as described below. `../../fixtures/stories/*.txt`
+and `book_en.txt` / `book_fr.txt` beside this file are original texts written for the project.
+
+`<workspace>` below is the folder holding the sibling checkouts: this repository's parent by default, or `WB_WORKSPACE`.
+
 ## Run
 
 Build the four processors (debug for document; release recommended for cast, voice, conductor):
 
 ```sh
-W=/Users/chakib/Documents/code/ai/wb-worktrees
+W=<workspace>/wb-worktrees
 (cd $W/document-block-language  && CARGO_HOME=$W/.cargo-homes/document  cargo build --offline)
 (cd $W/cast-chapter-slices      && CARGO_HOME=$W/.cargo-homes/cast      cargo build --offline --release)
 (cd $W/voice-utterance-language && CARGO_HOME=$W/.cargo-homes/voice     cargo build --offline --release)
@@ -17,8 +25,8 @@ W=/Users/chakib/Documents/code/ai/wb-worktrees
 ```
 
 ```sh
-cd /Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e
-PY=/Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python
+cd <workspace>/rune-whisperbook/integration/handoff-e2e
+PY=<workspace>/whisperbook-contracts/.venv/bin/python
 # one session = one book x one run; sessions are independent and can run in parallel (own work dir, own database)
 PYTHONDONTWRITEBYTECODE=1 $PY run_books.py --books en --runs main       --work /tmp/wb-books --out results
 PYTHONDONTWRITEBYTECODE=1 $PY run_books.py --books en --runs accept-all --work /tmp/wb-books --out results
@@ -32,7 +40,7 @@ PYTHONDONTWRITEBYTECODE=1 $PY report_books.py                       # tables fro
 
 Set `WB_BIN_DIR` to a folder of frozen binaries (`whisperbook-document`, `-cast`, `-voice`, `-conductor`) to run on
 exactly those builds instead of the worktree builds; `run_e2e.py` honours it too. The final builds of the night of
-2026-11-14 are in `/Users/chakib/Documents/code/ai/wb-worktrees/.frozen-bins/r6`. The harness validates against
+2026-11-14 are in `<workspace>/wb-worktrees/.frozen-bins/r6`. The harness validates against
 `contracts-round-4`. Results of the first run (before the cast, document and conductor fixes) are kept in
 `results/round3/`; `results/books-en-main.json` and `books-fr-main.json` are from the final builds. Since the cast and
 document fixes the `frd` variant gives the same result as `fr`.

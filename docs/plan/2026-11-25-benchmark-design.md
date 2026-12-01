@@ -1,6 +1,6 @@
 # Benchmark: the best Cast pack for this phone, and an NPU request by email
 
-Written 2026-11-25. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
+Written 2026-11-25. Paths are relative to `<workspace>/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
 
 Approved by the owner on 2026-11-25.
 

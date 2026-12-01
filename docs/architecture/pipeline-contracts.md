@@ -1,6 +1,6 @@
 # Pipeline contracts v1
 
-The normative contracts are in the independent [whisperbook-contracts repository](../../../whisperbook-contracts/README.md). This integration guide replaces the old shared-core vocabulary; [v0 is archived](../archive/2026-11-14-pipeline-contracts-v0.md). Exact fields live in schemas, and semantic rules live in that repository's docs. There is no shared executable transport, database, scheduler or inference SDK.
+The normative contracts are in the independent [whisperbook-contracts repository](https://github.com/whisperbook-app/whisperbook-contracts/blob/main/README.md). This integration guide replaces the old shared-core vocabulary; [v0 is archived](../archive/2026-11-14-pipeline-contracts-v0.md). Exact fields live in schemas, and semantic rules live in that repository's docs. There is no shared executable transport, database, scheduler or inference SDK.
 
 The current schema package is 1.1.0. Operation, artifact and implementation versions remain independent. Conductor snapshot 2 includes explicit chapter selection, correction activation/history and accepted character anchors; the original snapshot 1 remains frozen. Chapter selection and Undo use negotiated command features. This package version does not imply that older processor implementations support newly required behavior.
 
@@ -36,7 +36,7 @@ Typed optional inputs are not permission to ignore semantics: realize supported 
 
 Text ranges are half-open UTF-8 byte ranges at valid character boundaries. Reading ranges are block-relative; raw source ranges address the pinned extracted source text. PDF/EPUB binary bytes are not text coordinates. Source maps preserve many-to-many provenance. Corrected readings preserve their original anchors and explicitly identify projections; unsupported/ambiguous reattachment is never guessed silently. Audio uses sample-frame ranges with an explicit rate and channel count.
 
-Keep logical book/character/utterance IDs, derivation keys, artifact hashes, execution IDs and attempt IDs distinct. The [synthesis identity contract](../../../whisperbook-contracts/docs/protocol.md) projects effective engine text, actual engine voice, pinned adapter/model state, output settings, context and variant. Whole script hashes, display names, priorities and trace IDs do not invalidate unrelated audio. A key may have several takes; acceptance remains conductor policy.
+Keep logical book/character/utterance IDs, derivation keys, artifact hashes, execution IDs and attempt IDs distinct. The [synthesis identity contract](https://github.com/whisperbook-app/whisperbook-contracts/blob/main/docs/protocol.md) projects effective engine text, actual engine voice, pinned adapter/model state, output settings, context and variant. Whole script hashes, display names, priorities and trace IDs do not invalidate unrelated audio. A key may have several takes; acceptance remains conductor policy.
 
 ## Revision and correction rules
 

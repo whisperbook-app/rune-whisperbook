@@ -11,7 +11,7 @@
 
 **Tech Stack:** Rust (Conductor, Voice, Cast), Kotlin/Gradle (Android), Python 3 with the `bench/voice-engines` venv for the Mac listening check.
 
-**Spec:** [2026-11-28-merged-passages-design.md](2026-11-28-merged-passages-design.md). Paths below are relative to `/Users/chakib/Documents/code/ai/` unless they start with a repository's own tree.
+**Spec:** [2026-11-28-merged-passages-design.md](2026-11-28-merged-passages-design.md). Paths below are relative to `<workspace>/` unless they start with a repository's own tree.
 
 ## Global Constraints
 

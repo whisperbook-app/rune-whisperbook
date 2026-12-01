@@ -2,7 +2,7 @@
 
 The executor's record of the build (2026-11-28/29): what each task produced, the rulings made on the owner's behalf (each with its cost if wrong), and the final review's deferred minors. Line 13's ruling was withdrawn (line 14).
 
-Spec: /Users/chakib/Documents/code/ai/rune-whisperbook/docs/plan/2026-11-28-merged-passages-design.md
+Spec: <workspace>/rune-whisperbook/docs/plan/2026-11-28-merged-passages-design.md
 Executor: native (owner, 2026-11-28 "Ok go with native")
 Pre-flight:
 - T1 -> T2: Row/passages/passage_id/MAX_PASSAGE_BYTES; Row carries no span_id, T2 keeps span ids index-aligned in its own rows. No conflict.

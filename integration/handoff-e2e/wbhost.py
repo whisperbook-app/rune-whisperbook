@@ -17,9 +17,11 @@ import rfc8785
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+# WB_WORKSPACE: the folder holding the sibling checkouts (default: this repository's parent, as in workspace.json).
+WORKSPACE = Path(os.environ.get("WB_WORKSPACE", Path(__file__).resolve().parents[3]))
+WT = WORKSPACE / "wb-worktrees"
 # WB_CONTRACT_DIR: the contract tree to validate against (default: the round-4 hand-off worktree).
-CONTRACT = Path(os.environ.get("WB_CONTRACT_DIR", "/Users/chakib/Documents/code/ai/wb-worktrees/contracts-round-4"))
-WT = Path("/Users/chakib/Documents/code/ai/wb-worktrees")
+CONTRACT = Path(os.environ.get("WB_CONTRACT_DIR", WT / "contracts-round-4"))
 BIN = {
     "document": WT / "document-block-language/target/debug/whisperbook-document",
     "cast": WT / "cast-chapter-slices/target/debug/whisperbook-cast",

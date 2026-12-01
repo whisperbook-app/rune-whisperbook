@@ -1,6 +1,6 @@
 # Character analysis in scene shards
 
-Status: **proposal**, 2026-11-18. Nothing here is decided or built. Paths are relative to `/Users/chakib/Documents/code/ai/`. Step 1 (the measurement) was run the same day: see [the results](reviews/2026-11-18-cast-measurement.md) and "Measured" below, which change the order of the plan.
+Status: **proposal**, 2026-11-18. Nothing here is decided or built. Paths are relative to `<workspace>/`. Step 1 (the measurement) was run the same day: see [the results](reviews/2026-11-18-cast-measurement.md) and "Measured" below, which change the order of the plan.
 
 ## Measured (step 1, 2026-11-18)
 

@@ -10,17 +10,17 @@ Android-first, offline audiobook preparation with independently replaceable docu
 
 The Android app has passed **local acceptance as 1.0.2** and is installed on the phone. The seven sibling repositories retain independent Git histories, builds, tests and release boundaries. Feature commits and artifacts are local; nothing has been published or pushed. Offline English/French inference and playback, fourteen targeted emulator cases, and the visible import/correction/voice/spoiler controls have passed within the documented bounds.
 
-The [1.0.2 debug APK](../artifacts/releases/android-app/1.0.2/Whisperbook-Modular-1.0.2-debug.apk) contains independently built native processors. [Acceptance notes](../docs/releases/v1.0.2.md) and the [pinned manifest](../docs/releases/v1.0.2.json) identify exact sources, installed hashes, test versions and retained failures. The physical full-neural run used 1.0.1; 1.0.2 preserves its production code and processor/model artifacts and adds tested acceptance tooling plus a version bump. [Earlier neural verification](../docs/verification-neural.md) and [baseline verification](../docs/verification.md) retain historical evidence at their stated versions.
+The 1.0.2 debug APK (`artifacts/releases/android-app/1.0.2/Whisperbook-Modular-1.0.2-debug.apk`, a local build, not in Git, not distributed) contains independently built native processors. [Acceptance notes](../docs/releases/v1.0.2.md) and the [pinned manifest](../docs/releases/v1.0.2.json) identify exact sources, installed hashes, test versions and retained failures. The physical full-neural run used 1.0.1; 1.0.2 preserves its production code and processor/model artifacts and adds tested acceptance tooling plus a version bump. [Earlier neural verification](../docs/verification-neural.md) and [baseline verification](../docs/verification.md) retain historical evidence at their stated versions.
 
 | Project | Role |
 |---|---|
-| [Contracts](../../whisperbook-contracts/README.md) | Language-neutral schemas, semantics, examples and conformance data |
-| [Document](../../whisperbook-document/README.md) | Text/HTML/EPUB/PDF extraction, reversible preparation and source mappings |
-| [Cast](../../whisperbook-cast/README.md) | EN/FR segmentation, evidence and conservative attribution proposals |
-| [Voice](../../whisperbook-voice/README.md) | Engine preparation, synthesis, exact audio timelines, timing and WAV export |
-| [Conductor](../../whisperbook-conductor/README.md) | Durable decisions, accepted cast/voices, scripts, readiness and take adoption |
-| [Android](../../whisperbook-android/README.md) | Kotlin reader, native composition, offline speech and platform playback |
-| [Companion](../../whisperbook-companion/README.md) | Pinned HTTPS execution, scoped artifacts, leases and worker pools |
+| [Contracts](https://github.com/whisperbook-app/whisperbook-contracts/blob/main/README.md) | Language-neutral schemas, semantics, examples and conformance data |
+| [Document](https://github.com/whisperbook-app/whisperbook-document/blob/main/README.md) | Text/HTML/EPUB/PDF extraction, reversible preparation and source mappings |
+| [Cast](https://github.com/whisperbook-app/whisperbook-cast/blob/main/README.md) | EN/FR segmentation, evidence and conservative attribution proposals |
+| [Voice](https://github.com/whisperbook-app/whisperbook-voice/blob/main/README.md) | Engine preparation, synthesis, exact audio timelines, timing and WAV export |
+| [Conductor](https://github.com/whisperbook-app/whisperbook-conductor/blob/main/README.md) | Durable decisions, accepted cast/voices, scripts, readiness and take adoption |
+| [Android](https://github.com/whisperbook-app/whisperbook-android/blob/main/README.md) | Kotlin reader, native composition, offline speech and platform playback |
+| [Companion](https://github.com/whisperbook-app/whisperbook-companion/blob/main/README.md) | Pinned HTTPS execution, scoped artifacts, leases and worker pools |
 
 Only contracts are common. Processors do not import sibling implementations. Android and Companion compose published interfaces. The Python utilities here are integration tooling, not a transport SDK for those products.
 
