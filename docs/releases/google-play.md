@@ -19,7 +19,7 @@ The [Android APK workflow](../../.github/workflows/apk.yml) builds a release bun
    | `PLAY_UPLOAD_KEYSTORE_PASSWORD` | the keystore password |
    | `PLAY_UPLOAD_KEY_ALIAS` | `upload` |
    | `PLAY_UPLOAD_KEY_PASSWORD` | only if the key has its own password (a PKCS12 keystore uses one password for both) |
-   | `NPU_REQUEST_EMAIL` | the address the app offers for NPU model requests; it is compiled into the public bundle |
+   | `NPU_REQUEST_EMAIL` | the address the app offers for NPU model requests; it is compiled into the public bundle, and the workflow stops before building if it is not an email address |
    | `PLAY_SERVICE_ACCOUNT_JSON` | the service account key from step 6 |
 
 4. **Create the app in Play Console.** Use the same package name. In App content, fill in the privacy policy, data safety, content rating and target audience. Declare the foreground-service types the manifest uses, `dataSync` and `mediaPlayback`.

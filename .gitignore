@@ -6,3 +6,7 @@ artifacts/
 target/
 *.log
 .DS_Store
+
+# Signing keys never enter the repository.
+*.jks
+*.keystore

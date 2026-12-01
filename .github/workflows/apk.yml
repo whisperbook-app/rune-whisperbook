@@ -145,6 +145,10 @@ jobs:
           for secret in NPU_REQUEST_EMAIL UPLOAD_KEYSTORE_BASE64 UPLOAD_KEY_ALIAS WHISPERBOOK_UPLOAD_STORE_PASSWORD; do
             [ -n "${!secret}" ] || { echo "::error::Missing secret for $secret (see docs/releases/google-play.md)"; exit 1; }
           done
+          # The address is compiled into a bundle anyone can download from the run, so a mispasted value (a password,
+          # say) must stop the build before Gradle sees it.
+          [[ "$NPU_REQUEST_EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] \
+            || { echo "::error::NPU_REQUEST_EMAIL is not an email address; set it again (see docs/releases/google-play.md)"; exit 1; }
           # The Gradle file refuses a release without the NPU request address; local.properties is git-ignored.
           printf 'npu.request.email=%s\n' "$NPU_REQUEST_EMAIL" > whisperbook-android/local.properties
           printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
