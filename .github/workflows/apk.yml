@@ -1,0 +1,126 @@
+name: Android APK
+
+# Builds a debug APK from the component repositories, every native library cross-compiled here or checked
+# against its pin. Runs by hand: Actions → Android APK → Run workflow, choosing each repository's ref.
+on:
+  workflow_dispatch:
+    inputs:
+      android_ref:
+        description: whisperbook-android ref
+        default: main
+      document_ref:
+        description: whisperbook-document ref
+        default: main
+      cast_ref:
+        description: whisperbook-cast ref
+        default: main
+      voice_ref:
+        description: whisperbook-voice ref
+        default: main
+      conductor_ref:
+        description: whisperbook-conductor ref
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # build_apk.py finds the components beside this repository, as in a local workspace.
+      - uses: actions/checkout@v7
+        with:
+          path: rune-whisperbook
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-android
+          ref: ${{ inputs.android_ref }}
+          path: whisperbook-android
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-document
+          ref: ${{ inputs.document_ref }}
+          path: whisperbook-document
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-cast
+          ref: ${{ inputs.cast_ref }}
+          path: whisperbook-cast
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-voice
+          ref: ${{ inputs.voice_ref }}
+          path: whisperbook-voice
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-conductor
+          ref: ${{ inputs.conductor_ref }}
+          path: whisperbook-conductor
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install Rust for aarch64-linux-android
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            whisperbook-document
+            whisperbook-cast
+            whisperbook-voice
+            whisperbook-conductor
+      - uses: actions/cache@v6
+        with:
+          path: rune-whisperbook/.cache/apk-runtime
+          key: sherpa-onnx-android-2.0.1-1.13.8
+
+      # Optional: a fixed debug keystore lets each CI APK install over the last one. Without the secret,
+      # Gradle makes a fresh debug key and a phone must uninstall the previous build first.
+      - name: Install the shared debug keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$DEBUG_KEYSTORE_BASE64" ] || { echo "No ANDROID_DEBUG_KEYSTORE_BASE64 secret; using a fresh debug key"; exit 0; }
+          mkdir -p "${ANDROID_USER_HOME:-$HOME/.android}"
+          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "${ANDROID_USER_HOME:-$HOME/.android}/debug.keystore"
+
+      - name: Build the APK
+        run: python rune-whisperbook/scripts/build_apk.py --output "$RUNNER_TEMP/apk"
+
+      - name: Summarise
+        run: |
+          python - "$RUNNER_TEMP/apk/build-info.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys
+          info = json.load(open(sys.argv[1]))
+          print(f"## {info['apk']['file']}\n")
+          print(f"- SHA-256 `{info['apk']['sha256']}`, {info['apk']['byte_length']:,} bytes")
+          print(f"- QAIRT (NPU/GPU speaker ranker): {'included' if info['qairt'] else 'not included'}")
+          print(f"- Android `{info['android_source']['commit']}`")
+          for m in info["modules"]:
+              print(f"- {m['module_id']} {m['version']} `{m['commit']}`")
+          EOF
+      - uses: actions/upload-artifact@v7
+        with:
+          name: whisperbook-apk-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/apk/*.apk
+            ${{ runner.temp }}/apk/SHA256SUMS
+            ${{ runner.temp }}/apk/build-info.json
+            ${{ runner.temp }}/apk/native-bundle/manifest.json
+          if-no-files-found: error
+          retention-days: 30
