@@ -53,7 +53,7 @@ Clone the sibling repositories alongside this one. [workspace.json](workspace.js
 | Package the native C ABI bundle | `uv run python scripts/package_native.py` |
 | Build a debug APK with verified native libraries | `uv run python scripts/build_apk.py --android-sdk "$ANDROID_HOME"` |
 
-The [Android APK workflow](.github/workflows/apk.yml) runs `build_apk.py` on GitHub Actions: under Actions → Android APK → Run workflow, pick a ref for each component and download the APK, its SHA-256 and its build record from the run. That APK has no QAIRT libraries, so Cast's NPU and GPU speaker-ranker paths are absent. A local build adds them with `--qnn-sdk QAIRT_SDK --qairt-from DIR [DIR ...]`. An `ANDROID_DEBUG_KEYSTORE_BASE64` repository secret signs every CI APK with one debug key, so each new build installs over the previous one.
+The [Android APK workflow](.github/workflows/apk.yml) runs `build_apk.py` on GitHub Actions: under Actions → Android APK → Run workflow, pick a ref for each component and download the APK, its SHA-256 and its build record from the run. That APK has no QAIRT libraries, so Cast's NPU and GPU speaker-ranker paths are absent. A local build adds them with `--qnn-sdk QAIRT_SDK --qairt-from DIR [DIR ...]`. An `ANDROID_DEBUG_KEYSTORE_BASE64` repository secret signs every CI APK with one debug key, so each new build installs over the previous one. The `play-bundle` variant builds a signed release bundle and can upload it to Google Play. See [Releasing to Google Play](docs/releases/google-play.md).
 
 ## Architecture and verification
 

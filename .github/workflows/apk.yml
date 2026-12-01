@@ -1,10 +1,26 @@
 name: Android APK
 
-# Builds a debug APK from the component repositories, every native library cross-compiled here or checked
-# against its pin. Runs by hand: Actions → Android APK → Run workflow, choosing each repository's ref.
+# Builds a debug APK, or a signed release bundle for Google Play, from the component repositories, every native
+# library cross-compiled here or checked against its pin. Runs by hand: Actions → Android APK → Run workflow.
+# docs/releases/google-play.md lists the secrets a Play release needs and the one-time Play Console setup.
 on:
   workflow_dispatch:
     inputs:
+      variant:
+        description: What to build
+        type: choice
+        options: [debug-apk, play-bundle]
+        default: debug-apk
+      play_track:
+        description: "Play track for a play-bundle (alpha is closed testing); none keeps it as a run artifact"
+        type: choice
+        options: [none, internal, alpha, beta, production]
+        default: internal
+      play_status:
+        description: "Play release status; draft until the app has passed its first review"
+        type: choice
+        options: [draft, completed]
+        default: draft
       android_ref:
         description: whisperbook-android ref
         default: main
@@ -25,8 +41,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: apk-${{ github.ref }}
-  cancel-in-progress: true
+  group: apk-${{ inputs.variant }}-${{ github.ref }}
+  # A newer debug build supersedes an older one; a Play release is never cut off halfway.
+  cancel-in-progress: ${{ inputs.variant == 'debug-apk' }}
 
 jobs:
   apk:
@@ -89,9 +106,10 @@ jobs:
           path: rune-whisperbook/.cache/apk-runtime
           key: sherpa-onnx-android-2.0.1-1.13.8
 
-      # Optional: a fixed debug keystore lets each CI APK install over the last one. Without the secret,
-      # Gradle makes a fresh debug key and a phone must uninstall the previous build first.
+      # A fixed debug keystore lets each CI APK install over the last one, and over a local build signed with the
+      # same key. Without the secret, Gradle makes a fresh debug key and a phone must uninstall the previous build.
       - name: Install the shared debug keystore
+        if: inputs.variant == 'debug-apk'
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         run: |
@@ -99,16 +117,40 @@ jobs:
           mkdir -p "${ANDROID_USER_HOME:-$HOME/.android}"
           printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "${ANDROID_USER_HOME:-$HOME/.android}/debug.keystore"
 
-      - name: Build the APK
+      - name: Build the debug APK
+        if: inputs.variant == 'debug-apk'
         run: python rune-whisperbook/scripts/build_apk.py --output "$RUNNER_TEMP/apk"
 
+      - name: Build and sign the Play bundle
+        if: inputs.variant == 'play-bundle'
+        env:
+          NPU_REQUEST_EMAIL: ${{ secrets.NPU_REQUEST_EMAIL }}
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          WHISPERBOOK_UPLOAD_STORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+          WHISPERBOOK_UPLOAD_KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+        run: |
+          for secret in NPU_REQUEST_EMAIL UPLOAD_KEYSTORE_BASE64 UPLOAD_KEY_ALIAS WHISPERBOOK_UPLOAD_STORE_PASSWORD; do
+            [ -n "${!secret}" ] || { echo "::error::Missing secret for $secret (see docs/releases/google-play.md)"; exit 1; }
+          done
+          # The Gradle file refuses a release without the NPU request address; local.properties is git-ignored.
+          printf 'npu.request.email=%s\n' "$NPU_REQUEST_EMAIL" > whisperbook-android/local.properties
+          printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          python rune-whisperbook/scripts/build_apk.py --release --output "$RUNNER_TEMP/apk" \
+            --sign-keystore "$RUNNER_TEMP/upload.jks" --sign-alias "$UPLOAD_KEY_ALIAS"
+          rm -f "$RUNNER_TEMP/upload.jks"
+
       - name: Summarise
+        id: summary
         run: |
           python - "$RUNNER_TEMP/apk/build-info.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
-          import json, sys
+          import json, os, sys
           info = json.load(open(sys.argv[1]))
-          print(f"## {info['apk']['file']}\n")
-          print(f"- SHA-256 `{info['apk']['sha256']}`, {info['apk']['byte_length']:,} bytes")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"application_id={info['application_id']}\nfile={info['package']['file']}\n")
+          print(f"## {info['package']['file']}\n")
+          print(f"- `{info['application_id']}` {info['app_version']} (version code {info['version_code']})")
+          print(f"- SHA-256 `{info['package']['sha256']}`, {info['package']['byte_length']:,} bytes")
           print(f"- QAIRT (NPU/GPU speaker ranker): {'included' if info['qairt'] else 'not included'}")
           print(f"- Android `{info['android_source']['commit']}`")
           for m in info["modules"]:
@@ -116,11 +158,23 @@ jobs:
           EOF
       - uses: actions/upload-artifact@v7
         with:
-          name: whisperbook-apk-${{ github.run_number }}
+          name: whisperbook-${{ inputs.variant }}-${{ github.run_number }}
           path: |
             ${{ runner.temp }}/apk/*.apk
+            ${{ runner.temp }}/apk/*.aab
             ${{ runner.temp }}/apk/SHA256SUMS
             ${{ runner.temp }}/apk/build-info.json
             ${{ runner.temp }}/apk/native-bundle/manifest.json
           if-no-files-found: error
           retention-days: 30
+
+      # Pinned to v1.1.5 by commit: this step holds the Play publishing credentials.
+      - name: Upload to Google Play
+        if: inputs.variant == 'play-bundle' && inputs.play_track != 'none'
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ steps.summary.outputs.application_id }}
+          releaseFiles: ${{ runner.temp }}/apk/${{ steps.summary.outputs.file }}
+          track: ${{ inputs.play_track }}
+          status: ${{ inputs.play_status }}

@@ -60,11 +60,12 @@ def test_host_tag_covers_ci_and_mac_hosts():
         build_apk.host_tag("Windows")
 
 
-def test_gradle_version_reads_name_and_code():
-    text = 'defaultConfig {\n    versionCode = 135\n    versionName = "1.8.21"\n}'
-    assert build_apk.gradle_version(text) == ("1.8.21", 135)
+def test_gradle_identity_reads_id_name_and_code():
+    text = ('defaultConfig {\n    applicationId = "com.whisperbook.modular"\n'
+            '    versionCode = 135\n    versionName = "1.8.21"\n}')
+    assert build_apk.gradle_identity(text) == ("com.whisperbook.modular", "1.8.21", 135)
     with pytest.raises(SystemExit):
-        build_apk.gradle_version("defaultConfig {}")
+        build_apk.gradle_identity("defaultConfig {}")
 
 
 def test_missing_cast_paths_reads_the_refusal_text():
@@ -83,17 +84,17 @@ def test_check_apk_accepts_identical_bytes_and_requires_the_bridge(tmp_path):
     digest = hashlib.sha256(b"lib").hexdigest()
     good = make_apk(tmp_path / "good.apk", {"lib/arm64-v8a/libwhisperbook_cast.so": b"lib",
                                             "lib/arm64-v8a/libwhisperbook_bridge.so": b"bridge"})
-    build_apk.check_apk(good, {"libwhisperbook_cast.so": digest})
+    build_apk.check_package(good, {"libwhisperbook_cast.so": digest})
     no_bridge = make_apk(tmp_path / "no-bridge.apk", {"lib/arm64-v8a/libwhisperbook_cast.so": b"lib"})
     with pytest.raises(SystemExit, match="libwhisperbook_bridge.so"):
-        build_apk.check_apk(no_bridge, {"libwhisperbook_cast.so": digest})
+        build_apk.check_package(no_bridge, {"libwhisperbook_cast.so": digest})
 
 
 def test_check_apk_names_changed_and_missing_libraries(tmp_path):
     apk = make_apk(tmp_path / "app.apk", {"lib/arm64-v8a/libwhisperbook_cast.so": b"stripped",
                                           "lib/arm64-v8a/libwhisperbook_bridge.so": b"bridge"})
     with pytest.raises(SystemExit, match="changed lib/arm64-v8a/libwhisperbook_cast.so; missing"):
-        build_apk.check_apk(apk, {"libwhisperbook_cast.so": hashlib.sha256(b"lib").hexdigest(),
+        build_apk.check_package(apk, {"libwhisperbook_cast.so": hashlib.sha256(b"lib").hexdigest(),
                                   "libwhisperbook_voice.so": "0" * 64})
 
 
@@ -118,3 +119,40 @@ def test_cargo_environment_ignores_a_shell_qnn_sdk(monkeypatch, tmp_path):
     assert "QNN_SDK_ROOT" not in env
     assert env["CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER"] == str(bin_dir / "aarch64-linux-android26-clang")
     assert build_apk.cargo_environment(tmp_path, Path("/qairt"), system="Linux")["QNN_SDK_ROOT"] == "/qairt"
+
+
+def test_check_package_reads_an_app_bundle_under_base(tmp_path):
+    bundle = make_apk(tmp_path / "app.aab", {"base/lib/arm64-v8a/libwhisperbook_cast.so": b"lib",
+                                             "base/lib/arm64-v8a/libwhisperbook_bridge.so": b"bridge"})
+    build_apk.check_package(bundle, {"libwhisperbook_cast.so": hashlib.sha256(b"lib").hexdigest()},
+                            build_apk.OUTPUTS["release"][2])
+    with pytest.raises(SystemExit, match="missing lib/arm64-v8a/libwhisperbook_cast.so"):
+        build_apk.check_package(bundle, {"libwhisperbook_cast.so": hashlib.sha256(b"lib").hexdigest()})
+
+
+@pytest.mark.parametrize("argv", [
+    ["--sign-keystore", "upload.jks"],
+    ["--sign-alias", "upload", "--release"],
+    ["--sign-keystore", "upload.jks", "--sign-alias", "upload"],
+])
+def test_signing_needs_a_keystore_an_alias_and_a_release(argv):
+    with pytest.raises(SystemExit):
+        build_apk.main(["--android-sdk", "/sdk", *argv])
+
+
+@pytest.mark.skipif(not __import__("shutil").which("keytool"), reason="needs a JDK")
+def test_sign_bundle_signs_with_passwords_from_the_environment_only(tmp_path, monkeypatch):
+    import subprocess
+    keystore = tmp_path / "upload.jks"
+    monkeypatch.setenv(build_apk.STORE_PASSWORD, "throwaway-test-password")
+    monkeypatch.delenv(build_apk.KEY_PASSWORD, raising=False)
+    subprocess.run(["keytool", "-genkeypair", "-keystore", str(keystore), "-storetype", "PKCS12",
+                    "-storepass:env", build_apk.STORE_PASSWORD, "-alias", "upload", "-keyalg", "RSA",
+                    "-keysize", "2048", "-validity", "1", "-dname", "CN=test"], check=True, capture_output=True)
+    bundle = make_apk(tmp_path / "app.aab", {"base/manifest/AndroidManifest.xml": b"manifest"})
+    build_apk.sign_bundle(bundle, keystore, "upload")
+    with zipfile.ZipFile(bundle) as archive:
+        assert any(name.startswith("META-INF/") and name.endswith(".RSA") for name in archive.namelist())
+    monkeypatch.delenv(build_apk.STORE_PASSWORD)
+    with pytest.raises(SystemExit, match=build_apk.STORE_PASSWORD):
+        build_apk.sign_bundle(bundle, keystore, "upload")

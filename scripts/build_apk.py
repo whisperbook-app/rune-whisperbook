@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Build a debug Whisperbook APK from the sibling checkouts, every native library verified.
+"""Build a Whisperbook debug APK or Play release bundle from the sibling checkouts, every native library verified.
 
 Cross-compiles the four processor libraries for aarch64-linux-android, installs the checksum-pinned sherpa-onnx
 runtime, packages the native bundle and installs it back through Android's own installer, runs Gradle, then checks
-that the APK carries exactly those bytes. Without --qnn-sdk and --qairt-from, Cast is built without its NPU and GPU
-speaker-ranker paths and the APK carries no QAIRT libraries; the CPU ranker and every other pack still work.
+that the APK (or, with --release, the Android App Bundle) carries exactly those bytes. Without --qnn-sdk and
+--qairt-from, Cast is built without its NPU and GPU speaker-ranker paths and the package carries no QAIRT libraries;
+the CPU ranker and every other pack still work.
 
     uv run python scripts/build_apk.py --output artifacts/apk --android-sdk "$ANDROID_HOME"
+    WHISPERBOOK_UPLOAD_STORE_PASSWORD=... uv run python scripts/build_apk.py --release \
+        --sign-keystore upload.jks --sign-alias upload --output artifacts/play
+
+A release build needs npu.request.email in whisperbook-android/local.properties (the Gradle file refuses one
+without it). Signing passwords are read from WHISPERBOOK_UPLOAD_STORE_PASSWORD and, if the key has its own,
+WHISPERBOOK_UPLOAD_KEY_PASSWORD; they never appear on a command line.
 """
 from __future__ import annotations
 
@@ -16,6 +23,7 @@ import json
 import os
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -32,7 +40,14 @@ TARGET = "aarch64-linux-android"
 NDK_VERSION = "27.1.12297006"
 API_LEVEL = 26
 ABI_LIBS = Path("app/src/main/jniLibs/arm64-v8a")
-APK_PATH = Path("app/build/outputs/apk/debug/app-debug.apk")
+# Build type: (Gradle task, package Gradle writes, its native-library folder, file extension).
+OUTPUTS = {
+    "debug": (":app:assembleDebug", Path("app/build/outputs/apk/debug/app-debug.apk"), "lib/arm64-v8a/", "apk"),
+    "release": (":app:bundleRelease", Path("app/build/outputs/bundle/release/app-release.aab"),
+                "base/lib/arm64-v8a/", "aab"),
+}
+STORE_PASSWORD = "WHISPERBOOK_UPLOAD_STORE_PASSWORD"
+KEY_PASSWORD = "WHISPERBOOK_UPLOAD_KEY_PASSWORD"
 BRIDGE = "libwhisperbook_bridge.so"
 SHERPA_RELEASES = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
 # Release archive: (archive SHA-256, {library inside .../arm64-v8a/: name installed in the APK}).
@@ -167,29 +182,53 @@ def runtime_libraries(runtime_from: Path | None, cache: Path) -> dict[str, bytes
     return libraries
 
 
-def gradle_version(build_file: str) -> tuple[str, int]:
-    name = re.search(r'versionName\s*=\s*"([^"]+)"', build_file)
-    code = re.search(r"versionCode\s*=\s*(\d+)", build_file)
-    if not name or not code:
-        raise SystemExit("build_apk.py: no versionName/versionCode in app/build.gradle.kts")
-    return name.group(1), int(code.group(1))
+def gradle_identity(build_file: str) -> tuple[str, str, int]:
+    """(applicationId, versionName, versionCode) from app/build.gradle.kts."""
+    found = [re.search(pattern, build_file) for pattern in
+             (r'applicationId\s*=\s*"([^"]+)"', r'versionName\s*=\s*"([^"]+)"', r"versionCode\s*=\s*(\d+)")]
+    if not all(found):
+        raise SystemExit("build_apk.py: no applicationId/versionName/versionCode in app/build.gradle.kts")
+    return found[0].group(1), found[1].group(1), int(found[2].group(1))
 
 
-def check_apk(apk: Path, expected: dict[str, str]) -> None:
+def check_package(package: Path, expected: dict[str, str], prefix: str = "lib/arm64-v8a/") -> None:
     """Every installed library must ship byte for byte, and the CMake bridge must be there too."""
-    with zipfile.ZipFile(apk) as archive:
+    with zipfile.ZipFile(package) as archive:
         names = set(archive.namelist())
         problems = []
         for name, digest in sorted(expected.items()):
-            entry = f"lib/arm64-v8a/{name}"
+            entry = prefix + name
             if entry not in names:
                 problems.append(f"missing {entry}")
             elif sha256(archive.read(entry)) != digest:
                 problems.append(f"changed {entry}")
-        if f"lib/arm64-v8a/{BRIDGE}" not in names:
-            problems.append(f"missing lib/arm64-v8a/{BRIDGE}")
+        if prefix + BRIDGE not in names:
+            problems.append(f"missing {prefix}{BRIDGE}")
     if problems:
-        raise SystemExit("build_apk.py: APK check failed: " + "; ".join(problems))
+        raise SystemExit(f"build_apk.py: {package.name} check failed: " + "; ".join(problems))
+
+
+def jarsigner() -> str:
+    java_home = os.environ.get("JAVA_HOME")
+    candidate = Path(java_home) / "bin/jarsigner" if java_home else None
+    found = str(candidate) if candidate and candidate.is_file() else shutil.which("jarsigner")
+    if not found:
+        raise SystemExit("build_apk.py: no jarsigner (set JAVA_HOME to a JDK)")
+    return found
+
+
+def sign_bundle(bundle: Path, keystore: Path, alias: str) -> None:
+    """Sign an App Bundle with the Play upload key; Play re-signs it with the app signing key."""
+    if not os.environ.get(STORE_PASSWORD):
+        raise SystemExit(f"build_apk.py: set {STORE_PASSWORD} to sign the bundle")
+    command = [jarsigner(), "-keystore", str(keystore), "-storepass:env", STORE_PASSWORD,
+               "-sigalg", "SHA256withRSA", "-digestalg", "SHA-256"]
+    if os.environ.get(KEY_PASSWORD):
+        command += ["-keypass:env", KEY_PASSWORD]
+    subprocess.run([*command, str(bundle), alias], check=True)
+    verified = subprocess.run([jarsigner(), "-verify", str(bundle)], capture_output=True, text=True)
+    if verified.returncode != 0 or "jar verified." not in verified.stdout:
+        raise SystemExit(f"build_apk.py: {bundle.name} signature does not verify:\n{verified.stdout}{verified.stderr}")
 
 
 def refuse_populated(native_dir: Path) -> None:
@@ -214,9 +253,16 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--qairt-from", type=Path, nargs="+", help="folders holding the five pinned QAIRT libraries")
     parser.add_argument("--replace-installed", action="store_true",
                         help="overwrite libraries already in whisperbook-android's jniLibs")
+    parser.add_argument("--release", action="store_true", help="build the Play release bundle (.aab), not a debug APK")
+    parser.add_argument("--sign-keystore", type=Path, help="Play upload keystore that signs the release bundle")
+    parser.add_argument("--sign-alias", help="the upload key's alias in --sign-keystore")
     args = parser.parse_args(argv)
     if bool(args.qnn_sdk) != bool(args.qairt_from):
         parser.error("--qnn-sdk and --qairt-from go together: Cast's NPU/GPU paths need the QAIRT libraries")
+    if bool(args.sign_keystore) != bool(args.sign_alias):
+        parser.error("--sign-keystore and --sign-alias go together")
+    if args.sign_keystore and not args.release:
+        parser.error("only a --release bundle is signed with the upload key")
     if not args.android_sdk:
         parser.error("--android-sdk (or ANDROID_HOME) is required")
     with_qairt = bool(args.qnn_sdk)
@@ -257,20 +303,29 @@ def main(argv: list[str] | None = None) -> dict:
         subprocess.run([sys.executable, str(android / "scripts/install-qairt.py"), "--from",
                         *map(str, args.qairt_from)], check=True)
 
-    subprocess.run(["./gradlew", ":app:assembleDebug", "--console=plain"], cwd=android, env=env, check=True)
-    apk = android / APK_PATH
+    build_type = "release" if args.release else "debug"
+    task, built_package, prefix, extension = OUTPUTS[build_type]
+    subprocess.run(["./gradlew", task, "--console=plain"], cwd=android, env=env, check=True)
+    package = android / built_package
     libraries = {path.name: file_sha256(path) for path in sorted(native_dir.glob("*.so"))}
-    check_apk(apk, libraries)
+    check_package(package, libraries, prefix)
 
-    version, code = gradle_version((android / "app/build.gradle.kts").read_text())
-    name = f"whisperbook-{version}-debug{'' if with_qairt else '-no-qairt'}.apk"
-    (output / name).write_bytes(apk.read_bytes())
+    application_id, version, code = gradle_identity((android / "app/build.gradle.kts").read_text())
+    if build_type == "debug":
+        application_id += ".debug"
+    signed = bool(args.sign_keystore)
+    name = (f"whisperbook-{version}-{build_type}{'' if with_qairt else '-no-qairt'}"
+            f"{'-unsigned' if args.release and not signed else ''}.{extension}")
+    (output / name).write_bytes(package.read_bytes())
+    if signed:
+        sign_bundle(output / name, args.sign_keystore.resolve(), args.sign_alias)
     apk_sha = file_sha256(output / name)
     (output / "SHA256SUMS").write_text(f"{apk_sha}  {name}\n")
     manifest = json.loads(Path(packaged["manifest"]).read_text())
     info = {
-        "app_version": version, "version_code": code, "build_type": "debug", "qairt": with_qairt,
-        "apk": {"file": name, "sha256": apk_sha, "byte_length": (output / name).stat().st_size},
+        "application_id": application_id, "app_version": version, "version_code": code,
+        "build_type": build_type, "qairt": with_qairt, "upload_signed": signed if args.release else None,
+        "package": {"file": name, "sha256": apk_sha, "byte_length": (output / name).stat().st_size},
         "native_bundle": {"manifest_sha256": packaged["sha256"], "release_status": manifest["release_status"],
                           "contract_version": manifest["contract_version"]},
         "android_source": android_source,
@@ -279,7 +334,7 @@ def main(argv: list[str] | None = None) -> dict:
         "libraries": libraries,
     }
     (output / "build-info.json").write_text(json.dumps(info, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"apk": str(output / name), "sha256": apk_sha, "qairt": with_qairt}))
+    print(json.dumps({"package": str(output / name), "sha256": apk_sha, "qairt": with_qairt}))
     return info
 
 
