@@ -108,18 +108,30 @@ jobs:
 
       # A fixed debug keystore lets each CI APK install over the last one, and over a local build signed with the
       # same key. Without the secret, Gradle makes a fresh debug key and a phone must uninstall the previous build.
+      # The Android Gradle plugin signs with $ANDROID_USER_HOME/debug.keystore; on the runner it ignores ~/.android.
       - name: Install the shared debug keystore
         if: inputs.variant == 'debug-apk'
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         run: |
           [ -n "$DEBUG_KEYSTORE_BASE64" ] || { echo "No ANDROID_DEBUG_KEYSTORE_BASE64 secret; using a fresh debug key"; exit 0; }
-          mkdir -p "${ANDROID_USER_HOME:-$HOME/.android}"
-          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "${ANDROID_USER_HOME:-$HOME/.android}/debug.keystore"
+          mkdir -p "$RUNNER_TEMP/android-user"
+          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android-user/debug.keystore"
+          echo "ANDROID_USER_HOME=$RUNNER_TEMP/android-user" >> "$GITHUB_ENV"
 
       - name: Build the debug APK
         if: inputs.variant == 'debug-apk'
         run: python rune-whisperbook/scripts/build_apk.py --output "$RUNNER_TEMP/apk"
+
+      - name: Check the APK is signed with the shared debug key
+        if: inputs.variant == 'debug-apk' && env.ANDROID_USER_HOME != ''
+        run: |
+          expected=$(keytool -list -v -keystore "$ANDROID_USER_HOME/debug.keystore" -storepass android -alias androiddebugkey \
+            | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')
+          actual=$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$RUNNER_TEMP"/apk/*.apk \
+            | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          echo "debug key $expected, APK signer $actual"
+          [ -n "$expected" ] && [ "$expected" = "$actual" ] || { echo "::error::APK is not signed with the shared debug key"; exit 1; }
 
       - name: Build and sign the Play bundle
         if: inputs.variant == 'play-bundle'
