@@ -9,7 +9,7 @@ one paragraph "# <marker>".  Nothing else in the prose is changed.
 import re
 from pathlib import Path
 
-DL = Path("/Users/chakib/Documents/code/ai/rune-whisperbook/bench/voice-engines/.cache/dl")
+DL = Path(__file__).resolve().parents[2] / "bench/voice-engines/.cache/dl"
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 
 

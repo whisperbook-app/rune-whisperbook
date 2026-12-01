@@ -2,7 +2,7 @@
 """Character-identity measurement on two real novels, driving the real processors as a host would.
 
 Run with the contracts venv (see README_books.md):
-  PYTHONDONTWRITEBYTECODE=1 /Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python run_books.py
+  PYTHONDONTWRITEBYTECODE=1 <workspace>/whisperbook-contracts/.venv/bin/python run_books.py
   options: --books en,fr  --runs main,accept-all  --chapters 12  --hear speakers|all  --work DIR  --out DIR  --debug
 
 Measures only.  Nothing in a processor worktree is modified (the four binaries are only executed).
@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 import wbhost  # noqa: E402
 from wbhost import Findings, Host, Store, jcs, key_of, ref_id, refs_in, schema_errors  # noqa: E402
 
-WT = Path("/Users/chakib/Documents/code/ai/wb-worktrees")
+WT = wbhost.WT
 LANG = "reading.block_language.v1"
 SLICE = "cast.chapter_slice.v1"
 PLAN_PROFILE = {"profile_id": "default", "adapter_id": "whisperbook-conductor", "adapter_version": "1.0.0", "model_assets": [], "settings": {}}

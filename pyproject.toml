@@ -3,6 +3,7 @@ name = "whisperbook-integration"
 version = "1.0.0"
 description = "Black-box verification of independently built Whisperbook modules"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = ["jsonschema>=4.23,<5", "referencing>=0.35,<1", "rfc8785>=0.1.4,<1"]
 
 [dependency-groups]

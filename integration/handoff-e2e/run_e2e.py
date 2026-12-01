@@ -2,7 +2,7 @@
 """End-to-end integration check of the five handoff/* processors, round 2 (testing only).
 
 Run with the contracts venv:
-  PYTHONDONTWRITEBYTECODE=1 /Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python run_e2e.py
+  PYTHONDONTWRITEBYTECODE=1 <workspace>/whisperbook-contracts/.venv/bin/python run_e2e.py
 See README.md.  Nothing in the processor worktrees is modified.
 
 Scenarios (each a fresh book, fresh stores):
@@ -28,6 +28,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import wbhost  # noqa: E402
 from wbhost import BIN, Conductor, Findings, Host, enable_identity, jcs, key_of, ref_id, refs_in, schema_errors  # noqa: E402
 
 # The document adapter versions are read from the binary under test: its current version, and the prior one it
@@ -925,7 +926,7 @@ def main():
     wt = {}
     for n, d in (("contract", "contracts-round-4"), ("document", "document-block-language"), ("cast", "cast-chapter-slices"),
                  ("voice", "voice-utterance-language"), ("conductor", "conductor-slices-language")):
-        path = f"/Users/chakib/Documents/code/ai/wb-worktrees/{d}"
+        path = str(wbhost.WT / d)
         g = lambda *a: subprocess.run(["git", "-C", path, *a], capture_output=True, text=True).stdout.strip()
         wt[n] = {"branch": g("branch", "--show-current"), "head": g("rev-parse", "--short", "HEAD"), "git_status_short": g("status", "--short")}
     RESULTS["worktrees"] = wt

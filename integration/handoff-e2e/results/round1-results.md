@@ -2,7 +2,7 @@
 
 Worktree heads: contract 3cf6fa9, document 9b2b7ad, cast cf04690, voice d7c75c0, conductor 3131f66. `git status --short` is empty
 in all five at the end of the run. Counts below come from `results/results.json`. Paths are under
-`/Users/chakib/Documents/code/ai/wb-worktrees/`.
+`<workspace>/wb-worktrees/`.
 
 ## How far each step got
 

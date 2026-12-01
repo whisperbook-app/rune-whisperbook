@@ -147,7 +147,7 @@ Not asked again: nothing was merged into any `main`, downloaded or pushed during
 
 ## Branches
 
-All under `/Users/chakib/Documents/code/ai/wb-worktrees/`. Test counts are from my own runs.
+All under `<workspace>/wb-worktrees/`. Test counts are from my own runs.
 
 | Module | Branch | Head | Tests |
 | --- | --- | --- | --- |
@@ -273,8 +273,8 @@ Not started: declared equivalence between pack versions (C1), naming the two kin
 ## How to repeat
 
 ```sh
-W=/Users/chakib/Documents/code/ai/wb-worktrees
-PY=/Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python
+W=<workspace>/wb-worktrees
+PY=<workspace>/whisperbook-contracts/.venv/bin/python
 export PYTHONDONTWRITEBYTECODE=1
 
 # contract
@@ -284,9 +284,9 @@ $PY $W/contracts-round-4/tooling/validate.py
 cd $W/conductor-slices-language && CARGO_HOME=$W/.cargo-homes/conductor cargo test --offline
 
 # end to end, then the two novels, on the frozen final builds
-cd /Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e
+cd <workspace>/rune-whisperbook/integration/handoff-e2e
 export WB_BIN_DIR=$W/.frozen-bins/r13   # document 9bb8f6d, cast a54b1a0, conductor a542616, voice 5ae2cd0 (the mains as of 2026-11-15; since 2026-11-16 the conductor main is 90212f9, which is r14)
-export WB_CONTRACT_DIR=/Users/chakib/Documents/code/ai/whisperbook-contracts   # contract main, which knows the opt-in command
+export WB_CONTRACT_DIR=<workspace>/whisperbook-contracts   # contract main, which knows the opt-in command
 $PY run_e2e.py
 $PY run_books.py --books en --runs main --work /tmp/wb-books --out results
 $PY run_books.py --books fr --runs main --work /tmp/wb-books --out results

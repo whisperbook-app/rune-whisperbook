@@ -4,7 +4,7 @@
   "runs": "main",
   "chapters": 12,
   "hear": "all",
-  "work": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/r6/work",
+  "work": "<scratch>/r6/work",
   "out": "results",
   "debug": false
  },

@@ -707,7 +707,7 @@
      }
     }
    },
-   "work_dir": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/e2e-work/slice"
+   "work_dir": "<scratch>/e2e-work/slice"
   },
   "whole-v1": {
    "reading_features": [],
@@ -1171,7 +1171,7 @@
      "chapter-2": true
     }
    },
-   "work_dir": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/e2e-work/whole-v1"
+   "work_dir": "<scratch>/e2e-work/whole-v1"
   },
   "whole-v2": {
    "reading_features": [
@@ -1681,7 +1681,7 @@
     "work_prepare_items": 24,
     "work_items_with_required_features": 24
    },
-   "work_dir": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/e2e-work/piper-read-as"
+   "work_dir": "<scratch>/e2e-work/piper-read-as"
   },
   "piper-blocked": {
    "reading_features": [
@@ -2020,7 +2020,7 @@
      "with_read_as": 0
     }
    },
-   "work_dir": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/e2e-work/piper-blocked"
+   "work_dir": "<scratch>/e2e-work/piper-blocked"
   }
  },
  "worktrees": {

@@ -2,8 +2,10 @@
 
 Results and reading: [docs/architecture/reviews/2026-11-18-cast-measurement.md](../../docs/architecture/reviews/2026-11-18-cast-measurement.md).
 
+`<workspace>` is the folder holding the sibling checkouts: this repository's parent by default, or `WB_WORKSPACE`.
+
 ```sh
-PY=/Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python   # has rfc8785 and jsonschema for ../handoff-e2e/wbhost.py
+PY=<workspace>/whisperbook-contracts/.venv/bin/python   # has rfc8785 and jsonschema for ../handoff-e2e/wbhost.py
 export PYTHONDONTWRITEBYTECODE=1        # WB_BIN_DIR defaults to wb-worktrees/.frozen-bins/r17
 $PY measure.py --book en  --profile rules  --out out/en-rules.json
 $PY measure.py --book frd --profile rules  --out out/frd-rules.json

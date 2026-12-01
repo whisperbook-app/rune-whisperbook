@@ -1,6 +1,6 @@
 # One take per passage: merge one speaker's sentences, trim the silence
 
-Written 2026-11-28. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**.
+Written 2026-11-28. Paths are relative to `<workspace>/`. Each statement is marked **measured**, **decided** (by the owner), **proposed** (my call, open to correction), or **unknown**.
 
 **Owner's answer to the approval question (2026-11-28):** "this app is still not public so there is no need for retro compatibility for now, you can upgrade everything and erase the previous data". I read it as approval, with that change. This version keeps no compatibility with books made before it.
 

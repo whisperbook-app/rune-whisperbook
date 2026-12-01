@@ -1,6 +1,6 @@
 # Remote engine, part 1: phones that cannot run the models use a server's Cast and Voice
 
-Written 2026-11-23. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed**, or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
+Written 2026-11-23. Paths are relative to `<workspace>/`. Each statement is marked **measured**, **decided** (by the owner), **proposed**, or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
 
 ## Why
 

@@ -16,7 +16,7 @@
 - Kotlin, Compose and JUnit 4 for Android.
 - The processors' C ABI: `wb_<module>_call(store_path, invocation_json) -> char*` (NDJSON) and `wb_<module>_free(char*)`.
 
-**Spec:** `docs/plan/2026-11-23-remote-engine-design.md` (approved by the owner on 2026-11-23). Paths below are relative to `/Users/chakib/Documents/code/ai/`.
+**Spec:** `docs/plan/2026-11-23-remote-engine-design.md` (approved by the owner on 2026-11-23). Paths below are relative to `<workspace>/`.
 
 ## Global Constraints
 
@@ -55,7 +55,7 @@
 
 ## Part A: Companion (`whisperbook-companion` 0.2.0)
 
-Verify every task with these commands, run from `wb-worktrees/companion-remote-stages` with `CARGO_HOME=/Users/chakib/Documents/code/ai/wb-worktrees/.cargo-homes/companion`:
+Verify every task with these commands, run from `wb-worktrees/companion-remote-stages` with `CARGO_HOME=<workspace>/wb-worktrees/.cargo-homes/companion`:
 - `cargo fmt --check`
 - `cargo test --locked --offline`
 - `cargo clippy --locked --offline --all-targets -- -D warnings`
@@ -218,7 +218,7 @@ Verify every task with these commands, run from `wb-worktrees/companion-remote-s
 
 ## Part B: Conductor (`whisperbook-conductor` 1.4.8)
 
-Verify with `CARGO_HOME=/Users/chakib/Documents/code/ai/wb-worktrees/.cargo-homes/conductor cargo test --locked --offline` from `wb-worktrees/conductor-unheld-models`. Baseline: 312 pass, 4 ignored.
+Verify with `CARGO_HOME=<workspace>/wb-worktrees/.cargo-homes/conductor cargo test --locked --offline` from `wb-worktrees/conductor-unheld-models`. Baseline: 312 pass, 4 ignored.
 
 ### Task B1: A pinned model file the phone does not hold is accepted
 

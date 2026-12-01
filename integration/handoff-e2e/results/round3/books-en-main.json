@@ -4,8 +4,8 @@
   "runs": "main",
   "chapters": 12,
   "hear": "all",
-  "work": "/private/tmp/claude-501/-Users-chakib-Documents-code-ai-rune-whisperbook/6edc87bb-113f-48c0-bcc7-53e4d3e97b2b/scratchpad/bkw",
-  "out": "/Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e/results",
+  "work": "<scratch>/bkw",
+  "out": "<workspace>/rune-whisperbook/integration/handoff-e2e/results",
   "debug": false
  },
  "texts": {

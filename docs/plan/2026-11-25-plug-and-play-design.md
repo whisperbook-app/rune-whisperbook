@@ -1,6 +1,6 @@
 # Plug-and-play processors: each part local or on a server, chosen once per book
 
-Written 2026-11-25. Paths are relative to `/Users/chakib/Documents/code/ai/`. Each statement is marked **measured**, **decided** (by the owner), **proposed**, or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
+Written 2026-11-25. Paths are relative to `<workspace>/`. Each statement is marked **measured**, **decided** (by the owner), **proposed**, or **unknown**, as in `whisperbook-speaker-model/HANDOFF.md`.
 
 The decisions below were taken by the owner on 2026-11-25 in one design interview (questions Q1–Q17), each by accepting a stated recommendation or by giving their own answer. The decision record is [ADR 0021](../adr/0021-processors-are-plug-and-play-and-a-book-pins-where-each-runs.md). Nothing here is built yet beyond what "What exists today" lists.
 

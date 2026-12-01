@@ -8,10 +8,12 @@ touches the network and never writes under `whisperbook-*`.
 
 ## Run
 
+`<workspace>` is the folder holding the sibling checkouts: this repository's parent by default, or `WB_WORKSPACE`.
+
 Build the four binaries first (debug, offline, own cargo home each):
 
 ```sh
-W=/Users/chakib/Documents/code/ai/wb-worktrees
+W=<workspace>/wb-worktrees
 for n in document-block-language:document cast-chapter-slices:cast voice-utterance-language:voice conductor-slices-language:conductor; do
   (cd $W/${n%%:*} && CARGO_HOME=$W/.cargo-homes/${n##*:} cargo build --offline)
 done
@@ -20,8 +22,8 @@ done
 Then (about 15 s, nothing else needed):
 
 ```sh
-cd /Users/chakib/Documents/code/ai/rune-whisperbook/integration/handoff-e2e
-PYTHONDONTWRITEBYTECODE=1 /Users/chakib/Documents/code/ai/whisperbook-contracts/.venv/bin/python run_e2e.py
+cd <workspace>/rune-whisperbook/integration/handoff-e2e
+PYTHONDONTWRITEBYTECODE=1 <workspace>/whisperbook-contracts/.venv/bin/python run_e2e.py
 # options: --only slice,whole-v1,whole-v2,piper-read-as,piper-blocked   --work DIR (keep the stores and per-call transcript)   --d-sample N   --out DIR
 ```
 
