@@ -1,0 +1,43 @@
+{
+  "passage": "door",
+  "note": "Hand-written cues standing in for a future cue stage. Paragraph indexes follow passages.json. Effects land in a pause between takes, never over words: a wrong or badly placed sound is worse than none.",
+  "bed": {
+    "prompt": "Quiet backstage corridor of an old opera house at night, room tone, faint muffled orchestra and audience murmur far away through thick walls, soft steady hiss of a gas lamp, no speech, no footsteps",
+    "negative_prompt": "speech, talking, voices, singing, footsteps, loud, music in the foreground",
+    "seconds": 110,
+    "level_db": -20,
+    "duck_db": -6
+  },
+  "bed_automation": [
+    {"from_paragraph": 2, "to_paragraph": 4, "gain_db": -8, "why": "An agonizing silence now reigned"},
+    {"from_paragraph": 12, "to_paragraph": 13, "gain_db": -3, "why": "the passage is empty; the door is shut again"}
+  ],
+  "events": [
+    {
+      "before_paragraph": 4,
+      "why": "\"Listen!\" ... then the narrator describes a rustling outside the door, like light silk sliding over the panel.",
+      "gap_ms": 1600,
+      "sounds": [
+        {"file": "kenney-rpg/extracted/OGG/cloth1.ogg", "at_ms": 250},
+        {"file": "kenney-rpg/extracted/OGG/cloth3.ogg", "at_ms": 800}
+      ],
+      "level_db": -30,
+      "lowpass_hz": 2500,
+      "distance": "behind a door"
+    },
+    {
+      "after_paragraph": 10,
+      "why": "Sorelli turned the key and drew back the door.",
+      "gap_ms": 1700,
+      "sounds": [{"file": "door-open/door_open_1.mp3", "at_ms": 100, "max_ms": 2600, "fade_ms": 500}],
+      "level_db": -26
+    },
+    {
+      "after_paragraph": 12,
+      "why": "And the dancer slammed the door again, with a deep sigh.",
+      "gap_ms": 900,
+      "sounds": [{"file": "door-slam/Closing_an_old_door.ogg", "at_ms": 80, "max_ms": 1800, "fade_ms": 400}],
+      "level_db": -22
+    }
+  ]
+}

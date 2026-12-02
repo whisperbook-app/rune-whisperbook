@@ -1,0 +1,90 @@
+{
+  "passage": "door",
+  "version": 3,
+  "note": "v3 after the owner's note on session 20261202-1404: footsteps were heard where the text says 'There was no sound of footsteps.' v2's breathing layer had regular thumps about 0.7 s apart and its rustle six short hits in 2 s. v3 uses continuous sounds with no regular transients; prompts avoid naming the unwanted sound.",
+  "bed": {
+    "prompt": "Quiet backstage corridor of an old opera house at night, room tone, faint muffled orchestra and audience murmur far away through thick walls, soft steady hiss of a gas lamp, no speech, no footsteps",
+    "negative_prompt": "speech, talking, voices, singing, footsteps, loud, music in the foreground",
+    "seconds": 110,
+    "level_db": -20,
+    "duck_db": -6
+  },
+  "bed_automation": [
+    {
+      "from_paragraph": 2,
+      "to_paragraph": 4,
+      "gain_db": -8,
+      "why": "An agonizing silence now reigned"
+    },
+    {
+      "from_paragraph": 12,
+      "to_paragraph": 13,
+      "gain_db": -3,
+      "why": "the passage is empty; the door is shut again"
+    }
+  ],
+  "layers": [
+    {
+      "id": "breathing",
+      "prompt": "Close-up nervous breathing of a frightened young woman, quick shallow breaths in and out, soft and continuous, quiet indoor room, nothing else",
+      "seconds": 30,
+      "from_paragraph": 2,
+      "to_paragraph": 3,
+      "level_db": -22,
+      "duck_db": -4,
+      "fade_ms": 900,
+      "why": "Nothing was heard but the hard breathing of the girls."
+    },
+    {
+      "id": "silk",
+      "prompt": "Light silk fabric sliding slowly across a wooden door panel, one long soft continuous swish, quiet, nothing else",
+      "seconds": 4
+    }
+  ],
+  "events": [
+    {
+      "before_paragraph": 4,
+      "why": "\"Listen!\" ... then the narrator describes a rustling outside the door, like light silk sliding over the panel.",
+      "gap_ms": 2200,
+      "sounds": [
+        {
+          "layer": "silk",
+          "at_ms": 250,
+          "max_ms": 1700,
+          "fade_ms": 500
+        }
+      ],
+      "level_db": -20,
+      "lowpass_hz": 4500,
+      "distance": "behind a door"
+    },
+    {
+      "after_paragraph": 10,
+      "why": "Sorelli turned the key and drew back the door.",
+      "gap_ms": 1700,
+      "sounds": [
+        {
+          "file": "door-open/door_open_1.mp3",
+          "at_ms": 100,
+          "max_ms": 2600,
+          "fade_ms": 500
+        }
+      ],
+      "level_db": -26
+    },
+    {
+      "after_paragraph": 12,
+      "why": "And the dancer slammed the door again, with a deep sigh.",
+      "gap_ms": 900,
+      "sounds": [
+        {
+          "file": "door-slam/Closing_an_old_door.ogg",
+          "at_ms": 80,
+          "max_ms": 1800,
+          "fade_ms": 400
+        }
+      ],
+      "level_db": -22
+    }
+  ]
+}

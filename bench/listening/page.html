@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisperbook listening test</title>
+<style>
+  :root {
+    --paper: #faf7f1; --ink: #2b2722; --soft: #6f675d; --line: #e6dfd3;
+    --warm: #9a6b3f; --card: #fffdf9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #000; --ink: #e9e4da; --soft: #a49b8e; --line: #2a2723; --warm: #d0a273; --card: #0d0c0b; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.6 Literata, "Iowan Old Style", Georgia, serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  h1 { font-weight: 500; font-size: 1.7rem; margin: 0 0 .25rem; }
+  h2 { font-weight: 500; font-size: 1.25rem; margin: 0; }
+  .sub { color: var(--soft); margin: 0 0 2rem; }
+  ol.steps { padding-left: 1.2rem; margin: 0 0 2.5rem; }
+  ol.steps li { margin-bottom: .35rem; }
+  section.passage {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.5rem 1.5rem .5rem; margin-bottom: 2rem;
+  }
+  .where { color: var(--soft); font-size: .92rem; margin: .3rem 0 1.2rem; }
+  .clip { border-top: 1px solid var(--line); padding: 1.1rem 0 1rem; }
+  .clip-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .letter {
+    font-size: 1.15rem; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    display: grid; place-items: center; border: 1px solid var(--warm); color: var(--warm);
+  }
+  audio { flex: 1; min-width: 16rem; height: 2.2rem; }
+  .score { display: flex; align-items: center; gap: .8rem; margin: .9rem 0 .2rem; }
+  .score input[type=range] { flex: 1; accent-color: var(--warm); }
+  .score output { width: 2.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .scale { display: flex; justify-content: space-between; color: var(--soft); font-size: .8rem; margin-bottom: .6rem; }
+  .flags { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .92rem; color: var(--soft); }
+  .flags label { cursor: pointer; }
+  textarea {
+    width: 100%; margin-top: .7rem; min-height: 2.6rem; resize: vertical;
+    font: inherit; font-size: .92rem; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem;
+  }
+  .unrated .score output { color: var(--soft); }
+  footer { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  button {
+    font: inherit; padding: .6rem 1.3rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--warm); background: var(--warm); color: var(--paper);
+  }
+  .status { color: var(--soft); font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Listening test</h1>
+  <p class="sub" id="sub"></p>
+  <ol class="steps">
+    <li>In ElevenReader, play the passage named on each card. That reading is the reference: it scores 100.</li>
+    <li>Play every version below it, in any order and as often as you like. The letters are random and differ between passages.</li>
+    <li>Score how close each version comes to the reference, and tick what bothers you.</li>
+    <li>When every passage is scored, save the results. Your scores are also kept in this browser if you close the page.</li>
+  </ol>
+  <div id="passages"></div>
+  <section class="passage">
+    <h2>Overall</h2>
+    <p class="where">Anything else you noticed: what ElevenReader does that none of these do, or the other way round.</p>
+    <textarea id="overall" placeholder="Optional"></textarea>
+    <p></p>
+  </section>
+  <footer>
+    <button id="save">Save results</button>
+    <span class="status" id="status"></span>
+  </footer>
+</main>
+<script>
+const MANIFEST = /*MANIFEST*/null;
+const FLAGS = [
+  ["pauses", "pauses too long or uneven"],
+  ["seams", "audible joins or cut-offs"],
+  ["flat", "flat or wrong expression"],
+  ["misread", "misread or garbled words"],
+  ["volume", "volume jumps"],
+  ["voice", "voice quality (timbre, noise)"],
+];
+const KEY = "wb-listening-" + MANIFEST.session;
+const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+state.ratings ??= {};
+const persist = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+document.getElementById("sub").textContent =
+  "The Phantom of the Opera, chapter 1 · session " + MANIFEST.session;
+
+const root = document.getElementById("passages");
+for (const p of MANIFEST.passages) {
+  const ratings = (state.ratings[p.id] ??= {});
+  const sec = document.createElement("section");
+  sec.className = "passage";
+  sec.innerHTML = `<h2></h2><p class="where"></p>`;
+  sec.querySelector("h2").textContent = p.title;
+  sec.querySelector(".where").textContent = "In ElevenReader: " + p.elevenreader;
+  for (const c of p.clips) {
+    const r = (ratings[c.letter] ??= { score: null, flags: [], note: "", played: false });
+    const div = document.createElement("div");
+    div.className = "clip" + (r.score === null ? " unrated" : "");
+    div.innerHTML = `
+      <div class="clip-head">
+        <span class="letter"></span>
+        <audio controls preload="metadata"></audio>
+      </div>
+      <div class="score">
+        <input type="range" min="0" max="100" step="1" aria-label="score">
+        <output></output>
+      </div>
+      <div class="scale"><span>0 · far from it</span><span>50 · clearly worse</span><span>100 · as good</span></div>
+      <div class="flags"></div>
+      <textarea placeholder="Note (optional): a moment, a word, a pause"></textarea>`;
+    div.querySelector(".letter").textContent = c.letter;
+    const audio = div.querySelector("audio");
+    audio.src = c.file;
+    audio.addEventListener("play", () => {
+      for (const other of document.querySelectorAll("audio")) if (other !== audio) other.pause();
+      r.played = true; persist();
+    });
+    const range = div.querySelector("input[type=range]");
+    const out = div.querySelector("output");
+    range.value = r.score ?? 50;
+    out.textContent = r.score ?? "–";
+    range.addEventListener("input", () => {
+      r.score = Number(range.value); out.textContent = r.score;
+      div.classList.remove("unrated"); persist();
+    });
+    const flags = div.querySelector(".flags");
+    for (const [id, label] of FLAGS) {
+      const l = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox"; box.checked = r.flags.includes(id);
+      box.addEventListener("change", () => {
+        r.flags = box.checked ? [...new Set([...r.flags, id])] : r.flags.filter(f => f !== id);
+        persist();
+      });
+      l.append(box, " " + label);
+      flags.append(l);
+    }
+    const note = div.querySelector("textarea");
+    note.value = r.note;
+    note.addEventListener("input", () => { r.note = note.value; persist(); });
+    sec.append(div);
+  }
+  root.append(sec);
+}
+const overall = document.getElementById("overall");
+overall.value = state.overall ?? "";
+overall.addEventListener("input", () => { state.overall = overall.value; persist(); });
+
+document.getElementById("save").addEventListener("click", () => {
+  const missing = [];
+  for (const p of MANIFEST.passages)
+    for (const c of p.clips)
+      if (state.ratings[p.id][c.letter].score === null) missing.push(p.title + " " + c.letter);
+  const status = document.getElementById("status");
+  if (missing.length && !confirm("Not scored yet: " + missing.join(", ") + ". Save anyway?")) return;
+  const blob = new Blob([JSON.stringify({ session: MANIFEST.session, saved_at: new Date().toISOString(), ...state }, null, 2)],
+    { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `results-${MANIFEST.session}.json`;
+  a.click();
+  status.textContent = `Saved results-${MANIFEST.session}.json to your Downloads folder. Move it next to this page, then run unblind.py.`;
+});
+</script>
+</body>
+</html>
