@@ -163,7 +163,8 @@ jobs:
           import json, os, sys
           info = json.load(open(sys.argv[1]))
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write(f"application_id={info['application_id']}\nfile={info['package']['file']}\n")
+              out.write(f"application_id={info['application_id']}\nfile={info['package']['file']}\n"
+                        f"release_name={info['version_code']} ({info['app_version']})\n")
           print(f"## {info['package']['file']}\n")
           print(f"- `{info['application_id']}` {info['app_version']} (version code {info['version_code']})")
           print(f"- SHA-256 `{info['package']['sha256']}`, {info['package']['byte_length']:,} bytes")
@@ -189,9 +190,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Pinned to v1.1.5 by commit: this step holds the Play publishing credentials. The bundle carries the R8
-      # mapping and the native symbol tables, which Play reads from it; the mapping also goes up through the API as
-      # the version's deobfuscation file. The symbol tables are not sent again.
+      # Pinned to v1.1.5 by commit: this step holds the Play publishing credentials. Both crash-report files go up
+      # through the API as the version's deobfuscation files: Play did not take the symbol tables from the bundle
+      # (1.8.22 still showed the native-symbols warning until the zip was uploaded). The release is named after its
+      # version; without a name, an update to an existing draft keeps the old draft's name.
       - name: Upload to Google Play
         if: inputs.variant == 'play-bundle' && inputs.play_track != 'none'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
@@ -199,6 +201,8 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ steps.summary.outputs.application_id }}
           releaseFiles: ${{ runner.temp }}/apk/${{ steps.summary.outputs.file }}
+          releaseName: ${{ steps.summary.outputs.release_name }}
           mappingFile: ${{ runner.temp }}/apk/mapping.txt
-          track: ${{ inputs.play_track }}
+          debugSymbols: ${{ runner.temp }}/apk/native-debug-symbols.zip
+          tracks: ${{ inputs.play_track }}
           status: ${{ inputs.play_status }}
