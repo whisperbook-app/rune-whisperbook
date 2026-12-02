@@ -3,9 +3,14 @@
 
 Cross-compiles the four processor libraries for aarch64-linux-android, installs the checksum-pinned sherpa-onnx
 runtime, packages the native bundle and installs it back through Android's own installer, runs Gradle, then checks
-that the APK (or, with --release, the Android App Bundle) carries exactly those bytes. Without --qnn-sdk and
---qairt-from, Cast is built without its NPU and GPU speaker-ranker paths and the package carries no QAIRT libraries;
-the CPU ranker and every other pack still work.
+that the APK (or, with --release, the Android App Bundle) carries exactly those bytes: the pinned libraries as they
+are, the processors as the NDK's llvm-strip makes them from the verified bytes. Without --qnn-sdk and --qairt-from,
+Cast is built without its NPU and GPU speaker-ranker paths and the package carries no QAIRT libraries; the CPU ranker
+and every other pack still work.
+
+A release bundle is shrunk and obfuscated by R8. Its BUNDLE-METADATA carries the R8 mapping and the symbol tables of
+the processors and the bridge (the processors' checked against llvm-objcopy of the verified bytes); Play reads both
+from the bundle. The output folder keeps copies of them, mapping.txt and native-debug-symbols.zip.
 
     uv run python scripts/build_apk.py --output artifacts/apk --android-sdk "$ANDROID_HOME"
     WHISPERBOOK_UPLOAD_STORE_PASSWORD=... uv run python scripts/build_apk.py --release \
@@ -24,9 +29,11 @@ import os
 import platform
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -61,6 +68,19 @@ RUNTIME_ARCHIVES = {
         {"libsherpa-onnx-c-api.so": "libsherpa-onnx-piper.so"}),
 }
 CAST_REFUSALS = {unit: f"this build of Cast has no {unit} path".encode() for unit in ("NPU", "GPU")}
+# 16 KB pages, and a GNU build ID: a tombstone prints it beside each frame, tying the crash to these symbols.
+RUST_LINK_ARGS = ("-Wl,-z,max-page-size=16384", "-Wl,-z,common-page-size=16384", "-Wl,--build-id=sha1")
+SYMTAB, BUILD_ID = ".symtab", ".note.gnu.build-id"
+# The Android Gradle plugin ships the pinned runtime and QAIRT libraries byte for byte (keepDebugSymbols) and strips
+# the processors with the first command; for a release bundle it keeps their symbol tables, made by the second. The
+# same NDK commands run here on the verified bytes must give exactly what it packaged.
+STRIPPED = tuple(f"libwhisperbook_{owner}.so" for owner in OWNERS)
+STRIP = ("llvm-strip", "--strip-unneeded", "-o", "{output}", "{input}")
+SYMBOL_TABLE = ("llvm-objcopy", "--strip-debug", "{input}", "{output}")
+# Where the Android Gradle plugin puts symbol tables (ndk.debugSymbolLevel) and the R8 mapping in a bundle.
+DEBUG_SYMBOLS = "BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/"
+MAPPING = "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map"
+MAPPING_FILE, SYMBOLS_FILE = "mapping.txt", "native-debug-symbols.zip"
 
 
 def sha256(data: bytes) -> str:
@@ -81,18 +101,26 @@ def host_tag(system: str | None = None) -> str:
     return tags[system]
 
 
+def ndk_bin(sdk: Path, system: str | None = None) -> Path:
+    return sdk / "ndk" / NDK_VERSION / "toolchains/llvm/prebuilt" / host_tag(system) / "bin"
+
+
 def cargo_environment(sdk: Path, qnn_sdk: Path | None, system: str | None = None) -> dict[str, str]:
-    """The same cross-compilation settings as whisperbook-android/scripts/build-native.sh, host-independent."""
+    """The same cross-compilation settings as whisperbook-android/scripts/build-native.sh, host-independent.
+
+    Cargo's release profile drops debug info but keeps the symbol table; the strip setting pins that, so no crate's
+    own profile can strip the symbols Play symbolicates native crashes with.
+    """
     ndk = sdk / "ndk" / NDK_VERSION
-    bin_dir = ndk / "toolchains/llvm/prebuilt" / host_tag(system) / "bin"
+    bin_dir = ndk_bin(sdk, system)
     clang = bin_dir / f"{TARGET}{API_LEVEL}-clang"
     if not clang.is_file():
         raise SystemExit(f"build_apk.py: no NDK {NDK_VERSION} clang at {clang}")
     env = dict(os.environ)
     env.update({
         "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER": str(clang),
-        "CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS":
-            "-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384",
+        "CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS": " ".join(f"-C link-arg={arg}" for arg in RUST_LINK_ARGS),
+        "CARGO_PROFILE_RELEASE_STRIP": "debuginfo",
         "CC_aarch64_linux_android": str(clang),
         "CXX_aarch64_linux_android": str(bin_dir / f"{TARGET}{API_LEVEL}-clang++"),
         "AR_aarch64_linux_android": str(bin_dir / "llvm-ar"),
@@ -128,12 +156,55 @@ def build_module(owner: str, repository: Path, env: dict[str, str], with_qairt: 
         missing = missing_cast_paths(library.read_bytes())
         if missing:
             raise SystemExit(f"build_apk.py: {library} has no {' or '.join(missing)} path")
+    check_symbols(library.name, library.read_bytes())
     return library
 
 
 def missing_cast_paths(library: bytes) -> list[str]:
     """A path left out still compiles; Cast then carries its own refusal text for that path."""
     return [unit for unit, refusal in CAST_REFUSALS.items() if refusal in library]
+
+
+def elf_sections(data: bytes) -> dict[str, bytes]:
+    """Section name -> contents of a 64-bit little-endian ELF file, the only kind an arm64 Android library is."""
+    if data[:6] != b"\x7fELF\x02\x01":
+        raise SystemExit("build_apk.py: not a 64-bit little-endian ELF file")
+    (table,) = struct.unpack_from("<Q", data, 0x28)
+    entry_size, count, names_index = struct.unpack_from("<HHH", data, 0x3A)
+
+    def section(index: int) -> tuple[int, bytes]:
+        name, kind = struct.unpack_from("<II", data, table + index * entry_size)
+        offset, size = struct.unpack_from("<QQ", data, table + index * entry_size + 0x18)
+        return name, b"" if kind == 8 else data[offset:offset + size]  # SHT_NOBITS occupies no file bytes.
+
+    names = section(names_index)[1] if count else b""
+    sections = {}
+    for index in range(count):
+        name, contents = section(index)
+        sections[names[name:names.index(b"\0", name)].decode()] = contents
+    return sections
+
+
+def build_id(sections: dict[str, bytes]) -> str | None:
+    """The GNU build ID note's descriptor, in hex; None without one."""
+    note = sections.get(BUILD_ID, b"")
+    if len(note) < 12:
+        return None
+    name_size, descriptor_size, kind = struct.unpack_from("<III", note)
+    start = 12 + (name_size + 3) // 4 * 4
+    if kind != 3 or note[12:12 + name_size] != b"GNU\0" or len(note) < start + descriptor_size:
+        return None
+    return note[start:start + descriptor_size].hex()
+
+
+def check_symbols(name: str, library: bytes) -> str:
+    """A library built here keeps its symbol table and carries a build ID; returns the build ID."""
+    sections = elf_sections(library)
+    identity = build_id(sections)
+    missing = [what for what, absent in ((SYMTAB, SYMTAB not in sections), (BUILD_ID, identity is None)) if absent]
+    if missing:
+        raise SystemExit(f"build_apk.py: {name} has no {' or '.join(missing)}; Play could not symbolicate its crashes")
+    return identity
 
 
 def extract_arm64(archive: Path, members: dict[str, str]) -> dict[str, bytes]:
@@ -206,6 +277,71 @@ def check_package(package: Path, expected: dict[str, str], prefix: str = "lib/ar
             problems.append(f"missing {prefix}{BRIDGE}")
     if problems:
         raise SystemExit(f"build_apk.py: {package.name} check failed: " + "; ".join(problems))
+
+
+def ndk_output(tools: Path, command: tuple[str, ...], library: Path, scratch: Path) -> bytes:
+    """What an NDK tool writes for one library, run the way the Android Gradle plugin runs it."""
+    output = scratch / f"{library.name}.{command[0]}"
+    paths = {"input": str(library), "output": str(output)}
+    subprocess.run([str(tools / command[0]), *(part.format(**paths) for part in command[1:])], check=True)
+    data = output.read_bytes()
+    output.unlink()
+    return data
+
+
+def derived_libraries(native_dir: Path, tools: Path, scratch: Path) -> tuple[dict[str, str], dict[str, dict]]:
+    """(library -> SHA-256 it must ship with, processor -> its stripped bytes' and symbol table's SHA-256).
+
+    A pinned library ships as installed. A processor ships as llvm-strip --strip-unneeded of its verified bytes, and
+    its symbol table is llvm-objcopy --strip-debug of them, both run with this NDK's own tools.
+    """
+    scratch.mkdir(parents=True, exist_ok=True)
+    shipped, stripped = {}, {}
+    for library in sorted(native_dir.glob("*.so")):
+        if library.name not in STRIPPED:
+            shipped[library.name] = file_sha256(library)
+            continue
+        data = ndk_output(tools, STRIP, library, scratch)
+        symbols = ndk_output(tools, SYMBOL_TABLE, library, scratch)
+        shipped[library.name] = sha256(data)
+        stripped[library.name] = {"sha256": sha256(data), "byte_length": len(data),
+                                  "symbol_table_sha256": sha256(symbols),
+                                  "build_id": build_id(elf_sections(library.read_bytes()))}
+    missing = sorted(set(STRIPPED) - set(stripped))
+    if missing:
+        raise SystemExit(f"build_apk.py: {native_dir} has no {', '.join(missing)}")
+    return shipped, stripped
+
+
+def bundle_metadata(bundle: Path, symbol_tables: dict[str, str]) -> tuple[bytes, dict[str, bytes]]:
+    """The R8 mapping and every symbol table a release bundle carries for Play, after checking them.
+
+    The bundle must hold the mapping, the bridge's symbol table, and each processor's symbol table with exactly the
+    expected bytes; pinned libraries are already stripped, so they have none.
+    """
+    with zipfile.ZipFile(bundle) as archive:
+        names = set(archive.namelist())
+        problems = [] if MAPPING in names and archive.getinfo(MAPPING).file_size else [f"no R8 mapping ({MAPPING})"]
+        for name, digest in sorted({**symbol_tables, BRIDGE: None}.items()):
+            entry = f"{DEBUG_SYMBOLS}{name}.sym"
+            if entry not in names:
+                problems.append(f"no symbol table for {name}")
+            elif digest and sha256(archive.read(entry)) != digest:
+                problems.append(f"changed symbol table for {name}")
+        if problems:
+            raise SystemExit(f"build_apk.py: {bundle.name} cannot be symbolicated or deobfuscated: "
+                             + "; ".join(problems))
+        tables = {name.removeprefix(DEBUG_SYMBOLS): archive.read(name) for name in sorted(names)
+                  if name.startswith(DEBUG_SYMBOLS) and name.endswith(".sym")}
+        return archive.read(MAPPING), tables
+
+
+def write_symbols_zip(path: Path, tables: dict[str, bytes]) -> None:
+    """native-debug-symbols.zip in the Android Gradle plugin's layout (arm64-v8a/<library>.sym), reproducibly."""
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(tables.items()):
+            archive.writestr(zipfile.ZipInfo(f"arm64-v8a/{name}", date_time=(1980, 1, 1, 0, 0, 0)), data,
+                             compress_type=zipfile.ZIP_DEFLATED)
 
 
 def jarsigner() -> str:
@@ -308,7 +444,12 @@ def main(argv: list[str] | None = None) -> dict:
     subprocess.run(["./gradlew", task, "--console=plain"], cwd=android, env=env, check=True)
     package = android / built_package
     libraries = {path.name: file_sha256(path) for path in sorted(native_dir.glob("*.so"))}
-    check_package(package, libraries, prefix)
+    with tempfile.TemporaryDirectory() as scratch:
+        shipped, stripped = derived_libraries(native_dir, ndk_bin(args.android_sdk.resolve()), Path(scratch))
+    check_package(package, shipped, prefix)
+    if args.release:
+        mapping, symbol_tables = bundle_metadata(
+            package, {name: entry["symbol_table_sha256"] for name, entry in stripped.items()})
 
     application_id, version, code = gradle_identity((android / "app/build.gradle.kts").read_text())
     if build_type == "debug":
@@ -320,7 +461,13 @@ def main(argv: list[str] | None = None) -> dict:
     if signed:
         sign_bundle(output / name, args.sign_keystore.resolve(), args.sign_alias)
     apk_sha = file_sha256(output / name)
-    (output / "SHA256SUMS").write_text(f"{apk_sha}  {name}\n")
+    sums = {name: apk_sha}
+    if args.release:
+        # Copies of what the bundle itself carries for Play, for retrace, ndk-stack or a manual upload.
+        (output / MAPPING_FILE).write_bytes(mapping)
+        write_symbols_zip(output / SYMBOLS_FILE, symbol_tables)
+        sums.update({file: file_sha256(output / file) for file in (MAPPING_FILE, SYMBOLS_FILE)})
+    (output / "SHA256SUMS").write_text("".join(f"{digest}  {file}\n" for file, digest in sums.items()))
     manifest = json.loads(Path(packaged["manifest"]).read_text())
     info = {
         "application_id": application_id, "app_version": version, "version_code": code,
@@ -332,7 +479,12 @@ def main(argv: list[str] | None = None) -> dict:
         "modules": [{"module_id": m["module_id"], "version": m["version"], "commit": m["source"]["commit"],
                      "dirty": m["source"]["dirty"]} for m in manifest["modules"]],
         "libraries": libraries,
+        "stripped_libraries": stripped,
     }
+    if args.release:
+        info["deobfuscation"] = {"file": MAPPING_FILE, "sha256": sums[MAPPING_FILE], "byte_length": len(mapping)}
+        info["native_debug_symbols"] = {"file": SYMBOLS_FILE, "sha256": sums[SYMBOLS_FILE],
+                                        "symbol_tables": sorted(symbol_tables)}
     (output / "build-info.json").write_text(json.dumps(info, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"package": str(output / name), "sha256": apk_sha, "qairt": with_qairt}))
     return info

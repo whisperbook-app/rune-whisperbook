@@ -171,6 +171,9 @@ jobs:
           print(f"- Android `{info['android_source']['commit']}`")
           for m in info["modules"]:
               print(f"- {m['module_id']} {m['version']} `{m['commit']}`")
+          if "deobfuscation" in info:
+              print(f"- R8 mapping `{info['deobfuscation']['sha256']}`; native symbol tables: "
+                    + ", ".join(info["native_debug_symbols"]["symbol_tables"]))
           EOF
       - uses: actions/upload-artifact@v7
         with:
@@ -181,10 +184,14 @@ jobs:
             ${{ runner.temp }}/apk/SHA256SUMS
             ${{ runner.temp }}/apk/build-info.json
             ${{ runner.temp }}/apk/native-bundle/manifest.json
+            ${{ runner.temp }}/apk/mapping.txt
+            ${{ runner.temp }}/apk/native-debug-symbols.zip
           if-no-files-found: error
           retention-days: 30
 
-      # Pinned to v1.1.5 by commit: this step holds the Play publishing credentials.
+      # Pinned to v1.1.5 by commit: this step holds the Play publishing credentials. The bundle carries the R8
+      # mapping and the native symbol tables, which Play reads from it; the mapping also goes up through the API as
+      # the version's deobfuscation file. The symbol tables are not sent again.
       - name: Upload to Google Play
         if: inputs.variant == 'play-bundle' && inputs.play_track != 'none'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
@@ -192,5 +199,6 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ steps.summary.outputs.application_id }}
           releaseFiles: ${{ runner.temp }}/apk/${{ steps.summary.outputs.file }}
+          mappingFile: ${{ runner.temp }}/apk/mapping.txt
           track: ${{ inputs.play_track }}
           status: ${{ inputs.play_status }}

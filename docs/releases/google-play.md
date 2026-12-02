@@ -30,7 +30,18 @@ The [Android APK workflow](../../.github/workflows/apk.yml) builds a release bun
 
 1. Bump `versionCode` and `versionName` in whisperbook-android. Play refuses a version code it has already seen.
 2. Run the workflow with `variant: play-bundle`, the track and the refs to ship. Keep `play_status: draft` until the app has passed its first review. Until then, the Play API accepts only draft releases, and you roll each one out from Play Console.
-3. The run summary records the bundle's SHA-256 and every component's version and commit. The run's artifact keeps the bundle and `build-info.json` for 30 days.
+3. The run summary records the bundle's SHA-256 and every component's version and commit. The run's artifact keeps the bundle, `build-info.json`, `mapping.txt` and `native-debug-symbols.zip` for 30 days.
+
+## What the bundle gives Play for crash reports
+
+A release build is shrunk and obfuscated by R8. The bundle carries the two files Play Console asks for when it warns about a missing deobfuscation file or missing native debug symbols. Play uses them for crash and ANR reports.
+
+- **The R8 mapping** is at `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`. The upload step also sends it as the version's deobfuscation file (`mappingFile`).
+- **Native symbol tables** (`ndk.debugSymbolLevel = "SYMBOL_TABLE"`) are at `BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/`. They cover the four processor libraries and the JNI bridge. Play reports their crashes with function names, but no file or line numbers. The processors are built with a GNU build ID, which a tombstone prints beside each frame.
+
+Gradle strips the processors and the bridge with the NDK's `llvm-strip --strip-unneeded`. `build_apk.py` runs the same NDK tools on the verified native bundle, and refuses the build unless every shipped processor and its symbol table match those outputs byte for byte. `build-info.json` keeps the verified digests under `libraries` and the shipped ones under `stripped_libraries`. The pinned sherpa-onnx, onnxruntime and QAIRT libraries ship as they are, and the app checks them against their pins. They were stripped by their publishers, so the bundle has no symbols for them.
+
+`mapping.txt` and `native-debug-symbols.zip` in the run's artifact are copies taken from the bundle. To read a Java or Kotlin stack trace yourself, run `retrace mapping.txt trace.txt` (Android command-line tools). The zip holds the symbol tables for native tools such as the NDK's `ndk-stack`. A bundle uploaded by hand already carries both files, so nothing else needs uploading.
 
 ## Production access
 
