@@ -3,7 +3,7 @@
   "repositories": {
     "android": {
       "branch": "main",
-      "commit": "45c953563b9b2ecedc91c3f62f212f29687bdf84",
+      "commit": "d0ae90ea9c2d298947b475355fbd9372f5185676",
       "directory": "../whisperbook-android",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-android",
