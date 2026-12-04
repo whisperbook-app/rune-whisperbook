@@ -43,6 +43,7 @@ class Companion:
         self.log = (directory / "host.log").open("ab")
         self.process = None
         self.context = None
+        self.opener = None
         self.start()
 
     def start(self) -> None:
@@ -50,19 +51,28 @@ class Companion:
                                         stdout=self.log, stderr=self.log)
         deadline = time.monotonic() + 20
         certificate = self.directory / "data" / "dev-cert.pem"
+        last_error: Exception | None = None
         while time.monotonic() < deadline:
             if self.process.poll() is not None:
                 raise AssertionError((self.directory / "host.log").read_text())
             if certificate.exists():
                 self.context = ssl.create_default_context(cafile=str(certificate))
+                # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects rcgen self-signed
+                # dev certs lacking CA:TRUE / KeyUsage while keeping full cert & hostname verification.
+                self.context.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+                # Connect directly to the test's loopback server even when a host proxy is configured.
+                self.opener = urllib.request.build_opener(
+                    urllib.request.ProxyHandler({}),
+                    urllib.request.HTTPSHandler(context=self.context),
+                )
                 try:
                     self.request("GET", "/v1/capabilities")
                     return
-                except (OSError, urllib.error.URLError):
-                    pass
+                except (OSError, urllib.error.URLError) as error:
+                    last_error = error
             time.sleep(0.05)
         self.stop()
-        raise TimeoutError("Companion did not become healthy")
+        raise TimeoutError(f"Companion did not become healthy ({last_error!r})")
 
     def stop(self) -> None:
         if self.process and self.process.poll() is None:
@@ -86,7 +96,7 @@ class Companion:
             actual_headers["Content-Type"] = "application/json"
         actual_headers.update(headers or {})
         request = urllib.request.Request(self.url + path, data=data, method=method, headers=actual_headers)
-        with urllib.request.urlopen(request, context=self.context, timeout=10) as response:
+        with self.opener.open(request, timeout=10) as response:
             raw = response.read()
             if response.headers.get_content_type() == "application/json":
                 return json.loads(raw)
@@ -108,7 +118,7 @@ class Companion:
         # Artifacts with application/json are returned decoded by request(), so use raw bytes.
         req = urllib.request.Request(self.url + f"/v1/artifacts/{reference['sha256']}?book_id={self.book}",
                                      headers={"Authorization": f"Bearer {self.token}"})
-        with urllib.request.urlopen(req, context=self.context, timeout=10) as response:
+        with self.opener.open(req, timeout=10) as response:
             raw = response.read()
         path = target.store / "objects" / reference["sha256"]
         if path.exists():

@@ -1,0 +1,75 @@
+{
+  "contract_version": "1.2.0",
+  "repositories": {
+    "android": {
+      "branch": "main",
+      "commit": "b3bb977bb7b1b2acc4e79efa84b5645cb162b72b",
+      "directory": "../whisperbook-android",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-android",
+      "version": "1.8.26",
+      "version_code": 140
+    },
+    "cast": {
+      "binary": "whisperbook-cast",
+      "branch": "main",
+      "commit": "a36755b373618b55683980ae10a0fe77c023540f",
+      "directory": "../whisperbook-cast",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-cast",
+      "version": "1.10.1"
+    },
+    "companion": {
+      "binary": "whisperbook-companion",
+      "branch": "main",
+      "commit": "82a26b3479072d7b1f2f3c163c1d0fe7213dcf09",
+      "directory": "../whisperbook-companion",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-companion",
+      "version": "0.5.0"
+    },
+    "conductor": {
+      "binary": "whisperbook-conductor",
+      "branch": "main",
+      "commit": "478d3ce0e66fc1bd7e0d6c0983828b43ccfbaae5",
+      "directory": "../whisperbook-conductor",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-conductor",
+      "version": "1.5.1"
+    },
+    "contracts": {
+      "branch": "main",
+      "commit": "ac821fc61f3cb7bcb86f5eee743fa38ff1e72aaf",
+      "directory": "../whisperbook-contracts",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-contracts",
+      "version": "1.2.0"
+    },
+    "document": {
+      "binary": "whisperbook-document",
+      "branch": "main",
+      "commit": "ca2a5b103279a6f0941f270ac85d08c9199be334",
+      "directory": "../whisperbook-document",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-document",
+      "version": "1.6.0"
+    },
+    "speaker_model": {
+      "branch": "main",
+      "commit": "7d548321c928559379fd18452a6921de00321116",
+      "directory": "../whisperbook-speaker-model",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-speaker-model"
+    },
+    "voice": {
+      "binary": "whisperbook-voice",
+      "branch": "main",
+      "commit": "3624dc23fcfce84bb1adc344f4aa04a6ed050659",
+      "directory": "../whisperbook-voice",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-voice",
+      "version": "1.5.0"
+    }
+  },
+  "schema_version": 1
+}

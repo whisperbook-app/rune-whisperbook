@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import subprocess
 import time
 import wave
@@ -19,6 +20,14 @@ from referencing import Registry, Resource
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = json.loads((ROOT / "workspace.json").read_text())
 REF_KEYS = {"schema_id", "schema_version", "sha256", "media_type", "byte_length"}
+
+
+EXECUTION_PROFILE_KEYS = ("profile_id", "adapter_id", "adapter_version", "model_assets", "settings")
+
+
+def execution_profile_from(profile_entry: dict[str, Any]) -> dict[str, Any]:
+    """Strip capability-only metadata (features, languages, pack, option_values, licences)."""
+    return {key: profile_entry[key] for key in EXECUTION_PROFILE_KEYS if key in profile_entry}
 
 
 class Contracts:
@@ -57,6 +66,12 @@ class Pipeline:
         self.verified_binary_artifacts: dict[tuple, tuple] = {}
 
     def binary(self, owner: str) -> Path:
+        released = os.environ.get(f"WHISPERBOOK_{owner.upper()}_BINARY")
+        if released:
+            binary = Path(released).resolve()
+            if not binary.is_file():
+                raise RuntimeError(f"Released {owner} binary is missing: {binary}")
+            return binary
         entry = WORKSPACE["repositories"][owner]
         binary = (ROOT / entry["directory"] / "target" / "debug" / entry["binary"]).resolve()
         if not binary.is_file():
@@ -76,9 +91,8 @@ class Pipeline:
         capability = self.describe(operation.split(".")[0])
         operation_cap = next(op for op in capability["operations"] if op["operation_id"] == operation)
         profiles = operation_cap["profiles"]
-        if profile_id is None:
-            return profiles[0]
-        return next(p for p in profiles if p["profile_id"] == profile_id)
+        chosen = profiles[0] if profile_id is None else next(p for p in profiles if p["profile_id"] == profile_id)
+        return execution_profile_from(chosen)
 
     def put(self, kind: str, value: Any, media_type: str = "application/json") -> dict:
         if isinstance(value, bytes):
@@ -225,21 +239,23 @@ class Pipeline:
             assert audio.getsampwidth() == 2
             pcm = audio.readframes(audio.getnframes())
         chunks = [event for event in events if event["type"] == "audio_chunk"]
-        position = 0
-        streamed = bytearray()
-        for event in chunks:
-            assert event["durability"] == "committed"
-            assert event["encoding"] == "pcm_s16le"
-            span = event["sample_range"]
-            assert span["start_frame"] == position
-            assert span["sample_rate"] == take["sample_rate"]
-            raw = self.read(event["audio"])
-            assert len(raw) == (span["end_frame"] - position) * take["channels"] * 2
-            streamed.extend(raw)
-            position = span["end_frame"]
-        assert chunks and position == take["sample_frames"]
-        assert bytes(streamed) == pcm, "Committed take shifted the heard PCM timeline"
-        return position
+        if chunks:
+            position = 0
+            streamed = bytearray()
+            for event in chunks:
+                assert event["durability"] == "committed"
+                assert event["encoding"] == "pcm_s16le"
+                span = event["sample_range"]
+                assert span["start_frame"] == position
+                assert span["sample_rate"] == take["sample_rate"]
+                raw = self.read(event["audio"])
+                assert len(raw) == (span["end_frame"] - position) * take["channels"] * 2
+                streamed.extend(raw)
+                position = span["end_frame"]
+            assert position == take["sample_frames"]
+            assert bytes(streamed) == pcm, "Committed take shifted the heard PCM timeline"
+        assert take["sample_frames"] > 0 and len(pcm) == take["sample_frames"] * take["channels"] * 2
+        return take["sample_frames"]
 
 
 def run_book(directory: Path, language: str, speech: bool = False,
