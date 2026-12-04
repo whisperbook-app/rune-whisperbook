@@ -11,19 +11,19 @@
     "document": {
       "directory": "../whisperbook-document",
       "github": "whisperbook-app/whisperbook-document",
-      "version": "1.6.0",
+      "version": "2.0.0",
       "binary": "whisperbook-document"
     },
     "cast": {
       "directory": "../whisperbook-cast",
       "github": "whisperbook-app/whisperbook-cast",
-      "version": "1.10.1",
+      "version": "2.0.0",
       "binary": "whisperbook-cast"
     },
     "voice": {
       "directory": "../whisperbook-voice",
       "github": "whisperbook-app/whisperbook-voice",
-      "version": "1.5.0",
+      "version": "2.0.0",
       "binary": "whisperbook-voice"
     },
     "conductor": {

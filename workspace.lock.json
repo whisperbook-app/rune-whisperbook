@@ -13,11 +13,11 @@
     "cast": {
       "binary": "whisperbook-cast",
       "branch": "main",
-      "commit": "a36755b373618b55683980ae10a0fe77c023540f",
+      "commit": "36148181ff4fbb76b7e7629b20215b7d9a25b331",
       "directory": "../whisperbook-cast",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-cast",
-      "version": "1.10.1"
+      "version": "2.0.0"
     },
     "companion": {
       "binary": "whisperbook-companion",
@@ -48,11 +48,11 @@
     "document": {
       "binary": "whisperbook-document",
       "branch": "main",
-      "commit": "ca2a5b103279a6f0941f270ac85d08c9199be334",
+      "commit": "888befd17a5cc8afcf08a10a2a1b659543e40fcc",
       "directory": "../whisperbook-document",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-document",
-      "version": "1.6.0"
+      "version": "2.0.0"
     },
     "speaker_model": {
       "branch": "main",
@@ -64,11 +64,11 @@
     "voice": {
       "binary": "whisperbook-voice",
       "branch": "main",
-      "commit": "3624dc23fcfce84bb1adc344f4aa04a6ed050659",
+      "commit": "e17e690a1b25eb93b25d01bf4b89e7cddb647f19",
       "directory": "../whisperbook-voice",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-voice",
-      "version": "1.5.0"
+      "version": "2.0.0"
     }
   },
   "schema_version": 1
