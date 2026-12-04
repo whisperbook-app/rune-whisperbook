@@ -3,12 +3,12 @@
   "repositories": {
     "android": {
       "branch": "main",
-      "commit": "b3bb977bb7b1b2acc4e79efa84b5645cb162b72b",
+      "commit": "4c003524e4a35dea3d54ed535d4f6dc3e7bd4ee2",
       "directory": "../whisperbook-android",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-android",
-      "version": "1.8.26",
-      "version_code": 140
+      "version": "2.0.0",
+      "version_code": 200
     },
     "cast": {
       "binary": "whisperbook-cast",

@@ -35,7 +35,7 @@
     "android": {
       "directory": "../whisperbook-android",
       "github": "whisperbook-app/whisperbook-android",
-      "version": "1.8.26"
+      "version": "2.0.0"
     },
     "companion": {
       "directory": "../whisperbook-companion",
