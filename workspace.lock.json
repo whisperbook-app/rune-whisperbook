@@ -1,5 +1,5 @@
 {
-  "contract_version": "1.2.0",
+  "contract_version": "2.0.0",
   "repositories": {
     "android": {
       "branch": "main",
@@ -39,11 +39,11 @@
     },
     "contracts": {
       "branch": "main",
-      "commit": "ac821fc61f3cb7bcb86f5eee743fa38ff1e72aaf",
+      "commit": "156cbcdd6ce9a868d5c983ccbb53c33bf7b0ed90",
       "directory": "../whisperbook-contracts",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-contracts",
-      "version": "1.2.0"
+      "version": "2.0.0"
     },
     "document": {
       "binary": "whisperbook-document",
