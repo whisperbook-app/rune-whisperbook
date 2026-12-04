@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -15,14 +16,20 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts/checks"
 
 
+def cargo_home(owner: str) -> str:
+    configured = os.environ.get("CARGO_HOME")
+    if configured:
+        return configured
+    if owner == "voice":
+        voice_cache = ROOT.parent / "whisperbook-voice/.cache/cargo"
+        if voice_cache.exists():
+            return str(voice_cache)
+    return str(Path(tempfile.gettempdir()) / f"whisperbook-{owner}-cargo")
+
+
 def check(owner: str) -> dict:
     repository = ROOT.parent / f"whisperbook-{owner}"
-    cache = {"document": "/private/tmp/whisperbook-document-cargo",
-             "cast": "/private/tmp/whisperbook-cast-cargo",
-             "voice": str(ROOT.parent / "whisperbook-voice/.cache/cargo"),
-             "conductor": "/private/tmp/whisperbook-conductor-cargo",
-             "companion": "/private/tmp/whisperbook-companion-cargo"}[owner]
-    environment = dict(os.environ, CARGO_HOME=cache)
+    environment = dict(os.environ, CARGO_HOME=cargo_home(owner))
     commands = [["cargo", "fmt", "--check"], ["cargo", "test", "--locked"],
                 ["cargo", "clippy", "--locked", "--all-targets", "--", "-D", "warnings"],
                 ["cargo", "build", "--locked"]]

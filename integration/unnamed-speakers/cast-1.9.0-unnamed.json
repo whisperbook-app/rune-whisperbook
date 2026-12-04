@@ -1,0 +1,2136 @@
+{
+ "judge": "PDNC labels of work/examples/<book>.jsonl; names by eval/phase1_check.py (bare surnames); descriptions by article-stripped PDNC aliases",
+ "books": {
+  "pdnc-PrideAndPrejudice": {
+   "lines (PDNC labelled)": 3598,
+   "of which the speaker is on the roster": 3558,
+   "1.8.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2358
+   },
+   "1.9.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2358
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2318
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2318
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2318
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 1214,
+    "wrong": 26,
+    "open": 2318
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 0,
+    "open": 40
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 0,
+    "wrong": 0,
+    "open": 40
+   },
+   "decisions changed (all spans)": {},
+   "description answers (labelled lines)": 0,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "real errors or wrong voice (either)": 0
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 2973,
+    "1.9.0 all": 3152,
+    "1.9.0 description": 179,
+    "per chapter 1.8.0 (mean, max)": [
+     48.7,
+     84
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     51.7,
+     89
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     25,
+     28,
+     3
+    ],
+    "chapter-2": [
+     21,
+     21,
+     0
+    ],
+    "chapter-3": [
+     49,
+     56,
+     7
+    ],
+    "chapter-4": [
+     25,
+     28,
+     3
+    ],
+    "chapter-5": [
+     49,
+     50,
+     1
+    ],
+    "chapter-6": [
+     61,
+     64,
+     3
+    ],
+    "chapter-7": [
+     54,
+     58,
+     4
+    ],
+    "chapter-8": [
+     45,
+     48,
+     3
+    ],
+    "chapter-9": [
+     47,
+     50,
+     3
+    ],
+    "chapter-10": [
+     41,
+     43,
+     2
+    ],
+    "chapter-11": [
+     34,
+     34,
+     0
+    ],
+    "chapter-12": [
+     27,
+     27,
+     0
+    ],
+    "chapter-13": [
+     46,
+     48,
+     2
+    ],
+    "chapter-14": [
+     28,
+     28,
+     0
+    ],
+    "chapter-15": [
+     45,
+     52,
+     7
+    ],
+    "chapter-16": [
+     60,
+     64,
+     4
+    ],
+    "chapter-17": [
+     42,
+     44,
+     2
+    ],
+    "chapter-18": [
+     84,
+     89,
+     5
+    ],
+    "chapter-19": [
+     46,
+     48,
+     2
+    ],
+    "chapter-20": [
+     41,
+     43,
+     2
+    ],
+    "chapter-21": [
+     51,
+     54,
+     3
+    ],
+    "chapter-22": [
+     33,
+     37,
+     4
+    ],
+    "chapter-23": [
+     67,
+     69,
+     2
+    ],
+    "chapter-24": [
+     49,
+     50,
+     1
+    ],
+    "chapter-25": [
+     54,
+     56,
+     2
+    ],
+    "chapter-26": [
+     59,
+     64,
+     5
+    ],
+    "chapter-27": [
+     46,
+     48,
+     2
+    ],
+    "chapter-28": [
+     33,
+     33,
+     0
+    ],
+    "chapter-29": [
+     66,
+     69,
+     3
+    ],
+    "chapter-30": [
+     35,
+     41,
+     6
+    ],
+    "chapter-31": [
+     37,
+     37,
+     0
+    ],
+    "chapter-32": [
+     36,
+     39,
+     3
+    ],
+    "chapter-33": [
+     53,
+     53,
+     0
+    ],
+    "chapter-34": [
+     32,
+     33,
+     1
+    ],
+    "chapter-35": [
+     50,
+     51,
+     1
+    ],
+    "chapter-36": [
+     43,
+     49,
+     6
+    ],
+    "chapter-37": [
+     49,
+     51,
+     2
+    ],
+    "chapter-38": [
+     27,
+     28,
+     1
+    ],
+    "chapter-39": [
+     56,
+     61,
+     5
+    ],
+    "chapter-40": [
+     43,
+     43,
+     0
+    ],
+    "chapter-41": [
+     54,
+     59,
+     5
+    ],
+    "chapter-42": [
+     66,
+     71,
+     5
+    ],
+    "chapter-43": [
+     67,
+     76,
+     9
+    ],
+    "chapter-44": [
+     44,
+     52,
+     8
+    ],
+    "chapter-45": [
+     44,
+     47,
+     3
+    ],
+    "chapter-46": [
+     76,
+     81,
+     5
+    ],
+    "chapter-47": [
+     76,
+     76,
+     0
+    ],
+    "chapter-48": [
+     54,
+     57,
+     3
+    ],
+    "chapter-49": [
+     75,
+     78,
+     3
+    ],
+    "chapter-50": [
+     46,
+     52,
+     6
+    ],
+    "chapter-51": [
+     50,
+     52,
+     2
+    ],
+    "chapter-52": [
+     70,
+     73,
+     3
+    ],
+    "chapter-53": [
+     68,
+     71,
+     3
+    ],
+    "chapter-54": [
+     35,
+     36,
+     1
+    ],
+    "chapter-55": [
+     49,
+     54,
+     5
+    ],
+    "chapter-56": [
+     59,
+     62,
+     3
+    ],
+    "chapter-57": [
+     52,
+     56,
+     4
+    ],
+    "chapter-58": [
+     44,
+     45,
+     1
+    ],
+    "chapter-59": [
+     61,
+     64,
+     3
+    ],
+    "chapter-60": [
+     50,
+     51,
+     1
+    ],
+    "chapter-61": [
+     44,
+     50,
+     6
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 61,
+    "ranker_model_answers": 48,
+    "ranker_titled_rule_answers": 1,
+    "ranker_quote_answers": 25
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    2657.7,
+    1637.1
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 60,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-HardTimes": {
+   "lines (PDNC labelled)": 4350,
+   "of which the speaker is on the roster": 4188,
+   "1.8.0": {
+    "right": 1463,
+    "wrong": 13,
+    "open": 2874
+   },
+   "1.9.0": {
+    "right": 1521,
+    "wrong": 41,
+    "open": 2788
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 1463,
+    "wrong": 8,
+    "open": 2717
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 1478,
+    "wrong": 36,
+    "open": 2674
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 1208,
+    "wrong": 263,
+    "open": 2717
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 1223,
+    "wrong": 291,
+    "open": 2674
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 5,
+    "open": 157
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 43,
+    "wrong": 5,
+    "open": 114
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 95
+   },
+   "description answers (labelled lines)": 86,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "not split-voice, right": 43,
+    "real errors or wrong voice (either)": 0,
+    "right": 58,
+    "split-voice, right": 15,
+    "split-voice, wrong by aliases": 28,
+    "wrong by PDNC aliases": 28,
+    "wrong by aliases, read: alias gap": 28
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 9,
+   "candidates": {
+    "1.8.0 all": 2740,
+    "1.9.0 all": 2885,
+    "1.9.0 description": 145,
+    "per chapter 1.8.0 (mean, max)": [
+     70.3,
+     152
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     74.0,
+     158
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     4,
+     4,
+     0
+    ],
+    "chapter-2": [
+     1,
+     1,
+     0
+    ],
+    "chapter-3": [
+     6,
+     6,
+     0
+    ],
+    "chapter-4": [
+     67,
+     74,
+     7
+    ],
+    "chapter-5": [
+     59,
+     65,
+     6
+    ],
+    "chapter-6": [
+     61,
+     64,
+     3
+    ],
+    "chapter-7": [
+     57,
+     63,
+     6
+    ],
+    "chapter-8": [
+     150,
+     158,
+     8
+    ],
+    "chapter-9": [
+     101,
+     105,
+     4
+    ],
+    "chapter-10": [
+     57,
+     58,
+     1
+    ],
+    "chapter-11": [
+     71,
+     73,
+     2
+    ],
+    "chapter-12": [
+     46,
+     50,
+     4
+    ],
+    "chapter-13": [
+     77,
+     79,
+     2
+    ],
+    "chapter-14": [
+     48,
+     51,
+     3
+    ],
+    "chapter-15": [
+     60,
+     64,
+     4
+    ],
+    "chapter-16": [
+     58,
+     62,
+     4
+    ],
+    "chapter-17": [
+     71,
+     72,
+     1
+    ],
+    "chapter-18": [
+     67,
+     69,
+     2
+    ],
+    "chapter-19": [
+     114,
+     123,
+     9
+    ],
+    "chapter-20": [
+     91,
+     99,
+     8
+    ],
+    "chapter-21": [
+     42,
+     45,
+     3
+    ],
+    "chapter-22": [
+     70,
+     73,
+     3
+    ],
+    "chapter-23": [
+     83,
+     84,
+     1
+    ],
+    "chapter-24": [
+     114,
+     122,
+     8
+    ],
+    "chapter-25": [
+     104,
+     111,
+     7
+    ],
+    "chapter-26": [
+     122,
+     126,
+     4
+    ],
+    "chapter-27": [
+     79,
+     83,
+     4
+    ],
+    "chapter-28": [
+     52,
+     54,
+     2
+    ],
+    "chapter-29": [
+     79,
+     83,
+     4
+    ],
+    "chapter-30": [
+     23,
+     23,
+     0
+    ],
+    "chapter-31": [
+     31,
+     32,
+     1
+    ],
+    "chapter-32": [
+     71,
+     79,
+     8
+    ],
+    "chapter-33": [
+     66,
+     68,
+     2
+    ],
+    "chapter-34": [
+     83,
+     85,
+     2
+    ],
+    "chapter-35": [
+     82,
+     90,
+     8
+    ],
+    "chapter-36": [
+     72,
+     74,
+     2
+    ],
+    "chapter-37": [
+     152,
+     157,
+     5
+    ],
+    "chapter-38": [
+     79,
+     80,
+     1
+    ],
+    "chapter-39": [
+     70,
+     76,
+     6
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 39,
+    "ranker_model_answers": 33,
+    "ranker_description_answers": 12,
+    "ranker_quote_answers": 20,
+    "ranker_titled_rule_answers": 3
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    1727.3,
+    1049.9
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 37,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-OliverTwist": {
+   "lines (PDNC labelled)": 6139,
+   "of which the speaker is on the roster": 5725,
+   "1.8.0": {
+    "right": 1686,
+    "wrong": 21,
+    "open": 4432
+   },
+   "1.9.0": {
+    "right": 1862,
+    "wrong": 793,
+    "open": 3484
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 1686,
+    "wrong": 21,
+    "open": 4018
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 1837,
+    "wrong": 653,
+    "open": 3235
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 1686,
+    "wrong": 21,
+    "open": 4018
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 1837,
+    "wrong": 653,
+    "open": 3235
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 0,
+    "open": 414
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 25,
+    "wrong": 140,
+    "open": 249
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 948
+   },
+   "description answers (labelled lines)": 948,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 13,
+    "lines of those candidates": 163,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 54,
+    "not split-voice, right": 25,
+    "not split-voice, wrong by aliases": 147,
+    "real errors or wrong voice (either)": 56,
+    "right": 176,
+    "split-voice, right": 151,
+    "split-voice, wrong by aliases": 625,
+    "wrong by PDNC aliases": 772,
+    "wrong by aliases, read: alias gap": 770,
+    "wrong by aliases, read: real error": 2
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 3379,
+    "1.9.0 all": 3743,
+    "1.9.0 description": 364,
+    "per chapter 1.8.0 (mean, max)": [
+     86.6,
+     268
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     96.0,
+     295
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     4,
+     4,
+     0
+    ],
+    "chapter-2": [
+     20,
+     28,
+     8
+    ],
+    "chapter-3": [
+     77,
+     92,
+     15
+    ],
+    "chapter-4": [
+     54,
+     60,
+     6
+    ],
+    "chapter-5": [
+     118,
+     135,
+     17
+    ],
+    "chapter-6": [
+     52,
+     56,
+     4
+    ],
+    "chapter-7": [
+     54,
+     63,
+     9
+    ],
+    "chapter-8": [
+     75,
+     84,
+     9
+    ],
+    "chapter-9": [
+     268,
+     295,
+     27
+    ],
+    "chapter-10": [
+     80,
+     87,
+     7
+    ],
+    "chapter-11": [
+     93,
+     100,
+     7
+    ],
+    "chapter-12": [
+     81,
+     90,
+     9
+    ],
+    "chapter-13": [
+     77,
+     84,
+     7
+    ],
+    "chapter-14": [
+     96,
+     102,
+     6
+    ],
+    "chapter-15": [
+     74,
+     83,
+     9
+    ],
+    "chapter-16": [
+     70,
+     75,
+     5
+    ],
+    "chapter-17": [
+     130,
+     137,
+     7
+    ],
+    "chapter-18": [
+     56,
+     63,
+     7
+    ],
+    "chapter-19": [
+     160,
+     174,
+     14
+    ],
+    "chapter-20": [
+     71,
+     80,
+     9
+    ],
+    "chapter-21": [
+     73,
+     89,
+     16
+    ],
+    "chapter-22": [
+     39,
+     49,
+     10
+    ],
+    "chapter-23": [
+     47,
+     58,
+     11
+    ],
+    "chapter-24": [
+     100,
+     109,
+     9
+    ],
+    "chapter-25": [
+     67,
+     78,
+     11
+    ],
+    "chapter-26": [
+     139,
+     157,
+     18
+    ],
+    "chapter-27": [
+     205,
+     227,
+     22
+    ],
+    "chapter-28": [
+     43,
+     46,
+     3
+    ],
+    "chapter-29": [
+     175,
+     192,
+     17
+    ],
+    "chapter-30": [
+     108,
+     116,
+     8
+    ],
+    "chapter-31": [
+     60,
+     63,
+     3
+    ],
+    "chapter-32": [
+     43,
+     45,
+     2
+    ],
+    "chapter-33": [
+     78,
+     85,
+     7
+    ],
+    "chapter-34": [
+     62,
+     66,
+     4
+    ],
+    "chapter-35": [
+     72,
+     80,
+     8
+    ],
+    "chapter-36": [
+     68,
+     72,
+     4
+    ],
+    "chapter-37": [
+     172,
+     190,
+     18
+    ],
+    "chapter-38": [
+     70,
+     76,
+     6
+    ],
+    "chapter-39": [
+     48,
+     53,
+     5
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 39,
+    "ranker_description_answers": 35,
+    "ranker_model_answers": 28,
+    "ranker_quote_answers": 14
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    1847.9,
+    1142.2
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 38,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-TheAgeOfInnocence": {
+   "lines (PDNC labelled)": 2477,
+   "of which the speaker is on the roster": 2422,
+   "1.8.0": {
+    "right": 839,
+    "wrong": 48,
+    "open": 1590
+   },
+   "1.9.0": {
+    "right": 843,
+    "wrong": 67,
+    "open": 1567
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 839,
+    "wrong": 47,
+    "open": 1536
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 839,
+    "wrong": 65,
+    "open": 1518
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 802,
+    "wrong": 84,
+    "open": 1536
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 802,
+    "wrong": 102,
+    "open": 1518
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 1,
+    "open": 54
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 4,
+    "wrong": 2,
+    "open": 49
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 24
+   },
+   "description answers (labelled lines)": 23,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "not split-voice, right": 4,
+    "not split-voice, wrong by aliases": 1,
+    "real errors or wrong voice (either)": 0,
+    "right": 4,
+    "split-voice, wrong by aliases": 18,
+    "wrong by PDNC aliases": 19,
+    "wrong by aliases, read: alias gap": 19
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 1,
+   "candidates": {
+    "1.8.0 all": 3516,
+    "1.9.0 all": 3724,
+    "1.9.0 description": 208,
+    "per chapter 1.8.0 (mean, max)": [
+     100.5,
+     171
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     106.4,
+     185
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     2,
+     2,
+     0
+    ],
+    "chapter-3": [
+     87,
+     95,
+     8
+    ],
+    "chapter-4": [
+     89,
+     96,
+     7
+    ],
+    "chapter-5": [
+     76,
+     79,
+     3
+    ],
+    "chapter-6": [
+     71,
+     76,
+     5
+    ],
+    "chapter-7": [
+     112,
+     119,
+     7
+    ],
+    "chapter-8": [
+     134,
+     141,
+     7
+    ],
+    "chapter-9": [
+     91,
+     92,
+     1
+    ],
+    "chapter-10": [
+     104,
+     115,
+     11
+    ],
+    "chapter-11": [
+     140,
+     146,
+     6
+    ],
+    "chapter-12": [
+     143,
+     150,
+     7
+    ],
+    "chapter-13": [
+     94,
+     102,
+     8
+    ],
+    "chapter-14": [
+     137,
+     142,
+     5
+    ],
+    "chapter-15": [
+     73,
+     79,
+     6
+    ],
+    "chapter-16": [
+     84,
+     92,
+     8
+    ],
+    "chapter-17": [
+     91,
+     99,
+     8
+    ],
+    "chapter-18": [
+     92,
+     95,
+     3
+    ],
+    "chapter-19": [
+     137,
+     140,
+     3
+    ],
+    "chapter-20": [
+     97,
+     102,
+     5
+    ],
+    "chapter-22": [
+     124,
+     131,
+     7
+    ],
+    "chapter-23": [
+     131,
+     140,
+     9
+    ],
+    "chapter-24": [
+     142,
+     150,
+     8
+    ],
+    "chapter-25": [
+     113,
+     116,
+     3
+    ],
+    "chapter-26": [
+     64,
+     70,
+     6
+    ],
+    "chapter-27": [
+     40,
+     40,
+     0
+    ],
+    "chapter-28": [
+     75,
+     79,
+     4
+    ],
+    "chapter-29": [
+     122,
+     126,
+     4
+    ],
+    "chapter-30": [
+     86,
+     99,
+     13
+    ],
+    "chapter-31": [
+     83,
+     87,
+     4
+    ],
+    "chapter-32": [
+     73,
+     75,
+     2
+    ],
+    "chapter-33": [
+     76,
+     82,
+     6
+    ],
+    "chapter-34": [
+     108,
+     113,
+     5
+    ],
+    "chapter-35": [
+     91,
+     96,
+     5
+    ],
+    "chapter-36": [
+     163,
+     173,
+     10
+    ],
+    "chapter-37": [
+     171,
+     185,
+     14
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 37,
+    "ranker_model_answers": 31,
+    "ranker_quote_answers": 16,
+    "ranker_description_answers": 10,
+    "ranker_titled_rule_answers": 4
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    1559.0,
+    978.3
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 34,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-TheSignOfTheFour": {
+   "lines (PDNC labelled)": 1811,
+   "of which the speaker is on the roster": 1787,
+   "1.8.0": {
+    "right": 568,
+    "wrong": 1,
+    "open": 1242
+   },
+   "1.9.0": {
+    "right": 569,
+    "wrong": 10,
+    "open": 1232
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 555,
+    "wrong": 1,
+    "open": 1231
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 556,
+    "wrong": 10,
+    "open": 1221
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 555,
+    "wrong": 1,
+    "open": 1231
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 556,
+    "wrong": 10,
+    "open": 1221
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 13,
+    "wrong": 0,
+    "open": 11
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 13,
+    "wrong": 0,
+    "open": 11
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 10
+   },
+   "description answers (labelled lines)": 10,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "real errors or wrong voice (either)": 0,
+    "right": 1,
+    "split-voice, right": 1,
+    "split-voice, wrong by aliases": 9,
+    "wrong by PDNC aliases": 9,
+    "wrong by aliases, read: alias gap": 9
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 1104,
+    "1.9.0 all": 1152,
+    "1.9.0 description": 48,
+    "per chapter 1.8.0 (mean, max)": [
+     92.0,
+     191
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     96.0,
+     199
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     78,
+     79,
+     1
+    ],
+    "chapter-2": [
+     64,
+     67,
+     3
+    ],
+    "chapter-3": [
+     58,
+     61,
+     3
+    ],
+    "chapter-4": [
+     73,
+     77,
+     4
+    ],
+    "chapter-5": [
+     55,
+     62,
+     7
+    ],
+    "chapter-6": [
+     89,
+     95,
+     6
+    ],
+    "chapter-7": [
+     114,
+     118,
+     4
+    ],
+    "chapter-8": [
+     133,
+     134,
+     1
+    ],
+    "chapter-9": [
+     99,
+     103,
+     4
+    ],
+    "chapter-10": [
+     87,
+     90,
+     3
+    ],
+    "chapter-11": [
+     63,
+     67,
+     4
+    ],
+    "chapter-12": [
+     191,
+     199,
+     8
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 12,
+    "ranker_model_answers": 11,
+    "ranker_quote_answers": 9,
+    "ranker_storyteller_lines": 11,
+    "ranker_name_without_candidate": 2,
+    "ranker_description_answers": 4,
+    "ranker_titled_rule_answers": 1
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    451.8,
+    338.4
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 12,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-TheGambler": {
+   "lines (PDNC labelled)": 2213,
+   "of which the speaker is on the roster": 1645,
+   "1.8.0": {
+    "right": 988,
+    "wrong": 0,
+    "open": 1225
+   },
+   "1.9.0": {
+    "right": 1003,
+    "wrong": 10,
+    "open": 1200
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 845,
+    "wrong": 0,
+    "open": 800
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 848,
+    "wrong": 10,
+    "open": 787
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 845,
+    "wrong": 0,
+    "open": 800
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 848,
+    "wrong": 10,
+    "open": 787
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 143,
+    "wrong": 0,
+    "open": 425
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 155,
+    "wrong": 0,
+    "open": 413
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 25
+   },
+   "description answers (labelled lines)": 25,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "not split-voice, right": 12,
+    "real errors or wrong voice (either)": 0,
+    "right": 15,
+    "split-voice, right": 3,
+    "split-voice, wrong by aliases": 10,
+    "wrong by PDNC aliases": 10,
+    "wrong by aliases, read: alias gap": 10
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 1504,
+    "1.9.0 all": 1574,
+    "1.9.0 description": 70,
+    "per chapter 1.8.0 (mean, max)": [
+     83.6,
+     129
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     87.4,
+     139
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     5,
+     5,
+     0
+    ],
+    "chapter-2": [
+     115,
+     117,
+     2
+    ],
+    "chapter-3": [
+     48,
+     51,
+     3
+    ],
+    "chapter-4": [
+     63,
+     66,
+     3
+    ],
+    "chapter-5": [
+     51,
+     52,
+     1
+    ],
+    "chapter-6": [
+     72,
+     75,
+     3
+    ],
+    "chapter-7": [
+     66,
+     68,
+     2
+    ],
+    "chapter-8": [
+     82,
+     84,
+     2
+    ],
+    "chapter-9": [
+     75,
+     77,
+     2
+    ],
+    "chapter-10": [
+     104,
+     110,
+     6
+    ],
+    "chapter-11": [
+     129,
+     139,
+     10
+    ],
+    "chapter-12": [
+     84,
+     93,
+     9
+    ],
+    "chapter-13": [
+     124,
+     128,
+     4
+    ],
+    "chapter-14": [
+     104,
+     111,
+     7
+    ],
+    "chapter-15": [
+     76,
+     81,
+     5
+    ],
+    "chapter-16": [
+     110,
+     114,
+     4
+    ],
+    "chapter-17": [
+     102,
+     106,
+     4
+    ],
+    "chapter-18": [
+     94,
+     97,
+     3
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 18,
+    "ranker_model_answers": 13,
+    "ranker_quote_answers": 10,
+    "ranker_storyteller_lines": 17,
+    "ranker_name_without_candidate": 2,
+    "ranker_description_answers": 6
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    753.5,
+    493.7
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 17,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-TheInvisibleMan": {
+   "lines (PDNC labelled)": 1964,
+   "of which the speaker is on the roster": 1610,
+   "1.8.0": {
+    "right": 751,
+    "wrong": 4,
+    "open": 1209
+   },
+   "1.9.0": {
+    "right": 814,
+    "wrong": 18,
+    "open": 1132
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 751,
+    "wrong": 3,
+    "open": 856
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 757,
+    "wrong": 3,
+    "open": 850
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 751,
+    "wrong": 3,
+    "open": 856
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 757,
+    "wrong": 3,
+    "open": 850
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 1,
+    "open": 353
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 57,
+    "wrong": 15,
+    "open": 282
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 77
+   },
+   "description answers (labelled lines)": 77,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 0,
+    "lines of those candidates": 0,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 0,
+    "not split-voice, right": 57,
+    "not split-voice, wrong by aliases": 14,
+    "real errors or wrong voice (either)": 0,
+    "right": 63,
+    "split-voice, right": 6,
+    "wrong by PDNC aliases": 14,
+    "wrong by aliases, read: alias gap": 14
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 1281,
+    "1.9.0 all": 1360,
+    "1.9.0 description": 79,
+    "per chapter 1.8.0 (mean, max)": [
+     44.2,
+     87
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     46.9,
+     91
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     5,
+     5,
+     0
+    ],
+    "chapter-2": [
+     30,
+     34,
+     4
+    ],
+    "chapter-3": [
+     50,
+     53,
+     3
+    ],
+    "chapter-4": [
+     54,
+     58,
+     4
+    ],
+    "chapter-5": [
+     73,
+     76,
+     3
+    ],
+    "chapter-6": [
+     19,
+     20,
+     1
+    ],
+    "chapter-7": [
+     45,
+     48,
+     3
+    ],
+    "chapter-8": [
+     87,
+     91,
+     4
+    ],
+    "chapter-9": [
+     4,
+     5,
+     1
+    ],
+    "chapter-10": [
+     49,
+     50,
+     1
+    ],
+    "chapter-11": [
+     38,
+     42,
+     4
+    ],
+    "chapter-12": [
+     35,
+     37,
+     2
+    ],
+    "chapter-13": [
+     68,
+     69,
+     1
+    ],
+    "chapter-14": [
+     19,
+     20,
+     1
+    ],
+    "chapter-15": [
+     74,
+     76,
+     2
+    ],
+    "chapter-16": [
+     18,
+     21,
+     3
+    ],
+    "chapter-17": [
+     32,
+     34,
+     2
+    ],
+    "chapter-18": [
+     66,
+     69,
+     3
+    ],
+    "chapter-19": [
+     53,
+     54,
+     1
+    ],
+    "chapter-20": [
+     43,
+     45,
+     2
+    ],
+    "chapter-21": [
+     56,
+     63,
+     7
+    ],
+    "chapter-22": [
+     38,
+     42,
+     4
+    ],
+    "chapter-23": [
+     33,
+     38,
+     5
+    ],
+    "chapter-24": [
+     52,
+     53,
+     1
+    ],
+    "chapter-25": [
+     45,
+     45,
+     0
+    ],
+    "chapter-26": [
+     27,
+     27,
+     0
+    ],
+    "chapter-27": [
+     36,
+     39,
+     3
+    ],
+    "chapter-28": [
+     69,
+     74,
+     5
+    ],
+    "chapter-29": [
+     63,
+     72,
+     9
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 29,
+    "ranker_model_answers": 20,
+    "ranker_description_answers": 9,
+    "ranker_titled_rule_answers": 9,
+    "ranker_quote_answers": 9,
+    "ranker_name_without_candidate": 1
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    1111.4,
+    720.6
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 27,
+    "chapters differing": 0
+   }
+  },
+  "pdnc-TheManWhoWasThursday": {
+   "lines (PDNC labelled)": 2354,
+   "of which the speaker is on the roster": 2115,
+   "1.8.0": {
+    "right": 1064,
+    "wrong": 109,
+    "open": 1181
+   },
+   "1.9.0": {
+    "right": 1114,
+    "wrong": 157,
+    "open": 1083
+   },
+   "right lines lost": 0,
+   "on-roster lines (1.8.0 table's set): 1.8.0": {
+    "right": 1064,
+    "wrong": 109,
+    "open": 942
+   },
+   "on-roster lines: 1.9.0": {
+    "right": 1067,
+    "wrong": 125,
+    "open": 923
+   },
+   "on-roster lines, strict names (the 1.8.0 table's judge): 1.8.0": {
+    "right": 1064,
+    "wrong": 109,
+    "open": 942
+   },
+   "on-roster lines, strict names: 1.9.0": {
+    "right": 1067,
+    "wrong": 125,
+    "open": 923
+   },
+   "right lines lost, strict names": 0,
+   "off-roster lines: 1.8.0": {
+    "right": 0,
+    "wrong": 0,
+    "open": 239
+   },
+   "off-roster lines: 1.9.0": {
+    "right": 47,
+    "wrong": 32,
+    "open": 160
+   },
+   "decisions changed (all spans)": {
+    "unknown -> description": 98
+   },
+   "description answers (labelled lines)": 98,
+   "description answers": {
+    "candidates answering for 2+ PDNC speakers": 1,
+    "lines of those candidates": 6,
+    "lines of those candidates not of their most frequent speaker (wrong voice)": 3,
+    "not split-voice, right": 47,
+    "not split-voice, wrong by aliases": 32,
+    "real errors or wrong voice (either)": 3,
+    "right": 50,
+    "split-voice, right": 3,
+    "split-voice, wrong by aliases": 16,
+    "wrong by PDNC aliases": 48,
+    "wrong by aliases, read: alias gap": 48
+   },
+   "description answers by key, right / wrong": null,
+   "description answers on unlabelled spans": 0,
+   "candidates": {
+    "1.8.0 all": 1333,
+    "1.9.0 all": 1416,
+    "1.9.0 description": 83,
+    "per chapter 1.8.0 (mean, max)": [
+     83.3,
+     117
+    ],
+    "per chapter 1.9.0 (mean, max)": [
+     88.5,
+     126
+    ]
+   },
+   "candidates per chapter [1.8.0, 1.9.0, of which description]": {
+    "chapter-1": [
+     36,
+     36,
+     0
+    ],
+    "chapter-2": [
+     77,
+     84,
+     7
+    ],
+    "chapter-3": [
+     74,
+     76,
+     2
+    ],
+    "chapter-4": [
+     86,
+     90,
+     4
+    ],
+    "chapter-5": [
+     83,
+     89,
+     6
+    ],
+    "chapter-6": [
+     84,
+     90,
+     6
+    ],
+    "chapter-7": [
+     59,
+     63,
+     4
+    ],
+    "chapter-8": [
+     74,
+     80,
+     6
+    ],
+    "chapter-9": [
+     102,
+     106,
+     4
+    ],
+    "chapter-10": [
+     107,
+     110,
+     3
+    ],
+    "chapter-11": [
+     117,
+     126,
+     9
+    ],
+    "chapter-12": [
+     71,
+     77,
+     6
+    ],
+    "chapter-13": [
+     110,
+     114,
+     4
+    ],
+    "chapter-14": [
+     104,
+     113,
+     9
+    ],
+    "chapter-15": [
+     91,
+     100,
+     9
+    ],
+    "chapter-16": [
+     58,
+     62,
+     4
+    ]
+   },
+   "observations 1.9.0": {
+    "rule_baseline": 16,
+    "ranker_model_answers": 15,
+    "ranker_quote_answers": 13,
+    "ranker_description_answers": 12
+   },
+   "seconds (attribute) 1.8.0 / 1.9.0": [
+    601.7,
+    429.4
+   ],
+   "dumps (scenes, rows, answers) 1.8.0 vs 1.9.0": {
+    "chapters": 15,
+    "chapters differing": 0
+   }
+  }
+ },
+ "totals": {
+  "candidates answering for 2+ PDNC speakers": 14,
+  "description answers": 1267,
+  "lines of those candidates": 169,
+  "lines of those candidates not of their most frequent speaker (wrong voice)": 57,
+  "not split-voice, right": 188,
+  "not split-voice, wrong by aliases": 194,
+  "real errors or wrong voice (either)": 59,
+  "right": 367,
+  "right lines lost": 0,
+  "split-voice, right": 179,
+  "split-voice, wrong by aliases": 706,
+  "wrong by PDNC aliases": 900,
+  "wrong by aliases, read: alias gap": 898,
+  "wrong by aliases, read: real error": 2,
+  "Step 3 reading": "by (key, PDNC speaker) group, not line by line",
+  "real-error precision (tag level)": 0.998,
+  "voice-level precision (real errors and wrong-voice lines counted wrong)": 0.953
+ },
+ "amber": {
+  "chapters": {
+   "chapter-2": {
+    "spans": 309,
+    "1.8.0": {
+     "narrator": 239,
+     "unknown": 70
+    },
+    "1.9.0": {
+     "narrator": 239,
+     "unknown": 70
+    },
+    "changed": {},
+    "candidates [1.8.0, 1.9.0, of which description]": [
+     83,
+     86,
+     3
+    ],
+    "description candidates 1.9.0": null
+   },
+   "chapter-3": {
+    "spans": 475,
+    "1.8.0": {
+     "narrator": 334,
+     "unknown": 99,
+     "candidate": 42
+    },
+    "1.9.0": {
+     "narrator": 334,
+     "unknown": 99,
+     "candidate": 42
+    },
+    "changed": {},
+    "candidates [1.8.0, 1.9.0, of which description]": [
+     114,
+     118,
+     4
+    ],
+    "description candidates 1.9.0": null
+   },
+   "chapter-4": {
+    "spans": 424,
+    "1.8.0": {
+     "narrator": 374,
+     "unknown": 27,
+     "candidate": 23
+    },
+    "1.9.0": {
+     "narrator": 374,
+     "unknown": 27,
+     "candidate": 23
+    },
+    "changed": {},
+    "candidates [1.8.0, 1.9.0, of which description]": [
+     100,
+     112,
+     12
+    ],
+    "description candidates 1.9.0": null
+   },
+   "chapter-5": {
+    "spans": 1353,
+    "1.8.0": {
+     "narrator": 940,
+     "unknown": 299,
+     "candidate": 114
+    },
+    "1.9.0": {
+     "narrator": 940,
+     "unknown": 298,
+     "candidate": 114,
+     "description": 1
+    },
+    "changed": {
+     "unknown -> description man": 1
+    },
+    "candidates [1.8.0, 1.9.0, of which description]": [
+     228,
+     236,
+     8
+    ],
+    "description candidates 1.9.0": null
+   },
+   "chapter-6": {
+    "spans": 1083,
+    "1.8.0": {
+     "narrator": 870,
+     "unknown": 176,
+     "candidate": 37
+    },
+    "1.9.0": {
+     "narrator": 870,
+     "unknown": 175,
+     "candidate": 37,
+     "description": 1
+    },
+    "changed": {
+     "unknown -> description woman": 1
+    },
+    "candidates [1.8.0, 1.9.0, of which description]": [
+     222,
+     230,
+     8
+    ],
+    "description candidates 1.9.0": null
+   }
+  },
+  "candidates all [1.8.0, 1.9.0, of which description]": [
+   25402,
+   26041,
+   639
+  ],
+  "observations 1.9.0": {
+   "rule_baseline": 5,
+   "ranker_storyteller_lines": 5,
+   "ranker_model_answers": 4,
+   "ranker_quote_answers": 2,
+   "ranker_description_answers": 2
+  }
+ }
+}
