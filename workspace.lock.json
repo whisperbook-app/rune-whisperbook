@@ -22,20 +22,20 @@
     "companion": {
       "binary": "whisperbook-companion",
       "branch": "main",
-      "commit": "82a26b3479072d7b1f2f3c163c1d0fe7213dcf09",
+      "commit": "34625f372f9e63061ef51938c552ffccccfd18c6",
       "directory": "../whisperbook-companion",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-companion",
-      "version": "0.5.0"
+      "version": "2.0.0"
     },
     "conductor": {
       "binary": "whisperbook-conductor",
       "branch": "main",
-      "commit": "478d3ce0e66fc1bd7e0d6c0983828b43ccfbaae5",
+      "commit": "3af7d7a8e0475aa5ddd7819df87177f50e3a1019",
       "directory": "../whisperbook-conductor",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-conductor",
-      "version": "1.5.1"
+      "version": "2.0.0"
     },
     "contracts": {
       "branch": "main",
