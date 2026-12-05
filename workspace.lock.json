@@ -1,61 +1,61 @@
 {
-  "contract_version": "2.0.0",
+  "contract_version": "2.1.0",
   "repositories": {
     "android": {
-      "branch": "main",
-      "commit": "d0ae90ea9c2d298947b475355fbd9372f5185676",
+      "branch": "v2.1",
+      "commit": "1160652478acdcff635614c4d3ddfc2043bd83ec",
       "directory": "../whisperbook-android",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-android",
-      "version": "2.0.0",
-      "version_code": 200
+      "version": "2.1.0",
+      "version_code": 210
     },
     "cast": {
       "binary": "whisperbook-cast",
-      "branch": "main",
-      "commit": "36148181ff4fbb76b7e7629b20215b7d9a25b331",
+      "branch": "v2.1",
+      "commit": "c58b77c1067f950f89a22287f3d0fefc7095fd73",
       "directory": "../whisperbook-cast",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-cast",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "companion": {
       "binary": "whisperbook-companion",
-      "branch": "main",
-      "commit": "34625f372f9e63061ef51938c552ffccccfd18c6",
+      "branch": "v2.1",
+      "commit": "bf3cd5cd94dc73c641c865cc654553fa08ec70e0",
       "directory": "../whisperbook-companion",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-companion",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "conductor": {
       "binary": "whisperbook-conductor",
-      "branch": "main",
-      "commit": "3af7d7a8e0475aa5ddd7819df87177f50e3a1019",
+      "branch": "v2.1",
+      "commit": "d4b799cf3ad68faf085e39df3f65a93e2810ceb5",
       "directory": "../whisperbook-conductor",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-conductor",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "contracts": {
-      "branch": "main",
-      "commit": "156cbcdd6ce9a868d5c983ccbb53c33bf7b0ed90",
+      "branch": "v2.1",
+      "commit": "fff168be164832d3eec4a5539eb267f48254a5ab",
       "directory": "../whisperbook-contracts",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-contracts",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "document": {
       "binary": "whisperbook-document",
-      "branch": "main",
-      "commit": "888befd17a5cc8afcf08a10a2a1b659543e40fcc",
+      "branch": "v2.1",
+      "commit": "e249293b6c53112df04c4bc624600b8da03b230d",
       "directory": "../whisperbook-document",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-document",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "speaker_model": {
-      "branch": "main",
+      "branch": "v2.1",
       "commit": "7d548321c928559379fd18452a6921de00321116",
       "directory": "../whisperbook-speaker-model",
       "dirty": false,
@@ -63,12 +63,12 @@
     },
     "voice": {
       "binary": "whisperbook-voice",
-      "branch": "main",
-      "commit": "e17e690a1b25eb93b25d01bf4b89e7cddb647f19",
+      "branch": "v2.1",
+      "commit": "b1b4e0916ecdf2fb21af2da98551a196abce658c",
       "directory": "../whisperbook-voice",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-voice",
-      "version": "2.0.0"
+      "version": "2.1.0"
     }
   },
   "schema_version": 1
