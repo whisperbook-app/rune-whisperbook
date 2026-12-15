@@ -2,17 +2,17 @@
   "contract_version": "2.1.0",
   "repositories": {
     "android": {
-      "branch": "v2.1",
-      "commit": "1160652478acdcff635614c4d3ddfc2043bd83ec",
+      "branch": "release/v2.1",
+      "commit": "de5fbffeaaf941bd9dc869fd1ae6e5b20d53aee9",
       "directory": "../whisperbook-android",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-android",
-      "version": "2.1.0",
-      "version_code": 210
+      "version": "2.1.1",
+      "version_code": 211
     },
     "cast": {
       "binary": "whisperbook-cast",
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "c58b77c1067f950f89a22287f3d0fefc7095fd73",
       "directory": "../whisperbook-cast",
       "dirty": false,
@@ -21,7 +21,7 @@
     },
     "companion": {
       "binary": "whisperbook-companion",
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "bf3cd5cd94dc73c641c865cc654553fa08ec70e0",
       "directory": "../whisperbook-companion",
       "dirty": false,
@@ -30,7 +30,7 @@
     },
     "conductor": {
       "binary": "whisperbook-conductor",
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "d4b799cf3ad68faf085e39df3f65a93e2810ceb5",
       "directory": "../whisperbook-conductor",
       "dirty": false,
@@ -38,7 +38,7 @@
       "version": "2.1.0"
     },
     "contracts": {
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "fff168be164832d3eec4a5539eb267f48254a5ab",
       "directory": "../whisperbook-contracts",
       "dirty": false,
@@ -47,7 +47,7 @@
     },
     "document": {
       "binary": "whisperbook-document",
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "e249293b6c53112df04c4bc624600b8da03b230d",
       "directory": "../whisperbook-document",
       "dirty": false,
@@ -55,7 +55,7 @@
       "version": "2.1.0"
     },
     "speaker_model": {
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "7d548321c928559379fd18452a6921de00321116",
       "directory": "../whisperbook-speaker-model",
       "dirty": false,
@@ -63,7 +63,7 @@
     },
     "voice": {
       "binary": "whisperbook-voice",
-      "branch": "v2.1",
+      "branch": "main",
       "commit": "b1b4e0916ecdf2fb21af2da98551a196abce658c",
       "directory": "../whisperbook-voice",
       "dirty": false,
