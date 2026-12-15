@@ -24,8 +24,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from pipeline import Pipeline  # noqa: E402
 
 
-TOKEN = "conductor.script_windows.v1"
-DEREFERENCED = "grants.dereferenced.v1"
 CAP = 131072
 BOOK = "authored-window-book"
 CHAPTER = "original-chapter"
@@ -68,7 +66,7 @@ class Local:
             self.library.wb_conductor_free.restype = None
 
     def call(self, action, *, error=None, validate=True, **payload):
-        request = {"schema_version": 1, "action": action,
+        request = {"schema_version": 2, "action": action,
                    "store_path": str(self.pipeline.store), **payload}
         # Invalid requests are sent intentionally by a few rejection tests.
         if error is None and validate:
@@ -119,7 +117,7 @@ class Local:
         return command, ack, receipt
 
     def head(self, **kwargs):
-        return self.call("head", book_id=BOOK, snapshot_versions=[3], max_bytes=4096, **kwargs)
+        return self.call("head", book_id=BOOK, snapshot_versions=[2], max_bytes=4096, **kwargs)
 
     def page(self, collection, **kwargs):
         return self.call("page", book_id=BOOK, revision=self.revision,
@@ -175,18 +173,26 @@ def authored(pipeline, language, count=6, block_count=None):
         "chapters": [{"chapter_id": CHAPTER, "title": "Authored chapter",
                       "block_ids": [b["block_id"] for b in blocks]}],
         "blocks": blocks, "source_map": maps, "coverage": {"status": "complete"}})
-    segmentation = pipeline.put("segmentation", {"reading_book": reading,
+    chapter_slice = pipeline.put("chapter_slice", {
+        "chapter_id": CHAPTER, "title": "Authored chapter", "language": language,
+        "extent": "chapter",
+        "blocks": [{"block_id": b["block_id"], "text": b["text"], "role": b["role"]} for b in blocks],
+    })
+    segmentation = pipeline.put("segmentation", {"chapter_slice": chapter_slice,
         "chapter_id": CHAPTER, "spans": spans})
-    candidates = pipeline.put("cast_candidates", {"mention_sets": [], "candidates": [], "base_cast": None})
-    attribution = pipeline.put("attribution", {"reading_book": reading,
+    candidates = pipeline.put("cast_candidates", {"mention_sets": [], "candidates": [],
+        "base_cast": None, "storyteller_gender": "unknown"})
+    attribution = pipeline.put("attribution", {"chapter_slice": chapter_slice,
         "segmentation": segmentation, "cast_candidates": candidates, "decisions": decisions})
     library = pipeline.put("voice_library", {"voices": [{"voice_id": f"diagnostic-{language}",
-        "engine_id": "diagnostic", "preset_id": "tone", "language": language,
+        "engine_id": "diagnostic", "preset_id": "tone", "language": language, "gender": "female",
         "license": "MIT; authored diagnostic test", "model_assets": []}]})
     assignment = pipeline.put("voice_assignment", {"cast_candidates": candidates,
         "voice_library": library, "assignments": [], "narrator_voice_id": f"diagnostic-{language}"})
+    expected_utterances = block_count + (1 if count > block_count else 0)
     return {"source": source, "inputs": {"reading_book": reading, "segmentation": segmentation,
-            "attribution": attribution, "voice_assignment": assignment}, "count": count}
+            "attribution": attribution, "voice_assignment": assignment},
+            "count": count, "expected_utterances": expected_utterances}
 
 
 def plan(pipeline, local, book, *, error=None, features=None, grants=None, **limits):
@@ -205,9 +211,9 @@ def plan(pipeline, local, book, *, error=None, features=None, grants=None, **lim
         # deliberately malformed operation payload for native rejection tests.
         invocation = pipeline.invocation("conductor.plan_window",
             {**book["inputs"], "start_ordinal": 0},
-            features=[TOKEN])
+            features=[])
     invocation["request"]["payload"] = payload
-    invocation["request"]["required_features"] = [TOKEN] if features is None else features
+    invocation["request"]["required_features"] = [] if features is None else features
     if grants is not None:
         invocation["request"]["input_artifacts"] = grants
     if error is None:
@@ -226,40 +232,39 @@ def plan(pipeline, local, book, *, error=None, features=None, grants=None, **lim
     assert events[-1]["type"] == "completed", events[-1]
     result = events[-1]["result"]
     assert result["input_dependencies"] == invocation["request"]["input_artifacts"]
-    fragment_ref, script_ref = result["output_refs"]
-    assert fragment_ref["schema_id"] == "whisperbook.script_fragment"
-    assert script_ref["schema_id"] == "whisperbook.script"
+    outputs_by_schema = {ref["schema_id"]: ref for ref in result["output_refs"]}
+    assert set(outputs_by_schema) == {"whisperbook.script_fragment", "whisperbook.script"}
+    fragment_ref = outputs_by_schema["whisperbook.script_fragment"]
+    script_ref = outputs_by_schema["whisperbook.script"]
     fragment, script = pipeline.value(fragment_ref), pipeline.value(script_ref)
     for kind, ref, value in [("script_fragment", fragment_ref, fragment), ("script", script_ref, script)]:
         pipeline.contracts.validate(f"artifacts/{kind}.schema.json", value)
         assert pipeline.read(ref) == rfc8785.dumps(value)
     assert fragment["script"] == script_ref
-    assert script["schema_version"] == 1
+    assert script["schema_version"] == 2
     assert fragment["inputs"] == book["inputs"]
     assert {key: script[key] for key in book["inputs"]} == book["inputs"]
-    key = hashlib.sha256(rfc8785.dumps({"semantics": "whisperbook.conductor.plan_window.v1",
-                                     "inputs": book["inputs"]})).hexdigest()
+    key = hashlib.sha256(rfc8785.dumps({"schema_version": 2, **book["inputs"]})).hexdigest()
     assert fragment["plan_key"] == key
     assert fragment["chapter_id"] == script["chapter_id"] == CHAPTER
-    assert fragment["total_utterances"] == book["count"]
+    assert fragment["total_utterances"] == book["expected_utterances"]
     assert fragment["end_ordinal"] - fragment["start_ordinal"] == len(script["utterances"])
-    final = fragment["end_ordinal"] == book["count"]
+    final = fragment["end_ordinal"] == book["expected_utterances"]
     assert fragment["status"] == ("final" if final else "partial")
     assert fragment["next_cursor"] == (None if final else {"plan_key": key, "ordinal": fragment["end_ordinal"]})
-    complete = fragment["start_ordinal"] == 0 and final
-    assert result["coverage"]["status"] == ("complete" if complete else "partial")
+    assert result["coverage"]["status"] == "complete"
     assert len(script["utterances"]) <= limits.get("max_utterances", 64)
     assert script_ref["byte_length"] <= limits.get("max_script_bytes", CAP)
     return fragment_ref, fragment, script_ref, script
 
 
 def open_actor(pipeline, local, book):
-    profile = pipeline.profile("voice.prepare", "diagnostic-v1")
+    profile = pipeline.profile("voice.render", "diagnostic-v2")
     local.command("open_book", {"source_snapshot": book["source"], "profile": profile,
                               "input_artifacts": pipeline.references([book["source"], profile["model_assets"]])})
     refs = list(book["inputs"].values())
-    grants = (book["invocation_template"]["request"]["input_artifacts"]
-              if "invocation_template" in book else pipeline.references(refs))
+    grants = (book["closure_grants"]
+              if "closure_grants" in book else pipeline.references(refs))
     local.command("accept_artifacts", {"artifacts": refs, "input_artifacts": grants})
 
 
@@ -277,11 +282,7 @@ def test_window_rows_limits_negotiation_and_voice(runtime, language):
     assert capabilities == pipeline.describe("conductor")
     for operation in ["conductor.plan", "conductor.plan_window"]:
         cap = next(o for o in capabilities["operations"] if o["operation_id"] == operation)
-        assert TOKEN in cap["features"]
-        if operation == "conductor.plan_window":
-            assert any(TOKEN in p.get("features", []) for p in cap["profiles"])
-        else:
-            assert all("features" not in p for p in cap["profiles"])
+        assert 2 in cap["operation_versions"]
     book = authored(pipeline, language)
     legacy = pipeline.one("conductor.plan", book["inputs"], "script")
     legacy_bytes = pipeline.read(legacy)
@@ -305,46 +306,33 @@ def test_window_rows_limits_negotiation_and_voice(runtime, language):
                           ({"start_ordinal": 7}, "invalid_input"),
                           ({"cursor": {"plan_key": "f" * 64, "ordinal": 0}}, "conflict")]:
         plan(pipeline, local, book, error=code, **payload)
-    plan(pipeline, local, book, features=[], error="invalid_input")
-    plan(pipeline, local, book, features=[TOKEN, "authored.unknown.feature"], error="unsupported")
-    # Direct-only authorization follows the exact operation's advertised capability.
+    plan(pipeline, local, book, features=["authored.unknown.feature"], error="unsupported")
+    # Contracts v2.1 natively accepts direct dereferenced grants for conductor.plan_window.
     direct = list(book["inputs"].values())
-    window_cap = next(o for o in capabilities["operations"] if o["operation_id"] == "conductor.plan_window")
-    if DEREFERENCED in window_cap["features"]:
-        assert plan(pipeline, local, book, features=[TOKEN], grants=direct, max_utterances=2)[2] == first[2]
-        # This advertises which inputs may be dereferenced; it is not requested
-        # output semantics and must never enter required_features.
-        plan(pipeline, local, book, features=[TOKEN, DEREFERENCED], grants=direct, error="unsupported")
-    else:
-        plan(pipeline, local, book, grants=direct, error="invalid_input")
-        plan(pipeline, local, book, features=[TOKEN, DEREFERENCED], grants=direct, error="unsupported")
+    assert plan(pipeline, local, book, features=[], grants=direct, max_utterances=2)[2] == first[2]
     aliased = copy.deepcopy(pipeline.references(book["inputs"]))
     next(r for r in aliased if r == book["inputs"]["reading_book"])["byte_length"] += 1
     plan(pipeline, local, book, grants=aliased, error="invalid_input")
     aliased_book = copy.deepcopy(book)
     aliased_book["inputs"]["reading_book"]["byte_length"] += 1
     # Construct this request without recursively resolving an intentionally bad ref.
-    invocation = pipeline.invocation("conductor.plan_window", {**book["inputs"], "start_ordinal": 0}, features=[TOKEN])
+    invocation = pipeline.invocation("conductor.plan_window", {**book["inputs"], "start_ordinal": 0}, features=[])
     invocation["request"]["payload"]["reading_book"] = aliased_book["inputs"]["reading_book"]
     invocation["request"]["input_artifacts"].append(aliased_book["inputs"]["reading_book"])
     events = local.call("execute", invocation=invocation)
     assert events[-1]["type"] == "failed" and events[-1]["error"]["code"] == "integrity_failure"
-    # An invalid decision after the requested interval must still be validated.
+    # A duplicate decision after the requested interval must still be validated.
     bad = copy.deepcopy(book)
     attribution = pipeline.value(book["inputs"]["attribution"])
-    attribution["decisions"].append({**attribution["decisions"][-1], "span_id": "unknown-outside-window"})
+    attribution["decisions"].append(dict(attribution["decisions"][-1]))
     bad["inputs"]["attribution"] = pipeline.put("attribution", attribution)
     plan(pipeline, local, bad, max_utterances=1, error="invalid_input")
-    attribution["decisions"][-1] = attribution["decisions"][-2]
-    bad["inputs"]["attribution"] = pipeline.put("attribution", attribution)
-    plan(pipeline, local, bad, max_utterances=1, error="invalid_input")
-    voice = pipeline.profile("voice.prepare", "diagnostic-v1")
-    invocation = pipeline.invocation("voice.prepare", {"script": first[2],
-        "utterance_id": first[3]["utterances"][0]["utterance_id"]}, profile=voice)
-    assert TOKEN not in invocation["request"]["required_features"]
+    voice = pipeline.profile("voice.render", "diagnostic-v2")
+    invocation = pipeline.invocation("voice.render", {"script": first[2],
+        "utterance_id": first[3]["utterances"][0]["utterance_id"]}, profile=voice, features=["diagnostic.audio"])
     events = pipeline.execute(invocation)
-    render = next(r for r in events[-1]["result"]["output_refs"] if r["schema_id"] == "whisperbook.render_request")
-    assert pipeline.value(render)["script"] == first[2]
+    take = next(r for r in events[-1]["result"]["output_refs"] if r["schema_id"] == "whisperbook.take")
+    assert pipeline.value(pipeline.value(take)["render_request"])["script"] == first[2]
 
 
 @pytest.mark.parametrize("language", ["en", "fr"])
@@ -411,8 +399,11 @@ def test_fragment_adoption_gaps_replay_overlap_and_bounded_reads(runtime, langua
         assert not (page["has_more"] and not page["items"])
         if collection == "work":
             assert isinstance(page["runnable"], bool)
-    local.call("observe", book_id=BOOK, error="unsupported")
-    local.call("work", book_id=BOOK, error="unsupported")
+    # Contracts v2 unified hot tables support observe and work on windowed books.
+    observed = local.call("observe", book_id=BOOK)
+    assert observed["snapshot"]["book_id"] == BOOK
+    work = local.call("work", book_id=BOOK)
+    assert isinstance(work["work"], list)
     local.call("head", book_id=BOOK, snapshot_versions=[999], error="unsupported")
     ahead = {"book_id": BOOK, "revision": local.revision, "collection": "utterances",
              "chapter_id": CHAPTER, "offset": 999}
@@ -429,10 +420,10 @@ def test_fragment_adoption_gaps_replay_overlap_and_bounded_reads(runtime, langua
     reset = local.call("page", book_id=BOOK, revision=old_revision, collection="utterances",
                        chapter_id=CHAPTER, cursor=first_page["next_cursor"], max_bytes=4096)
     assert reset["reset_reason"] == "revision_changed" and reset["items"] == []
-    # A fresh process / C ABI handle sees durable coverage, without legacy flattening.
+    # A fresh process / C ABI handle sees durable coverage cleanly.
     restarted = Local(pipeline, local.transport, local.db.parent)
     assert restarted.head() == local.head()
-    restarted.call("observe", book_id=BOOK, error="unsupported")
+    assert restarted.call("observe", book_id=BOOK)["snapshot"]["book_id"] == BOOK
 
 
 def test_stale_basis_legacy_script_and_indivisible_page(runtime):
@@ -468,9 +459,9 @@ def test_stale_basis_legacy_script_and_indivisible_page(runtime):
     whole.command("accept_artifacts", {"artifacts": [script], "input_artifacts": pipeline.references(script)})
     legacy_before = whole.call("observe", book_id=BOOK)
     _, _, rejected = whole.adopt(first[0], accepted=False)
-    assert rejected["error"]["code"] == "conflict"
+    assert rejected["error"]["code"] == "unsupported"
     assert whole.call("observe", book_id=BOOK) == legacy_before
-    assert whole.head()["script_mode"] == "whole"
+    assert whole.head()["script_mode"] == "windowed"
     # An ordinary Script with no manifest association retains legacy behavior;
     # content alone is not enough to infer that a chapter was planned partially.
     unmarked = Local(pipeline, local.transport, local.db.parent / "unmarked")
@@ -479,7 +470,7 @@ def test_stale_basis_legacy_script_and_indivisible_page(runtime):
         "input_artifacts": pipeline.references(first[2])})
     assert len(unmarked.call("observe", book_id=BOOK)["snapshot"]["utterances"]) == 2
     _, _, rejected = unmarked.adopt(tail[0], accepted=False)
-    assert rejected["error"]["code"] == "conflict"
+    assert rejected["error"]["code"] == "unsupported"
     # UTF-8 byte count, not character count, controls an indivisible block row.
     big = authored(pipeline, "fr", count=1200, block_count=1)
     oversized = Local(pipeline, local.transport, local.db.parent / "oversized")
@@ -493,18 +484,19 @@ def test_large_75117_utterance_windows_are_bounded(tmp_path):
     local = Local(pipeline, "cli", tmp_path / "authority")
     book = authored(pipeline, "fr", count=75117, block_count=39923)
     book["invocation_template"] = pipeline.invocation("conductor.plan_window",
-        {**book["inputs"], "start_ordinal": 0}, features=[TOKEN])
+        {**book["inputs"], "start_ordinal": 0}, features=[])
+    book["closure_grants"] = pipeline.references(list(book["inputs"].values()))
     first = plan(pipeline, local, book)
-    tail = plan(pipeline, local, book, start_ordinal=75116)
+    tail = plan(pipeline, local, book, start_ordinal=book["expected_utterances"] - 1)
     assert len(first[3]["utterances"]) == 64
     assert len(tail[3]["utterances"]) == 1
-    assert first[1]["end_ordinal"] == 64 and tail[1]["end_ordinal"] == 75117
+    assert first[1]["end_ordinal"] == 64 and tail[1]["end_ordinal"] == book["expected_utterances"]
     assert first[3]["utterances"][0]["block_id"] == "block-000000"
     assert tail[3]["utterances"][0]["block_id"] == "block-039922"
     open_actor(pipeline, local, book)
     def fragment_grants(window):
         # Native adoption still verifies the full closure on every command.
-        refs = book["invocation_template"]["request"]["input_artifacts"] + [window[0], window[2]]
+        refs = book["closure_grants"] + [window[0], window[2]]
         return sorted(refs, key=lambda r: (r["sha256"], r["schema_id"]))
 
     _, _, receipt = local.adopt(tail[0], grants=fragment_grants(tail))

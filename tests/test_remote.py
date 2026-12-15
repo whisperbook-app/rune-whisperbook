@@ -27,7 +27,8 @@ def test_real_processors_through_https(tmp_path, companion):
     report = run_book(remote.directory, "fr", pipeline=remote)
     assert report["chapters"] == 2
     assert report["utterances"] >= 8
-    assert len(report["exports"]) == 2
+    assert report["export"]["artifact"]["schema_id"] == "whisperbook.export_manifest"
+    assert (remote.directory / report["export"]["filename"]).is_file()
 
 
 def test_lost_submission_duplicate_restart_and_exact_transfer(tmp_path, companion):
@@ -35,20 +36,20 @@ def test_lost_submission_duplicate_restart_and_exact_transfer(tmp_path, companio
     invocation = pipeline.invocation("document.capture", {"content_utf8": "Été 🌿.\nChapter 2\nHello.",
         "media_type": "text/plain", "source_name": "fixture.txt", "language": "fr"})
     body = {"execution_id": "lost-response", "book_id": companion.book, "request": invocation["request"]}
-    companion.request("POST", "/v1/executions", body)  # Simulate discarding the receipt.
-    duplicate = companion.request("POST", "/v1/executions", body)
+    companion.request("POST", "/v2/executions", body)  # Simulate discarding the receipt.
+    duplicate = companion.request("POST", "/v2/executions", body)
     assert duplicate["snapshot"]["execution_id"] == "lost-response"
     changed = copy.deepcopy(body)
     changed["request"]["payload"]["content_utf8"] = "Different content"
     with pytest.raises(urllib.error.HTTPError) as conflict:
-        companion.request("POST", "/v1/executions", changed)
+        companion.request("POST", "/v2/executions", changed)
     assert conflict.value.code == 409
     with pytest.raises(urllib.error.HTTPError) as denied:
-        companion.request("GET", "/v1/capabilities", token="invalid-integration-bearer")
+        companion.request("GET", "/v2/capabilities", token="invalid-integration-bearer")
     assert denied.value.code == 401
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        observed = companion.request("GET", "/v1/executions/lost-response")
+        observed = companion.request("GET", "/v2/executions/lost-response")
         if observed["snapshot"]["state"] == "completed":
             break
         time.sleep(0.05)
@@ -57,7 +58,7 @@ def test_lost_submission_duplicate_restart_and_exact_transfer(tmp_path, companio
     result = observed["snapshot"]["result"]
     companion.stop()
     companion.start()
-    recovered = companion.request("GET", "/v1/executions/lost-response")
+    recovered = companion.request("GET", "/v2/executions/lost-response")
     assert recovered["snapshot"]["state"] == "completed"
     assert recovered["snapshot"]["result"] == result
     for reference in result["output_refs"]:
@@ -67,6 +68,6 @@ def test_lost_submission_duplicate_restart_and_exact_transfer(tmp_path, companio
     source = pipeline.value(reference)
     assert pipeline.read(source["content"]) == body["request"]["payload"]["content_utf8"].encode()
     raw = pipeline.read(source["content"])
-    part = companion.request("GET", f"/v1/artifacts/{source['content']['sha256']}?book_id={companion.book}",
+    part = companion.request("GET", f"/v2/artifacts/{source['content']['sha256']}?book_id={companion.book}",
                              headers={"Range": "bytes=0-3"})
     assert part == raw[:4]

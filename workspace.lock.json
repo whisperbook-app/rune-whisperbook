@@ -22,7 +22,7 @@
     "companion": {
       "binary": "whisperbook-companion",
       "branch": "release/v2.1",
-      "commit": "3fbaeef627a41c9ed59a9ce8cfdf68d1779b3223",
+      "commit": "05aacb0f64fa65dc24ffc2119351a51c3d471270",
       "directory": "../whisperbook-companion",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-companion",
