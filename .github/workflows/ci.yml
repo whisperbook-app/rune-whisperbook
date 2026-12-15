@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-and-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip && pip install pytest
+      - name: Syntax check scripts
+        run: python -m py_compile scripts/*.py
+      - name: Verify workspace lockfile and repository hygiene
+        run: |
+          python scripts/workspace_lock.py verify --ci
+          python scripts/check_hygiene.py --ci
+      - name: Run standalone unit tests
+        run: |
+          pytest -v \
+            tests/test_build_apk.py \
+            tests/test_native_composition.py \
+            tests/test_verify.py \
+            tests/test_workspace_lock.py \
+            tests/test_hygiene.py \
+            tests/test_isolation.py
+
+  integration:
+    needs: unit-and-hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: rune-whisperbook
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Resolve locked sibling SHAs from workspace.lock.json
+        id: refs
+        run: |
+          for repo in contracts document cast voice conductor companion android speaker_model; do
+            sha=$(python rune-whisperbook/scripts/workspace_lock.py resolve "$repo")
+            echo "${repo}=${sha}" >> "$GITHUB_OUTPUT"
+            echo "Locked ${repo} -> ${sha}"
+          done
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-contracts
+          ref: ${{ steps.refs.outputs.contracts }}
+          path: whisperbook-contracts
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-document
+          ref: ${{ steps.refs.outputs.document }}
+          path: whisperbook-document
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-cast
+          ref: ${{ steps.refs.outputs.cast }}
+          path: whisperbook-cast
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-voice
+          ref: ${{ steps.refs.outputs.voice }}
+          path: whisperbook-voice
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-conductor
+          ref: ${{ steps.refs.outputs.conductor }}
+          path: whisperbook-conductor
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-companion
+          ref: ${{ steps.refs.outputs.companion }}
+          path: whisperbook-companion
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-android
+          ref: ${{ steps.refs.outputs.android }}
+          path: whisperbook-android
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-speaker-model
+          ref: ${{ steps.refs.outputs.speaker_model }}
+          path: whisperbook-speaker-model
+
+      - name: Install Python integration dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r whisperbook-contracts/requirements-dev.txt
+          pip install pytest jsonschema referencing rfc8785
+      - name: Validate contracts schemas and repository isolation
+        run: |
+          python whisperbook-contracts/tooling/validate.py
+          python rune-whisperbook/scripts/check_isolation.py
+          python rune-whisperbook/scripts/workspace_lock.py verify --check-head
+
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            whisperbook-document
+            whisperbook-cast
+            whisperbook-voice
+            whisperbook-conductor
+            whisperbook-companion
+      - name: Build local Rust processor binaries
+        run: |
+          for m in document cast voice conductor companion; do
+            cargo build --locked --manifest-path "whisperbook-${m}/Cargo.toml"
+          done
+      - name: Run full integration pytest suite
+        working-directory: rune-whisperbook
+        run: pytest -v

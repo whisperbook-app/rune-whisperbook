@@ -1,0 +1,411 @@
+{
+ "rule": {
+  "confidence at least": 0.5,
+  "alternatives naming N at least": 3,
+  "share of D's decisions at least": 0.75
+ },
+ "judge": "right = a label of N names the line's PDNC speaker (eval/phase1_check.py, bare surnames); title rule right = the name candidate's labels name the speaker (same judge)",
+ "books": {
+  "pdnc-PrideAndPrejudice": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "description candidates with a suggestion": 0,
+    "description candidates with decisions": 0,
+    "description candidates without a suggestion": 0,
+    "labelled description-answer lines": 0,
+    "lines: right": 0,
+    "lines: split-voice lines a confirm fixes": 0,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 0,
+    "lines: wrong, speaker is another named person here": 0,
+    "of which the speaker has a name candidate in the chapter (split voice)": 0,
+    "suggestion precision (lines)": null
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    1214,
+    1214
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 6876,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 61,
+    "ranker_model_answers": 48,
+    "ranker_titled_rule_answers": 1,
+    "ranker_quote_answers": 25
+   }
+  },
+  "pdnc-HardTimes": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "decisions of suggested candidates": 26,
+    "description candidates with a suggestion": 4,
+    "description candidates with decisions": 16,
+    "description candidates without a suggestion": 12,
+    "labelled description-answer lines": 86,
+    "lines: right": 8,
+    "lines: split-voice lines a confirm fixes": 8,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 18,
+    "lines: wrong, speaker is another named person here": 18,
+    "of which the speaker has a name candidate in the chapter (split voice)": 43,
+    "suggested candidates with no labelled line": 0,
+    "suggested candidates, all labelled lines right": 2,
+    "suggested candidates, some labelled line wrong": 2,
+    "suggestion precision (lines)": 0.308
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    1463,
+    1463
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 7595,
+    "(a) alternatives only, on a description candidate": 95,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 39,
+    "ranker_model_answers": 33,
+    "ranker_description_answers": 12,
+    "ranker_quote_answers": 20,
+    "ranker_titled_rule_answers": 3
+   }
+  },
+  "pdnc-OliverTwist": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 26,
+    "labelled": 26,
+    "right": 26,
+    "1.9.0 description answer was wrong by PDNC aliases": 26
+   },
+   "suggestions": {
+    "decisions of suggested candidates": 203,
+    "description candidates with a suggestion": 30,
+    "description candidates with decisions": 146,
+    "description candidates without a suggestion": 116,
+    "labelled description-answer lines": 922,
+    "lines: right": 180,
+    "lines: split-voice lines a confirm fixes": 180,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 12,
+    "lines: wrong": 23,
+    "lines: wrong, speaker is another named person here": 11,
+    "of which the speaker has a name candidate in the chapter (split voice)": 770,
+    "suggested candidates with no labelled line": 0,
+    "suggested candidates, all labelled lines right": 24,
+    "suggested candidates, some labelled line wrong": 6,
+    "suggestion precision (lines)": 0.887
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    1686,
+    1712
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 10811,
+    "(a) alternatives only, on a description candidate": 921,
+    "(b) description candidate -> name candidate (title rule)": 26,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 39,
+    "ranker_description_answers": 35,
+    "ranker_model_answers": 28,
+    "ranker_quote_answers": 14,
+    "ranker_titled_description_answers": 1
+   }
+  },
+  "pdnc-TheAgeOfInnocence": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "decisions of suggested candidates": 4,
+    "description candidates with a suggestion": 1,
+    "description candidates with decisions": 12,
+    "description candidates without a suggestion": 11,
+    "labelled description-answer lines": 23,
+    "lines: right": 0,
+    "lines: split-voice lines a confirm fixes": 0,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 4,
+    "lines: wrong, speaker is another named person here": 4,
+    "of which the speaker has a name candidate in the chapter (split voice)": 18,
+    "suggested candidates with no labelled line": 0,
+    "suggested candidates, all labelled lines right": 0,
+    "suggested candidates, some labelled line wrong": 1,
+    "suggestion precision (lines)": 0.0
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    839,
+    839
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 6382,
+    "(a) alternatives only, on a description candidate": 24,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 37,
+    "ranker_model_answers": 31,
+    "ranker_quote_answers": 16,
+    "ranker_description_answers": 10,
+    "ranker_titled_rule_answers": 4
+   }
+  },
+  "pdnc-TheSignOfTheFour": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "description candidates with a suggestion": 0,
+    "description candidates with decisions": 6,
+    "description candidates without a suggestion": 6,
+    "labelled description-answer lines": 10,
+    "lines: right": 0,
+    "lines: split-voice lines a confirm fixes": 0,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 0,
+    "lines: wrong, speaker is another named person here": 0,
+    "of which the speaker has a name candidate in the chapter (split voice)": 10,
+    "suggestion precision (lines)": null
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    429,
+    429
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 3281,
+    "(a) alternatives only, on a description candidate": 10,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 12,
+    "ranker_model_answers": 11,
+    "ranker_quote_answers": 9,
+    "ranker_storyteller_lines": 11,
+    "ranker_name_without_candidate": 2,
+    "ranker_description_answers": 4,
+    "ranker_titled_rule_answers": 1
+   }
+  },
+  "pdnc-TheGambler": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "decisions of suggested candidates": 7,
+    "description candidates with a suggestion": 2,
+    "description candidates with decisions": 11,
+    "description candidates without a suggestion": 9,
+    "labelled description-answer lines": 25,
+    "lines: right": 7,
+    "lines: split-voice lines a confirm fixes": 7,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 0,
+    "lines: wrong, speaker is another named person here": 0,
+    "of which the speaker has a name candidate in the chapter (split voice)": 13,
+    "suggested candidates with no labelled line": 0,
+    "suggested candidates, all labelled lines right": 2,
+    "suggested candidates, some labelled line wrong": 0,
+    "suggestion precision (lines)": 1.0
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    721,
+    721
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 4411,
+    "(a) alternatives only, on a description candidate": 23,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 18,
+    "ranker_model_answers": 13,
+    "ranker_quote_answers": 10,
+    "ranker_storyteller_lines": 17,
+    "ranker_name_without_candidate": 2,
+    "ranker_description_answers": 6
+   }
+  },
+  "pdnc-TheInvisibleMan": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "description candidates with a suggestion": 0,
+    "description candidates with decisions": 14,
+    "description candidates without a suggestion": 14,
+    "labelled description-answer lines": 77,
+    "lines: right": 0,
+    "lines: split-voice lines a confirm fixes": 0,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 0,
+    "lines: wrong": 0,
+    "lines: wrong, speaker is another named person here": 0,
+    "of which the speaker has a name candidate in the chapter (split voice)": 6,
+    "suggestion precision (lines)": null
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    751,
+    751
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 4541,
+    "(a) alternatives only, on a description candidate": 77,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 29,
+    "ranker_model_answers": 20,
+    "ranker_description_answers": 9,
+    "ranker_titled_rule_answers": 9,
+    "ranker_quote_answers": 9,
+    "ranker_name_without_candidate": 1
+   }
+  },
+  "pdnc-TheManWhoWasThursday": {
+   "title rule (lines moved description -> name candidate)": {
+    "lines": 0
+   },
+   "suggestions": {
+    "decisions of suggested candidates": 12,
+    "description candidates with a suggestion": 2,
+    "description candidates with decisions": 21,
+    "description candidates without a suggestion": 19,
+    "labelled description-answer lines": 98,
+    "lines: right": 6,
+    "lines: split-voice lines a confirm fixes": 6,
+    "lines: unnamed-speaker lines a wrong confirm breaks": 3,
+    "lines: wrong": 6,
+    "lines: wrong, speaker is another named person here": 3,
+    "of which the speaker has a name candidate in the chapter (split voice)": 20,
+    "suggested candidates with no labelled line": 0,
+    "suggested candidates, all labelled lines right": 1,
+    "suggested candidates, some labelled line wrong": 1,
+    "suggestion precision (lines)": 0.5
+   },
+   "right lines lost": {
+    "vs 1.9.0, all kinds": 0,
+    "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0,
+    "vs 1.8.0, all kinds": 0
+   },
+   "right lines on name candidates 1.9.0 -> 1.10.0": [
+    1064,
+    1064
+   ],
+   "decisions vs 1.9.0": {
+    "identical": 4481,
+    "(a) alternatives only, on a description candidate": 98,
+    "_other detail": {},
+    "_mention sets and candidates byte-identical": true
+   },
+   "observations 1.10.0": {
+    "rule_baseline": 16,
+    "ranker_model_answers": 15,
+    "ranker_quote_answers": 13,
+    "ranker_description_answers": 12
+   }
+  }
+ },
+ "totals": {
+  "decisions vs 1.9.0": {
+   "(a) alternatives only, on a description candidate": 1248,
+   "(b) description candidate -> name candidate (title rule)": 26,
+   "identical": 48378,
+   "books whose mention sets and candidates are byte-identical": 8
+  },
+  "right lines lost": {
+   "vs 1.8.0, all kinds": 0,
+   "vs 1.9.0, all kinds": 0,
+   "vs 1.9.0, prev decision a name (name candidates: must be 0)": 0
+  },
+  "suggestions": {
+   "decisions of suggested candidates": 252,
+   "description candidates with a suggestion": 39,
+   "description candidates with decisions": 226,
+   "description candidates without a suggestion": 187,
+   "labelled description-answer lines": 1241,
+   "lines: right": 201,
+   "lines: split-voice lines a confirm fixes": 201,
+   "lines: unnamed-speaker lines a wrong confirm breaks": 15,
+   "lines: wrong": 51,
+   "lines: wrong, speaker is another named person here": 36,
+   "of which the speaker has a name candidate in the chapter (split voice)": 880,
+   "suggested candidates with no labelled line": 0,
+   "suggested candidates, all labelled lines right": 29,
+   "suggested candidates, some labelled line wrong": 10,
+   "suggestion precision (lines)": 0.798
+  },
+  "title rule (lines moved description -> name candidate)": {
+   "1.9.0 description answer was wrong by PDNC aliases": 26,
+   "labelled": 26,
+   "lines": 26,
+   "right": 26,
+   "title rule precision (labelled lines)": 1.0
+  }
+ },
+ "amber": {
+  "description candidates with decisions": 2,
+  "title rule lines": 0,
+  "description candidates in the attributed chapters, with no line (so no suggestion)": 33,
+  "without a suggestion": 2,
+  "decisions vs 1.9.0": {
+   "identical": 3642,
+   "(a) alternatives only, on a description candidate": 2,
+   "_other detail": {},
+   "_mention sets and candidates byte-identical": true
+  },
+  "observations 1.10.0": {
+   "rule_baseline": 5,
+   "ranker_storyteller_lines": 5,
+   "ranker_model_answers": 4,
+   "ranker_quote_answers": 2,
+   "ranker_description_answers": 2
+  }
+ }
+}

@@ -6,7 +6,11 @@ artifacts/
 target/
 *.log
 .DS_Store
+.frozen-bins/
+.codex-attachments/
+.superpowers/
 
 # Signing keys never enter the repository.
 *.jks
 *.keystore
+.claude/

@@ -1,7 +1,9 @@
 name: Android APK
 
 # Builds a debug APK, or a signed release bundle for Google Play, from the component repositories, every native
-# library cross-compiled here or checked against its pin. Runs by hand: Actions → Android APK → Run workflow.
+# library cross-compiled here or checked against its pin. By default, every component checks out its exact
+# commit SHA from workspace.lock.json (override any ref input to test an unpinned branch or commit).
+# Runs by hand: Actions → Android APK → Run workflow.
 # docs/releases/google-play.md lists the secrets a Play release needs and the one-time Play Console setup.
 on:
   workflow_dispatch:
@@ -21,21 +23,24 @@ on:
         type: choice
         options: [draft, completed]
         default: draft
+      contracts_ref:
+        description: "whisperbook-contracts ref (empty = workspace.lock.json SHA)"
+        default: ""
       android_ref:
-        description: whisperbook-android ref
-        default: main
+        description: "whisperbook-android ref (empty = workspace.lock.json SHA)"
+        default: ""
       document_ref:
-        description: whisperbook-document ref
-        default: main
+        description: "whisperbook-document ref (empty = workspace.lock.json SHA)"
+        default: ""
       cast_ref:
-        description: whisperbook-cast ref
-        default: main
+        description: "whisperbook-cast ref (empty = workspace.lock.json SHA)"
+        default: ""
       voice_ref:
-        description: whisperbook-voice ref
-        default: main
+        description: "whisperbook-voice ref (empty = workspace.lock.json SHA)"
+        default: ""
       conductor_ref:
-        description: whisperbook-conductor ref
-        default: main
+        description: "whisperbook-conductor ref (empty = workspace.lock.json SHA)"
+        default: ""
 
 permissions:
   contents: read
@@ -54,35 +59,71 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: rune-whisperbook
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify lockfile hygiene and resolve component refs
+        id: refs
+        env:
+          INPUT_CONTRACTS_REF: ${{ inputs.contracts_ref }}
+          INPUT_ANDROID_REF: ${{ inputs.android_ref }}
+          INPUT_DOCUMENT_REF: ${{ inputs.document_ref }}
+          INPUT_CAST_REF: ${{ inputs.cast_ref }}
+          INPUT_VOICE_REF: ${{ inputs.voice_ref }}
+          INPUT_CONDUCTOR_REF: ${{ inputs.conductor_ref }}
+        run: |
+          python rune-whisperbook/scripts/check_hygiene.py --ci
+          for pair in \
+            "contracts:INPUT_CONTRACTS_REF" \
+            "android:INPUT_ANDROID_REF" \
+            "document:INPUT_DOCUMENT_REF" \
+            "cast:INPUT_CAST_REF" \
+            "voice:INPUT_VOICE_REF" \
+            "conductor:INPUT_CONDUCTOR_REF"; do
+            name="${pair%%:*}"
+            var="${pair#*:}"
+            override="${!var}"
+            resolved=$(python rune-whisperbook/scripts/workspace_lock.py resolve "$name" --override "$override")
+            source_label="lockfile"
+            if [ -n "${override// }" ] && [ "${override,,}" != "lock" ]; then
+              source_label="override"
+            fi
+            echo "${name}=${resolved}" >> "$GITHUB_OUTPUT"
+            echo "${name}_source=${source_label}" >> "$GITHUB_OUTPUT"
+            echo "Resolved ${name}: ${resolved} (${source_label})"
+          done
+
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-contracts
+          ref: ${{ steps.refs.outputs.contracts }}
+          path: whisperbook-contracts
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-android
-          ref: ${{ inputs.android_ref }}
+          ref: ${{ steps.refs.outputs.android }}
           path: whisperbook-android
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-document
-          ref: ${{ inputs.document_ref }}
+          ref: ${{ steps.refs.outputs.document }}
           path: whisperbook-document
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-cast
-          ref: ${{ inputs.cast_ref }}
+          ref: ${{ steps.refs.outputs.cast }}
           path: whisperbook-cast
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-voice
-          ref: ${{ inputs.voice_ref }}
+          ref: ${{ steps.refs.outputs.voice }}
           path: whisperbook-voice
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-conductor
-          ref: ${{ inputs.conductor_ref }}
+          ref: ${{ steps.refs.outputs.conductor }}
           path: whisperbook-conductor
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -158,6 +199,12 @@ jobs:
 
       - name: Summarise
         id: summary
+        env:
+          REF_SRC_ANDROID: ${{ steps.refs.outputs.android_source }}
+          REF_SRC_DOCUMENT: ${{ steps.refs.outputs.document_source }}
+          REF_SRC_CAST: ${{ steps.refs.outputs.cast_source }}
+          REF_SRC_VOICE: ${{ steps.refs.outputs.voice_source }}
+          REF_SRC_CONDUCTOR: ${{ steps.refs.outputs.conductor_source }}
         run: |
           python - "$RUNNER_TEMP/apk/build-info.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json, os, sys
@@ -169,9 +216,11 @@ jobs:
           print(f"- `{info['application_id']}` {info['app_version']} (version code {info['version_code']})")
           print(f"- SHA-256 `{info['package']['sha256']}`, {info['package']['byte_length']:,} bytes")
           print(f"- QAIRT (NPU/GPU speaker ranker): {'included' if info['qairt'] else 'not included'}")
-          print(f"- Android `{info['android_source']['commit']}`")
+          print(f"- Android `{info['android_source']['commit']}` ({os.environ['REF_SRC_ANDROID']})")
           for m in info["modules"]:
-              print(f"- {m['module_id']} {m['version']} `{m['commit']}`")
+              key = m["module_id"].removeprefix("whisperbook-").upper()
+              src = os.environ.get(f"REF_SRC_{key}", "lockfile")
+              print(f"- {m['module_id']} {m['version']} `{m['commit']}` ({src})")
           if "deobfuscation" in info:
               print(f"- R8 mapping `{info['deobfuscation']['sha256']}`; native symbol tables: "
                     + ", ".join(info["native_debug_symbols"]["symbol_tables"]))

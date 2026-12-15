@@ -41,11 +41,13 @@ Android imports a book and runs the processors locally. For an import where the 
 
 ## Run the integration checks
 
-Clone the sibling repositories alongside this one. [workspace.json](workspace.json) locates the checkouts and their integration pins.
+Clone the sibling repositories alongside this one. [workspace.json](workspace.json) locates the checkouts and [workspace.lock.json](workspace.lock.json) pins their exact commit SHAs for CI and Android builds.
 
 | Task | Command |
 |---|---|
 | Install test dependencies | `uv sync --group dev` |
+| Refresh or verify pinned commit SHAs | `python3 scripts/workspace_lock.py verify --check-head` |
+| Run workspace hygiene checks (secrets, doc links, lockfile) | `python3 scripts/check_hygiene.py --ci` |
 | Verify model artifacts and repository isolation | `uv run pytest tests/test_model_artifacts.py tests/test_pipeline.py::test_independent_repositories` |
 | Build local Rust components | `for m in document cast voice conductor companion; do cargo build --locked --manifest-path ../whisperbook-$m/Cargo.toml; done` |
 | Run integration tests | `uv run pytest` |

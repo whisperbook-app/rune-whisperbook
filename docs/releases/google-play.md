@@ -5,17 +5,19 @@ The [Android APK workflow](../../.github/workflows/apk.yml) builds a release bun
 ## One-time setup
 
 1. **Choose the package name.** The release package is `com.whisperbook.modular`, the `applicationId` in [the Android Gradle file](https://github.com/whisperbook-app/whisperbook-android/blob/main/app/build.gradle.kts). Play never lets an app change its package name, so change it before the first upload if you want a different one.
-2. **Create the upload key.** Keep the keystore and its password in your password manager. If they are lost, Play support can register a new upload key. The app signing key is not affected.
+2. **Create the upload key outside any Git workspace.** Keep the keystore and its password in your password manager (and never inside `rune-whisperbook/` or another repository tree; `scripts/check_hygiene.py --ci` fails if any keystore exists inside the repo). If the upload key is lost, Play support can register a new one without affecting Play's app signing key.
 
    ```bash
-   keytool -genkeypair -keystore whisperbook-upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Whisperbook upload"
+   mkdir -p ~/.config/whisperbook-signing && chmod 700 ~/.config/whisperbook-signing
+   keytool -genkeypair -keystore ~/.config/whisperbook-signing/whisperbook-upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Whisperbook upload"
+   chmod 600 ~/.config/whisperbook-signing/whisperbook-upload.jks
    ```
 
 3. **Add the repository secrets.** Each `gh secret set` asks for its value, or reads it from standard input.
 
    | Secret | Value |
    |---|---|
-   | `PLAY_UPLOAD_KEYSTORE_BASE64` | `base64 -i whisperbook-upload.jks \| gh secret set PLAY_UPLOAD_KEYSTORE_BASE64` |
+   | `PLAY_UPLOAD_KEYSTORE_BASE64` | `base64 -i ~/.config/whisperbook-signing/whisperbook-upload.jks \| gh secret set PLAY_UPLOAD_KEYSTORE_BASE64` |
    | `PLAY_UPLOAD_KEYSTORE_PASSWORD` | the keystore password |
    | `PLAY_UPLOAD_KEY_ALIAS` | `upload` |
    | `PLAY_UPLOAD_KEY_PASSWORD` | only if the key has its own password (a PKCS12 keystore uses one password for both) |
@@ -29,8 +31,9 @@ The [Android APK workflow](../../.github/workflows/apk.yml) builds a release bun
 ## Each release
 
 1. Bump `versionCode` and `versionName` in whisperbook-android. Play refuses a version code it has already seen.
-2. Run the workflow with `variant: play-bundle`, the track and the refs to ship. Keep `play_status: draft` until the app has passed its first review. Until then, the Play API accepts only draft releases, and you roll each one out from Play Console.
-3. The run summary records the bundle's SHA-256 and every component's version and commit. The run's artifact keeps the bundle, `build-info.json`, `mapping.txt` and `native-debug-symbols.zip` for 30 days.
+2. Commit every sibling repository and refresh the pinned SHAs with `python3 scripts/workspace_lock.py generate --write` (verify clean pins with `python3 scripts/workspace_lock.py verify --strict-clean --check-head`).
+3. Run the workflow with `variant: play-bundle`, the track, and leave ref inputs empty to build exact commits from `workspace.lock.json` (or fill a ref input to override one component). Keep `play_status: draft` until the app has passed its first review. Until then, the Play API accepts only draft releases, and you roll each one out from Play Console.
+4. The run summary records the bundle's SHA-256 and every component's version, commit, and whether it came from `workspace.lock.json` or an override. The run's artifact keeps the bundle, `build-info.json`, `mapping.txt` and `native-debug-symbols.zip` for 30 days.
 
 ## What the bundle gives Play for crash reports
 

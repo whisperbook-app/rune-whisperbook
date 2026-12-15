@@ -22,8 +22,10 @@ def test_french_closing_quote_stays_in_its_sentence(tmp_path):
     raw = pipeline.one("document.extract", {"source_snapshot": source}, "raw_book")
     reading_ref = pipeline.one("document.prepare", {"raw_book": raw, "language": "fr"}, "reading_book")
     reading = pipeline.value(reading_ref)
-    segmentation = pipeline.value(pipeline.one("cast.segment", {"reading_book": reading_ref,
-        "chapter_id": reading["chapters"][0]["chapter_id"]}, "segmentation"))
+    chapter = reading["chapters"][0]
+    chapter_slice = pipeline.chapter_slice_ref(reading, chapter)
+    segmentation = pipeline.value(pipeline.one("cast.segment", {"chapter_slice": chapter_slice,
+        "chapter_id": chapter["chapter_id"]}, "segmentation"))
     blocks = {block["block_id"]: block["text"] for block in reading["blocks"]}
     sentences = []
     for span in segmentation["spans"]:
@@ -41,7 +43,7 @@ def test_complete_book_pipeline(tmp_path, language):
     assert {entry["operation"] for entry in report["operations"]} == {
         "document.capture", "document.extract", "document.prepare", "document.reconcile",
         "cast.segment", "cast.mentions", "cast.reconcile", "cast.attribute", "cast.describe",
-        "voice.suggest", "conductor.plan", "voice.prepare", "voice.synthesize", "voice.timing", "voice.export"}
+        "voice.suggest", "conductor.plan", "voice.render", "voice.export"}
     assert report["speech_quality_evidence"] is False
 
 
@@ -51,11 +53,13 @@ def test_required_feature_negotiation(tmp_path, owner):
     cap = pipeline.describe(owner)
     operation = cap["operations"][0]["operation_id"]
     # Negotiation precedes payload handling. Use that operation's fully typed example.
-    from pipeline import ROOT, WORKSPACE
+    from pipeline import ROOT, WORKSPACE, execution_profile_from
     contracts = (ROOT / WORKSPACE["repositories"]["contracts"]["directory"]).resolve()
     import json
     invocation = json.loads((contracts / "examples" / "operations" / f"{operation}.json").read_text())
-    invocation["request"]["execution_profile"] = copy.deepcopy(cap["operations"][0]["profiles"][0])
+    invocation["request"]["execution_profile"] = copy.deepcopy(
+        execution_profile_from(cap["operations"][0]["profiles"][0])
+    )
     invocation["request"]["required_features"] = ["unimplemented.required.semantic.v999"]
     # Examples deliberately use nonresolving refs. Unsupported semantics must fail before I/O.
     pipeline.execute(invocation, expect_error="unsupported")

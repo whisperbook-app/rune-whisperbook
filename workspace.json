@@ -1,40 +1,51 @@
 {
   "schema_version": 1,
-  "release_status": "candidate-e2e-deferred",
-  "contract_version": "1.1.0",
+  "release_status": "candidate-validation",
+  "contract_version": "2.1.0",
   "repositories": {
     "contracts": {
       "directory": "../whisperbook-contracts",
-      "version": "1.1.0"
+      "github": "whisperbook-app/whisperbook-contracts",
+      "version": "2.1.0"
     },
     "document": {
       "directory": "../whisperbook-document",
-      "version": "1.0.0",
+      "github": "whisperbook-app/whisperbook-document",
+      "version": "2.1.0",
       "binary": "whisperbook-document"
     },
     "cast": {
       "directory": "../whisperbook-cast",
-      "version": "1.0.0",
+      "github": "whisperbook-app/whisperbook-cast",
+      "version": "2.1.0",
       "binary": "whisperbook-cast"
     },
     "voice": {
       "directory": "../whisperbook-voice",
-      "version": "1.1.0",
+      "github": "whisperbook-app/whisperbook-voice",
+      "version": "2.1.0",
       "binary": "whisperbook-voice"
     },
     "conductor": {
       "directory": "../whisperbook-conductor",
-      "version": "1.0.0",
+      "github": "whisperbook-app/whisperbook-conductor",
+      "version": "2.1.0",
       "binary": "whisperbook-conductor"
     },
     "android": {
       "directory": "../whisperbook-android",
-      "version": "1.0.0"
+      "github": "whisperbook-app/whisperbook-android",
+      "version": "2.1.1"
     },
     "companion": {
       "directory": "../whisperbook-companion",
-      "version": "0.1.0",
+      "github": "whisperbook-app/whisperbook-companion",
+      "version": "2.1.0",
       "binary": "whisperbook-companion"
+    },
+    "speaker_model": {
+      "directory": "../whisperbook-speaker-model",
+      "github": "whisperbook-app/whisperbook-speaker-model"
     }
   }
 }

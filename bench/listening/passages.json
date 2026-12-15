@@ -1,0 +1,40 @@
+{
+  "source": "Gaston Leroux, The Phantom of the Opera (1910), English translation by Alexander Teixeira de Mattos (1911). Public domain. Text as shown in the owner's ElevenReader library on 2026-12-02.",
+  "language": "en",
+  "passages": [
+    {
+      "id": "opening",
+      "title": "Chapter 1, the opening",
+      "elevenreader": "Chapter 1: Is it the Ghost? From \"It was the evening on which MM. Debienne and Poligny\" to \"she dropped with a moan into a chair.\"",
+      "paragraphs": [
+        "It was the evening on which MM. Debienne and Poligny, the managers of the Opera, were giving a last gala performance to mark their retirement. Suddenly the dressing-room of La Sorelli, one of the principal dancers, was invaded by half-a-dozen young ladies of the ballet, who had come up from the stage after \"dancing\" Polyeucte. They rushed in amid great confusion, some giving vent to forced and unnatural laughter, others to cries of terror. Sorelli, who wished to be alone for a moment to \"run through\" the speech which she was to make to the resigning managers, looked around angrily at the mad and tumultuous crowd. It was little Jammes—the girl with the tip-tilted nose, the forget-me-not eyes, the rose-red cheeks and the lily-white neck and shoulders—who gave the explanation in a trembling voice:",
+        "\"It's the ghost!\" And she locked the door.",
+        "Sorelli's dressing-room was fitted up with official, commonplace elegance. A pier-glass, a sofa, a dressing-table and a cupboard or two provided the necessary furniture. On the walls hung a few engravings, relics of the mother, who had known the glories of the old Opera in the Rue le Peletier; portraits of Vestris, Gardel, Dupont, Bigottini. But the room seemed a palace to the brats of the corps de ballet, who were lodged in common dressing-rooms where they spent their time singing, quarreling, smacking the dressers and hair-dressers and buying one another glasses of cassis, beer, or even rhum, until the call-boy's bell rang.",
+        "Sorelli was very superstitious. She shuddered when she heard little Jammes speak of the ghost, called her a \"silly little fool\" and then, as she was the first to believe in ghosts in general, and the Opera ghost in particular, at once asked for details:",
+        "\"Have you seen him?\"",
+        "\"As plainly as I see you now!\" said little Jammes, whose legs were giving way beneath her, and she dropped with a moan into a chair."
+      ]
+    },
+    {
+      "id": "door",
+      "title": "Chapter 1, the door",
+      "elevenreader": "Chapter 1: Is it the Ghost?, about halfway. From \"To return to the evening in question.\" to \"\"No,\" she said, \"there is no one there.\"\"",
+      "paragraphs": [
+        "To return to the evening in question.",
+        "\"It's the ghost!\" little Jammes had cried.",
+        "An agonizing silence now reigned in the dressing-room. Nothing was heard but the hard breathing of the girls. At last, Jammes, flinging herself upon the farthest corner of the wall, with every mark of real terror on her face, whispered:",
+        "\"Listen!\"",
+        "Everybody seemed to hear a rustling outside the door. There was no sound of footsteps. It was like light silk sliding over the panel. Then it stopped.",
+        "Sorelli tried to show more pluck than the others. She went up to the door and, in a quavering voice, asked:",
+        "\"Who's there?\"",
+        "But nobody answered. Then feeling all eyes upon her, watching her last movement, she made an effort to show courage, and said very loudly:",
+        "\"Is there any one behind the door?\"",
+        "\"Oh, yes, yes! Of course there is!\" cried that little dried plum of a Meg Giry, heroically holding Sorelli back by her gauze skirt. \"Whatever you do, don't open the door! Oh, Lord, don't open the door!\"",
+        "But Sorelli, armed with a dagger that never left her, turned the key and drew back the door, while the ballet-girls retreated to the inner dressing-room and Meg Giry sighed:",
+        "\"Mother! Mother!\"",
+        "Sorelli looked into the passage bravely. It was empty; a gas-flame, in its glass prison, cast a red and suspicious light into the surrounding darkness, without succeeding in dispelling it. And the dancer slammed the door again, with a deep sigh.",
+        "\"No,\" she said, \"there is no one there.\""
+      ]
+    }
+  ]
+}

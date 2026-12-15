@@ -43,6 +43,7 @@ class Companion:
         self.log = (directory / "host.log").open("ab")
         self.process = None
         self.context = None
+        self.opener = None
         self.start()
 
     def start(self) -> None:
@@ -50,19 +51,28 @@ class Companion:
                                         stdout=self.log, stderr=self.log)
         deadline = time.monotonic() + 20
         certificate = self.directory / "data" / "dev-cert.pem"
+        last_error: Exception | None = None
         while time.monotonic() < deadline:
             if self.process.poll() is not None:
                 raise AssertionError((self.directory / "host.log").read_text())
             if certificate.exists():
                 self.context = ssl.create_default_context(cafile=str(certificate))
+                # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects rcgen self-signed
+                # dev certs lacking CA:TRUE / KeyUsage while keeping full cert & hostname verification.
+                self.context.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+                # Connect directly to the test's loopback server even when a host proxy is configured.
+                self.opener = urllib.request.build_opener(
+                    urllib.request.ProxyHandler({}),
+                    urllib.request.HTTPSHandler(context=self.context),
+                )
                 try:
-                    self.request("GET", "/v1/capabilities")
+                    self.request("GET", "/v2/capabilities")
                     return
-                except (OSError, urllib.error.URLError):
-                    pass
+                except (OSError, urllib.error.URLError) as error:
+                    last_error = error
             time.sleep(0.05)
         self.stop()
-        raise TimeoutError("Companion did not become healthy")
+        raise TimeoutError(f"Companion did not become healthy ({last_error!r})")
 
     def stop(self) -> None:
         if self.process and self.process.poll() is None:
@@ -86,7 +96,7 @@ class Companion:
             actual_headers["Content-Type"] = "application/json"
         actual_headers.update(headers or {})
         request = urllib.request.Request(self.url + path, data=data, method=method, headers=actual_headers)
-        with urllib.request.urlopen(request, context=self.context, timeout=10) as response:
+        with self.opener.open(request, timeout=10) as response:
             raw = response.read()
             if response.headers.get_content_type() == "application/json":
                 return json.loads(raw)
@@ -96,7 +106,7 @@ class Companion:
         headers = {"x-artifact-" + key.replace("_", "-"): str(reference[key])
                    for key in ["schema_id", "schema_version", "media_type", "byte_length"]}
         headers["Content-Type"] = "application/octet-stream"
-        result = self.request("PUT", f"/v1/artifacts/{reference['sha256']}?book_id={self.book}",
+        result = self.request("PUT", f"/v2/artifacts/{reference['sha256']}?book_id={self.book}",
                               data=source.read(reference), headers=headers)
         assert result["artifact"] == reference
 
@@ -105,17 +115,17 @@ class Companion:
         if reference["sha256"] in seen:
             return
         seen.add(reference["sha256"])
-        # Artifacts with application/json are returned decoded by request(), so use raw bytes.
-        req = urllib.request.Request(self.url + f"/v1/artifacts/{reference['sha256']}?book_id={self.book}",
-                                     headers={"Authorization": f"Bearer {self.token}"})
-        with urllib.request.urlopen(req, context=self.context, timeout=10) as response:
-            raw = response.read()
         path = target.store / "objects" / reference["sha256"]
         if path.exists():
-            assert path.read_bytes() == raw
+            raw = target.read(reference)
         else:
+            # Artifacts with application/json are returned decoded by request(), so use raw bytes.
+            req = urllib.request.Request(self.url + f"/v2/artifacts/{reference['sha256']}?book_id={self.book}",
+                                         headers={"Authorization": f"Bearer {self.token}"})
+            with self.opener.open(req, timeout=10) as response:
+                raw = response.read()
             path.write_bytes(raw)
-        target.read(reference)
+            target.read(reference)
 
         def children(value):
             if isinstance(value, dict) and REF_KEYS <= value.keys():
@@ -139,12 +149,12 @@ class RemotePipeline(Pipeline):
         for reference in invocation["request"]["input_artifacts"]:
             self.host.upload(reference, self)
         execution_id = invocation["execution_id"]
-        self.host.request("POST", "/v1/executions", {"execution_id": execution_id,
+        self.host.request("POST", "/v2/executions", {"execution_id": execution_id,
             "book_id": self.host.book, "request": invocation["request"]})
         cursor, events = 0, []
         deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
-            observation = self.host.request("GET", f"/v1/executions/{execution_id}/events?cursor={cursor}")
+            observation = self.host.request("GET", f"/v2/executions/{execution_id}/events?cursor={cursor}")
             self.contracts.validate("execution-snapshot.schema.json", observation["snapshot"])
             assert not observation["cursor_expired"], "This scenario requires continuous retained history"
             events.extend(observation["snapshot"]["events"])

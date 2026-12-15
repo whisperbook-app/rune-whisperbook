@@ -1,0 +1,75 @@
+{
+  "contract_version": "2.1.0",
+  "repositories": {
+    "android": {
+      "branch": "release/v2.1",
+      "commit": "32eca1dfefe77f5d5c076df037579773b6395cfc",
+      "directory": "../whisperbook-android",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-android",
+      "version": "2.1.1",
+      "version_code": 211
+    },
+    "cast": {
+      "binary": "whisperbook-cast",
+      "branch": "release/v2.1",
+      "commit": "5e885c37325173acf3fa92880c176624129f8f56",
+      "directory": "../whisperbook-cast",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-cast",
+      "version": "2.1.0"
+    },
+    "companion": {
+      "binary": "whisperbook-companion",
+      "branch": "release/v2.1",
+      "commit": "05aacb0f64fa65dc24ffc2119351a51c3d471270",
+      "directory": "../whisperbook-companion",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-companion",
+      "version": "2.1.0"
+    },
+    "conductor": {
+      "binary": "whisperbook-conductor",
+      "branch": "release/v2.1",
+      "commit": "4f414dd525196df0fa147f1297ebe8315ddf0347",
+      "directory": "../whisperbook-conductor",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-conductor",
+      "version": "2.1.0"
+    },
+    "contracts": {
+      "branch": "main",
+      "commit": "fff168be164832d3eec4a5539eb267f48254a5ab",
+      "directory": "../whisperbook-contracts",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-contracts",
+      "version": "2.1.0"
+    },
+    "document": {
+      "binary": "whisperbook-document",
+      "branch": "release/v2.1",
+      "commit": "53956e69742b09dedb0093aebea8ddd9b2e0a692",
+      "directory": "../whisperbook-document",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-document",
+      "version": "2.1.0"
+    },
+    "speaker_model": {
+      "branch": "main",
+      "commit": "7d548321c928559379fd18452a6921de00321116",
+      "directory": "../whisperbook-speaker-model",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-speaker-model"
+    },
+    "voice": {
+      "binary": "whisperbook-voice",
+      "branch": "release/v2.1",
+      "commit": "e6bb2ac730e048b7a483b1f88e42f04fb3f08d84",
+      "directory": "../whisperbook-voice",
+      "dirty": false,
+      "github": "whisperbook-app/whisperbook-voice",
+      "version": "2.1.0"
+    }
+  },
+  "schema_version": 1
+}
