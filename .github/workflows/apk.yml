@@ -23,6 +23,9 @@ on:
         type: choice
         options: [draft, completed]
         default: draft
+      contracts_ref:
+        description: "whisperbook-contracts ref (empty = workspace.lock.json SHA)"
+        default: ""
       android_ref:
         description: "whisperbook-android ref (empty = workspace.lock.json SHA)"
         default: ""
@@ -62,6 +65,7 @@ jobs:
       - name: Verify lockfile hygiene and resolve component refs
         id: refs
         env:
+          INPUT_CONTRACTS_REF: ${{ inputs.contracts_ref }}
           INPUT_ANDROID_REF: ${{ inputs.android_ref }}
           INPUT_DOCUMENT_REF: ${{ inputs.document_ref }}
           INPUT_CAST_REF: ${{ inputs.cast_ref }}
@@ -70,6 +74,7 @@ jobs:
         run: |
           python rune-whisperbook/scripts/check_hygiene.py --ci
           for pair in \
+            "contracts:INPUT_CONTRACTS_REF" \
             "android:INPUT_ANDROID_REF" \
             "document:INPUT_DOCUMENT_REF" \
             "cast:INPUT_CAST_REF" \
@@ -88,6 +93,11 @@ jobs:
             echo "Resolved ${name}: ${resolved} (${source_label})"
           done
 
+      - uses: actions/checkout@v7
+        with:
+          repository: whisperbook-app/whisperbook-contracts
+          ref: ${{ steps.refs.outputs.contracts }}
+          path: whisperbook-contracts
       - uses: actions/checkout@v7
         with:
           repository: whisperbook-app/whisperbook-android

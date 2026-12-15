@@ -3,7 +3,7 @@
   "repositories": {
     "android": {
       "branch": "release/v2.1",
-      "commit": "de5fbffeaaf941bd9dc869fd1ae6e5b20d53aee9",
+      "commit": "32eca1dfefe77f5d5c076df037579773b6395cfc",
       "directory": "../whisperbook-android",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-android",
@@ -12,8 +12,8 @@
     },
     "cast": {
       "binary": "whisperbook-cast",
-      "branch": "main",
-      "commit": "c58b77c1067f950f89a22287f3d0fefc7095fd73",
+      "branch": "release/v2.1",
+      "commit": "5e885c37325173acf3fa92880c176624129f8f56",
       "directory": "../whisperbook-cast",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-cast",
@@ -21,8 +21,8 @@
     },
     "companion": {
       "binary": "whisperbook-companion",
-      "branch": "main",
-      "commit": "bf3cd5cd94dc73c641c865cc654553fa08ec70e0",
+      "branch": "release/v2.1",
+      "commit": "3fbaeef627a41c9ed59a9ce8cfdf68d1779b3223",
       "directory": "../whisperbook-companion",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-companion",
@@ -30,8 +30,8 @@
     },
     "conductor": {
       "binary": "whisperbook-conductor",
-      "branch": "main",
-      "commit": "d4b799cf3ad68faf085e39df3f65a93e2810ceb5",
+      "branch": "release/v2.1",
+      "commit": "4f414dd525196df0fa147f1297ebe8315ddf0347",
       "directory": "../whisperbook-conductor",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-conductor",
@@ -47,8 +47,8 @@
     },
     "document": {
       "binary": "whisperbook-document",
-      "branch": "main",
-      "commit": "e249293b6c53112df04c4bc624600b8da03b230d",
+      "branch": "release/v2.1",
+      "commit": "53956e69742b09dedb0093aebea8ddd9b2e0a692",
       "directory": "../whisperbook-document",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-document",
@@ -63,8 +63,8 @@
     },
     "voice": {
       "binary": "whisperbook-voice",
-      "branch": "main",
-      "commit": "b1b4e0916ecdf2fb21af2da98551a196abce658c",
+      "branch": "release/v2.1",
+      "commit": "e6bb2ac730e048b7a483b1f88e42f04fb3f08d84",
       "directory": "../whisperbook-voice",
       "dirty": false,
       "github": "whisperbook-app/whisperbook-voice",
